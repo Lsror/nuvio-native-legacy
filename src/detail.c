@@ -1969,10 +1969,9 @@ float detail_progresso(void) { return aberto && !carro ? suave(t) : 0.0f; }
 // final one), marks numbered for one list can point at other episodes in
 // the other, and Play may show a wrong episode until the final list
 // replaces the early one.
-static int proximoDosVistos(const CatItem *ci, int *temp, int *epis) {
+static int proximoDosVistosContar(const CatItem *ci, long long agora, int *temp, int *epis) {
   const CatEp *ultimo = NULL, *prox = NULL;
   int n = vistoep_conhecido(ci->imdb) ? cat_n_episodios(idx) : 0, i;
-  long long agora = (long long)time(NULL) * 1000LL;
   for (i = 0; i < n; i++) {
     const CatEp *x = cat_episodio(idx, i);
     if (!x || x->temporada <= 0 || x->episodio <= 0 ||
@@ -1995,6 +1994,37 @@ static int proximoDosVistos(const CatItem *ci, int *temp, int *epis) {
   if (!prox) return 0;
   if (temp) *temp = prox->temporada;
   if (epis) *epis = prox->episodio;
+  return 1;
+}
+
+// The hero asks for Play's episode several times a frame, and the count above
+// looks up every episode's mark (a scan of all marks each): about 2 ms per
+// call with One Piece and a big history on a PC. The answer is kept until a
+// mark, the episode list or the minute changes (the minute: an episode that
+// airs becomes playable), the same way the season graph keeps its own.
+static int proximoDosVistos(const CatItem *ci, int *temp, int *epis) {
+  static struct {
+    int valido, idx, n, achou, t, e;
+    unsigned verEps, revVistos;
+    long long minuto;
+    char imdb[sizeof ((CatItem *)0)->imdb];
+  } c;
+  long long agora = (long long)time(NULL) * 1000LL;
+  // Read before counting: a change made while counting leaves the saved
+  // numbers behind, and the next call counts again.
+  unsigned verEps = cat_versao_episodios(), revVistos = vistoep_revisao();
+  int n = cat_n_episodios(idx);
+  if (!c.valido || c.idx != idx || c.n != n || c.verEps != verEps ||
+      c.revVistos != revVistos || c.minuto != agora / 60000 || strcmp(c.imdb, ci->imdb)) {
+    c.achou = proximoDosVistosContar(ci, agora, &c.t, &c.e);
+    c.idx = idx; c.n = n; c.verEps = verEps; c.revVistos = revVistos;
+    c.minuto = agora / 60000;
+    snprintf(c.imdb, sizeof c.imdb, "%s", ci->imdb);
+    c.valido = 1;
+  }
+  if (!c.achou) return 0;
+  if (temp) *temp = c.t;
+  if (epis) *epis = c.e;
   return 1;
 }
 

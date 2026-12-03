@@ -47,6 +47,9 @@ int main(void) {
   for (int i = 0; i < 4; i++)
     vistoep_definir(c.imdb, eps[i].temporada, eps[i].episodio, 1);
   abrir(); alvo(1, 5); ancora(1, 5);
+  // Play's episode is kept between frames: a new mark must still move it.
+  vistoep_definir(c.imdb, 1, 5, 1);
+  abrir(); alvo(1, 6); ancora(1, 6);
   vistoep_esquecer();
 
   // History arrives after opening: S1 watched, S2E1..8 watched, next S2E9.
