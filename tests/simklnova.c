@@ -195,6 +195,13 @@ static void regra(void) {
       for (int k = 0, n = cartoes(); k < n; k++) tem += !strcmp(v[k].imdb, "tt1");
       OK(tem == (e == SIMKLNOVA_QUER), "new season in state %d, %s id: %d", e, mesma ? "same" : "other", tem);
     }
+  // A bonus episode on hold or dropped is no season left to finish. One that is
+  // part of a season is, and so is a season.
+  for (int extra = 0; extra < 2; extra++) {
+    nItens = 1; item(150, "tt1", "OVA", 2023, SIMKLNOVA_OUTRA, 0, 1, 1, "2024-01-05T10:00:00Z")->principal = 0;
+    itens[1].extra = extra;
+    OK(cartoes() == extra && (!extra || v[0].r.t == 2), "an OVA put on hold, extra %d: %d cards", extra, cartoes());
+  }
   nItens = 1;
   // The show is not finished, or only planned.
   for (int e = SIMKLNOVA_QUER; e <= SIMKLNOVA_OUTRA; e++) { itens[0].estado = (SimklNovaEstado)e; agora += 9 * DIA; OK(cartoes() == 0 && passar() == 0, "state %d", e); }

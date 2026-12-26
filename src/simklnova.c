@@ -40,7 +40,8 @@ static long long numImdb(const char *s) { return !strncmp(s, "tt", 2) ? atoll(s 
 
 // `g[i]`: the show of itens[i]. Seasons of one show share the IMDb id or, when
 // that was split (Demon Slayer, Sword Art Online), TMDB's. A film is no season.
-// Returns the shows with every season finished or only planned, or NULL.
+// Returns the shows with every season finished or only planned, or NULL: a bonus
+// episode left on hold or dropped is not one.
 static Serie *seriesLer(const SimklNovaItem *it, int n, int *g, int *quantas) {
   Serie *s = calloc((size_t)n + 1, sizeof *s);
   long long *im = malloc(((size_t)n + 1) * sizeof *im);
@@ -58,7 +59,7 @@ static Serie *seriesLer(const SimklNovaItem *it, int n, int *g, int *quantas) {
     int k = g[i] = doGrupo(g, i);
     const SimklNovaItem *x = &it[i];
     Serie *a = &s[k];
-    if (x->filme || x->estado == SIMKLNOVA_QUER) continue;
+    if (x->filme || x->estado == SIMKLNOVA_QUER || (x->extra && x->estado != SIMKLNOVA_VISTA)) continue;
     if (x->estado != SIMKLNOVA_VISTA) a->grupo = -1;
     a->visto += x->visto;   // a sum: in any order
     if (x->vistoMs > a->vistoMs) a->vistoMs = x->vistoMs;

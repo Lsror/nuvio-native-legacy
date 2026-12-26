@@ -26,6 +26,7 @@ typedef struct {
   char titulo[122];
   int ano, filme;
   int principal;           // a season (tv, ona), not an OVA or a special
+  int extra;               // an OVA or a special, none of its watched episodes in a season
   SimklNovaEstado estado;
   unsigned visto;          // changes with what was watched of it
   long long vistoMs;       // when it was last watched

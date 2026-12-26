@@ -397,6 +397,14 @@ int main(void) {
         for (int i = 0; i < n; i++) { futuro += !strcmp(v[i].imdb, "tt34:2:1"); fora += !strcmp(v[i].imdb, "tmdb:123"); }
         assert(n == 4 && futuro == mostraFuturos && fora == !mostraFuturos && simkl_e_a_seguir("tt34:2:1") == mostraFuturos);
       }
+      // Many still to come do not use up the places of those that are out.
+      { static SimklNova antes[70]; memcpy(antes, novas_, sizeof antes);
+        for (int i = 0; i < 70; i++) { char id[24]; snprintf(id, sizeof id, "tt9%03d", i); novas_[i] = nova(id, 2, 1, "2027-03-01T10:00:00Z", i < 64 ? depois : "2026-02-01T00:00:00Z"); }
+        mostraFuturos = 0; SOB(nNovas = 70;)
+        int ha = 0; n = simkl_continuar(v, 16);
+        for (int i = 0; i < n; i++) ha += !strncmp(v[i].imdb, "tt9", 3);
+        if (ha != 6) { fprintf(stderr, "%d of the 6 that are out\n", ha); assert(0); }
+        memcpy(novas_, antes, sizeof antes); SOB(nNovas = 1;) }
       mostraFuturos = 0; novas_[0] = guarda;   // out already: as before
       n = simkl_continuar(v, 16); assert(n == 5 && !strcmp(v[1].imdb, "tt31:2:1"));
       mostraFuturos = 1; }
@@ -427,7 +435,10 @@ int main(void) {
       FEITO_ANIME = "{\"anime\":["
         "{\"last_watched_at\":\"2027-02-01T10:00:00Z\",\"last_watched\":\"E10\",\"watched_episodes_count\":10,\"anime_type\":\"ova\","
         "\"show\":{\"title\":\"Extra\",\"year\":2023,\"ids\":{\"simkl\":31,\"imdb\":\"tt31\",\"tmdb\":5,\"tmdbtv\":6}}},"
-        "{\"last_watched_at\":\"2027-02-01T10:00:00Z\",\"anime_type\":\"movie\"," SHOW("Film", "tt31", "32") "}]}";
+        "{\"last_watched_at\":\"2027-02-01T10:00:00Z\",\"anime_type\":\"movie\"," SHOW("Film", "tt31", "32") "},"
+        "{\"status\":\"hold\",\"anime_type\":\"ova\"," SHOW("Bonus", "tt31", "33") ",\"seasons\":[{\"number\":1,\"episodes\":[{\"number\":1,\"watched_at\":\"2027-01-01T10:00:00Z\",\"tvdb\":{\"season\":0,\"episode\":4}}]}]},"
+        "{\"status\":\"hold\",\"anime_type\":\"special\"," SHOW("Part", "tt31", "34") ",\"seasons\":[{\"number\":1,\"episodes\":[{\"number\":1,\"watched_at\":\"2027-01-01T10:00:00Z\",\"tvdb\":{\"season\":0,\"episode\":5},\"tmdb\":{\"season\":4,\"episode\":29}}]}]},"
+        "{\"status\":\"dropped\",\"anime_type\":\"tv\"," SHOW("Season", "tt31", "35") "}]}";
       simkl_esquecer(); free(bibTexto); bibTexto = NULL;
       n = simkl_continuar(v, 16);
       const SimklNovaItem *e = NULL, *filme = NULL, *vendo = NULL;
@@ -435,6 +446,11 @@ int main(void) {
       assert(e && !strcmp(e->imdb, "tt31") && !strcmp(e->titulo, "Extra") && e->ano == 2023 && e->tmdb == 6 && !e->filme && !e->principal);
       assert(e->estado == SIMKLNOVA_VISTA && e->visto && e->vistoMs == js_ms_iso("2027-02-01T10:00:00Z"));
       assert(filme && filme->filme && vendo && vendo->principal && vendo->estado == SIMKLNOVA_OUTRA);
+      for (int i = 0, vistos = 0; i < nItensVistos; i++) {
+        const SimklNovaItem *x = &itensVistos[i];
+        if (x->simkl == 33 || x->simkl == 34 || x->simkl == 35) { vistos++; assert(x->extra == (x->simkl == 33)); }
+        if (i == nItensVistos - 1) assert(vistos == 3);
+      }
       FEITO_ANIME = feito; simkl_esquecer(); free(bibTexto); bibTexto = NULL; }
 
     // THE LOOK runs after the row, one at a time, and asks without the account.

@@ -2919,6 +2919,19 @@ static void animesFechar(CatItem *saida, int n, const AnimeProx *a, int quantos,
 static SimklNovas novas;
 void simkl_novas(const SimklNovas *f) { novas = *f; }
 
+// Has the entry a watched episode that TVDB or TMDB puts in a season? Specials
+// are in season 0; some "specials" of Simkl are in a season on one of them.
+static int temRegular(const char *p, const char *f) {
+  for (const char *t = arrayRaiz(p, f, "seasons"); t; t = js_prox(js_fim(t)))
+    for (const char *tf = js_fim(t), *e = arrayRaiz(t, tf, "episodes"); e; e = js_prox(js_fim(e))) {
+      const char *ef = js_fim(e);
+      char quando[40] = "";
+      js_texto_raiz_em(e, ef, "watched_at", quando, sizeof quando);
+      if (quando[0] && (epPar(e, ef, "tvdb").t > 0 || epPar(e, ef, "tmdb").t > 0)) return 1;
+    }
+  return 0;
+}
+
 static SimklNovaItem *novasItens(const char *lib, int *n) {
   SimklNovaItem *v;
   int cabem = 0;
@@ -2940,6 +2953,7 @@ static SimklNovaItem *novasItens(const char *lib, int *n) {
     x->ano = numRaiz(o, of, "year");
     x->filme = !strcmp(tipo, "movie") || !strcmp(tipo, "music video");
     x->principal = !tipo[0] || !strcmp(tipo, "tv") || !strcmp(tipo, "ona");
+    x->extra = !x->principal && !x->filme && !temRegular(p, f);
     x->estado = !strcmp(estado, "completed") ? SIMKLNOVA_VISTA : !strcmp(estado, "plantowatch") ? SIMKLNOVA_QUER : SIMKLNOVA_OUTRA;
     x->visto = vistoDaEntrada(p, f, js_int(p, f, "watched_episodes_count", 0.0));
     ++*n;
@@ -3029,11 +3043,13 @@ static void novasProcurar(SmkPedido pedido, SimklNovaItem *itens, int n) {
 // Adds the new seasons known to the next-up candidates. Returns the list for
 // animesFechar, NULL when there is none.
 static AnimeProx *novasJuntar(CatItem *prox, int *nP, const SimklNovaItem *itens, int nItens, int *quantas) {
-  SimklNova *v = calloc(SMK_PLAY_MAX, sizeof *v);
+  // All there are: many can be left out below, and the next ones take their place.
+  int cabem = nItens > SMK_PROX_MAX ? nItens : SMK_PROX_MAX;
+  SimklNova *v = calloc((size_t)cabem, sizeof *v);
   AnimeProx *a = calloc(SMK_PLAY_MAX, sizeof *a);
-  int n = v && a && novas.cartoes ? novas.cartoes(itens, nItens, v, SMK_PLAY_MAX) : 0;
+  int n = v && a && novas.cartoes ? novas.cartoes(itens, nItens, v, cabem) : 0;
   *quantas = 0;
-  for (int i = 0; i < n && *nP < SMK_PROX_MAX; i++) {
+  for (int i = 0; i < n && *nP < SMK_PROX_MAX && *quantas < SMK_PLAY_MAX; i++) {
     CatItem *d = &prox[*nP];
     AnimeProx *x = &a[*quantas];
     int ja = 0;
