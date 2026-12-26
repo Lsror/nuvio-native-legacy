@@ -27,6 +27,8 @@
 #include "travarede.h"
 #include "travaui.h"
 #include "companion.h"
+#include "js.h"
+#include "iptvfontes.h"
 #include "companionui.h"
 #include "grupo.h"
 #include "grupoui.h"
@@ -86,6 +88,7 @@ extern __attribute__((weak)) void farol_registrar_resultado(int acao, int ok);
 #include "retomamorna.h"
 #include "dados.h"
 #include "fonteescolha.h"
+#include "farolsonda.h"
 #include "fontesonda.h"
 #include "fonteantecipa.h"
 #include "fonteregra.h"
@@ -131,6 +134,9 @@ extern __attribute__((weak)) void farol_registrar_resultado(int acao, int ok);
 #include "detmais.h"
 #include "farolcompara.h"
 #include "faroldica.h"
+#include "sensecard.h"
+#include "sensepag.h"
+#include "usofil.h"
 #include "farolgostoui.h"
 #include "farolvozui.h"
 #include "farolconsentui.h"
@@ -185,6 +191,7 @@ extern __attribute__((weak)) void farol_registrar_resultado(int acao, int ok);
 #include "novidades139.h"
 #include "novidades1312.h"
 #include "novidades142.h"
+#include "calibra.h"
 #include "comecar.h"
 #include "conquistas.h"
 #include "conquistasdados.h"
@@ -2283,6 +2290,27 @@ static const char *urlCanalRota(const Stream *s, char *buf, size_t n) {
   }
   proxyts_definir_cabecalhos("");
   return s->url;
+}
+
+// A rota que vale para os outros canais do host. "Direto" so conta quando o proxy
+// tambem servia a esta fonte: TS continuo e canal fixado em direto iriam assim de
+// todo jeito, e lembrar isso tiraria o proxy (e a pausa) dos canais HLS vizinhos.
+static int rotaAprendida(const Stream *s) {
+  const char *origem = s->url;
+  if (canalViaProxy) return 1;
+  if (!strncmp(origem, PROXYTS_PREFIXO, strlen(PROXYTS_PREFIXO))) origem += strlen(PROXYTS_PREFIXO);
+  return s->tsContinuo || !proxyts_disponivel() || !proxyts_candidata(origem, s->mp4) ||
+         xtream_url_limitada(origem) || !guia_proxy_do_canal(player_id_canal(), -1) ? -1 : 0;
+}
+
+// O que Ajustes diz da rota dos canais. Quando muda, o que se lembrava de cada
+// host foi aprendido com outra rota. No Android o proxy so existe para a pausa.
+static int ajusteRotaCanal(void) {
+#ifdef NV_ANDROID
+  return ajustes_livetv_proxy() && ajustes_timeshift_local();
+#else
+  return ajustes_livetv_proxy();
+#endif
 }
 
 static const char *urlCanal(const Stream *s, char *buf, size_t n) {
@@ -5487,6 +5515,13 @@ static void zapMedir(void) {
   fflush(stdout);
 }
 
+// O CH+/-, o numero e o "ultimo canal" abrem sem passar pelo guia: o que esta em
+// tela cheia com imagem e o que o "ultimo canal" acha depois de reabrir o app.
+static void canalNoAr(void) {
+  if (player_aberto() && player_id_canal()[0] && !player_mini_ativo() &&
+      video_pronto() && !player_carregando()) guia_notar_no_ar(player_id_canal());
+}
+
 static long mnFuso(void) {
   time_t t = time(NULL);
   struct tm l = *localtime(&t), g = *gmtime(&t);
@@ -6685,7 +6720,7 @@ int app_no_login(void) { return tela == TELA_LOGIN; }
 int app_na_home(void) {
   return tela == TELA_HOME && homePronta && !player_aberto() && !detail_aberto() &&
          !novidades170_aberto() && !novidades180_aberto() && !novidades20_aberto() &&
-         !novcartao_aberto() && !resolver_aberto() && !comecar_aberto() && !dicascontrole_ocupado();
+         !novcartao_aberto() && !resolver_aberto() && !comecar_aberto() && !calibra_aberta() && !dicascontrole_ocupado();
 }
 
 // ONDE A AZUL/CH+ ABRE O PAINEL DE SALVOS/AVISOS (dono, 04/10: "tem que dar
@@ -6700,7 +6735,7 @@ static int azulPodeAbrirSalvos(const SDL_Event *e) {
   if (player_aberto() || player_mini_ativo() || menu_aberto() || ctx_aberto() ||
       faixas_aberta() || episodios_aberto() || stream_folha_aberta() ||
       guia_overlay_aberta() || pessoas_aberto() || recomenda_aberta() || recenviar_aberto() ||
-      travaui_aberta() || companionui_aberta() || grupoui_aberta())
+      travaui_aberta() || companionui_aberta() || grupoui_aberta() || home_sair_modal_aberto())
     return 0;
   // So no teclado de verdade (Mac/desktop). No Android a AZUL, o CH+ e o
   // MENU/BOOKMARK CHEGAM como "s" (NuvioActivity/main.c) e o SDL pode deixar o
@@ -7282,6 +7317,9 @@ void app_evento(const SDL_Event *e) {
   // O painel de envio do registro (Ajustes > Enviar registro, ou o "Enviar
   // agora" do painel): modal, come o teclado enquanto aberto.
   if (registro_envio_evento(e)) return;
+  // A CALIBRACAO recebe as teclas quando e ela que esta na tela, na mesma regra
+  // de app_desenhar: antes das camadas que ela cobre, e nunca sob o player.
+  if (calibra_aberta() && !player_aberto()) { calibra_evento(e); return; }
   if (companionui_aberta()) {
     if (!celularesPermitidos()) companionui_fechar_imediato();
     else if (tela == TELA_PERFIL && perfil_celulares_abertos()) perfil_evento(e);
@@ -7389,6 +7427,8 @@ void app_evento(const SDL_Event *e) {
   // O CARTAO DA VERSAO ATUAL (novidades_cartao.h, 2.0.3 em diante) tambem.
   // O COMECAR da 2.1 (comecar.h): primeiro uso guiado, tela inteira, come o
   // teclado todo. O tour do fim e o guia da 2.0 reaberto pelo pedido.
+  if (sensecard_aberta()) { sensecard_evento(e); return; }
+  if (sensepag_aberta()) { sensepag_evento(e); return; }
   if (comecar_aberto()) {
     comecar_evento(e);
     if (comecar_pedido() == COMECAR_PEDIU_TOUR) novidades20_abrir(loginNovo);
@@ -8081,6 +8121,9 @@ static const char *homeTrailerBloqueio(void) {
   if (vertudo_aberta()) return "see-all";
   if (avisos_aberto() || avisos_cartao_aberto()) return "notices";
   if (sintro_aberto() || pipintro_aberto() || recintro_aberto() || telemetria_aberto()) return "intro";
+  if (calibra_aberta()) return "calibra";
+  if (sensecard_aberta()) return "sense-card";
+  if (sensepag_aberta()) return "sense-page";
   if (comecar_aberto()) return "comecar";
   if (conquistas_aberto()) return "achievements";
   if (novidades_aberto() || novidades11_aberto() || novidades12_aberto() ||
@@ -8790,6 +8833,7 @@ static void compListaPor(char itens[][COMP_TRACK_MAX], int cap, const char *s) {
   }
 }
 
+#include "companion_cofre.inc"
 static void companionPublicarEstado(void) {
   CompEstadoTela st;
   memset(&st, 0, sizeof st);
@@ -8820,6 +8864,7 @@ static void companionPublicarEstado(void) {
   }
 
   companionAcento(&st);
+  compCofreCampo(&st);
 
   if (companionui_busca_ativa()) {
     compCopiar(st.tela, sizeof st.tela, "busca");
@@ -9457,6 +9502,7 @@ static void companionPasso(float dt, Uint32 agora) {
     }
     while (companion_pegar_cmd(&cmd))
       companionExecutarCmd(&cmd, agora);
+    compCofrePasso();
   }
 
   if (!companionui_aberta()) {
@@ -10361,6 +10407,10 @@ void app_atualizar(float dt, Uint32 agora) {
         trocarTela(canais ? TELA_LIVETV_DIAG : TELA_DIAGNOSTICO);
         menu_definir_destino(MENU_AJUSTES);
       }
+      else if (!strcmp(sTela, "saude-tentar")) {   /* D8-19: qualquer resposta HTTP prova que a internet voltou */
+        (void)farolsonda_iniciar("https://api.themoviedb.org/3/configuration", NULL);
+        senseacao_saude_atualizar();
+      }
       else if (!strcmp(sTela, "saude-desfazer")) { spainel_sense_desfazer_saude(); senseacao_saude_atualizar(); }   /* D8-09 */
       else if (!strncmp(sTela, "saude-dfa:", 10)) { (void)spainel_sense_desfazer_saude_alvo(sTela + 10, 0); senseacao_saude_atualizar(); }
       else if (!strcmp(sTela, "saude-dfhdr")) { (void)spainel_sense_desfazer_saude_alvo(NULL, 1); senseacao_saude_atualizar(); }
@@ -10698,6 +10748,9 @@ void app_atualizar(float dt, Uint32 agora) {
   // grava as marcas da 2.0.1 e da 2.0.2, que entao nao abrem nunca mais. A
   // condicao (Home pronta, sem player nem pagina do titulo) mora nele, onde o
   // teste a exercita.
+  // A CALIBRACAO (calibra.h) vem depois de todos eles: so com a Home limpa.
+  calibra_decidir(homeTrailerBloqueio() == NULL);
+  if (ajustes_pediu_calibrar()) calibra_abrir();
   novcartao_decidir(tela == TELA_HOME && homePronta, player_aberto(), detail_aberto());
   if (tela == TELA_HOME && homePronta && !player_aberto() && !detail_aberto()) {
     // O COMECAR da 2.1 primeiro: e ele o primeiro uso. Quando abre, o guia da
@@ -11253,7 +11306,7 @@ void app_atualizar(float dt, Uint32 agora) {
         }
       }
     } }
-  // EXPLORAR · PARA AGORA: Salvar da ficha/destaque e as 3 perguntas.
+  // EXPLORAR: Salvar da ficha e do destaque.
   if (tela == TELA_EXPLORAR) {
     int paIdx;
     if (paraagora_pediu_salvar(&paIdx)) { salvarAlternarIndice(paIdx); paraagora_salvo_mudou(); }
@@ -11442,7 +11495,7 @@ void app_atualizar(float dt, Uint32 agora) {
   // DIAGNOSTICO DA LIVE TV: de Ajustes (Conteudo > Live TV) ou do VERDE no
   // guia. O Voltar devolve a quem abriu.
   { static int ultProxyAjuste = -1, ultResAjuste = -1;
-    int px = ajustes_livetv_proxy(), rs = ajustes_livetv_resolucao();
+    int px = ajusteRotaCanal(), rs = ajustes_livetv_resolucao();
     if (ultProxyAjuste >= 0 && px != ultProxyAjuste) rotahost_limpar();
     ultProxyAjuste = px;
     if (rs != ultResAjuste) { ultResAjuste = rs; guia_definir_res_preferida(rs); }
@@ -12408,7 +12461,12 @@ void app_atualizar(float dt, Uint32 agora) {
       if (!video_pronto()) tocouUrl[0] = 0; }
     if (video_pronto() && !canalMemorizado) {
       const Stream *atual = stream_item(canalFonteIdx);
-      if (atual) rotahost_funcionou(atual->url, canalViaProxy, player_modo_canal_usado());
+#ifdef NV_ANDROID
+      // Sem o proxy para comparar (pausa desligada ou sem pendrive), "direto" nao
+      // e escolha: lembrado, tiraria a pausa deste host quando o pendrive chegasse.
+      if (!proxyts_disponivel()) atual = NULL;
+#endif
+      if (atual) rotahost_funcionou(atual->url, rotaAprendida(atual), player_modo_canal_usado());
       canalMemorizado = 1;
     }
     if (morta) {
@@ -12796,9 +12854,11 @@ void app_atualizar(float dt, Uint32 agora) {
   // CH+/- COM CANAL NO AR: zap na ordem do guia (`dir` e o deslocamento que o
   // debounce do player somou, nao so +1/-1). A lista pode ainda nao ter
   // sido carregada (guia nunca aberto nesta sessao): a primeira tecla dispara
-  // a carga e nao troca nada, a seguinte ja zapeia.
-  { int dir = player_pediu_zap();
-    if (dir && player_aberto() && aguardandoFonte != 2) {
+  // a carga e nao troca nada, a seguinte ja zapeia. Enquanto o canal atual
+  // escolhe a fonte (ate 4 s por variante) o pedido FICA no player, que soma os
+  // toques seguintes: le-lo aqui o apagaria.
+  { int dir = aguardandoFonte != 2 ? player_pediu_zap() : 0;
+    if (dir && player_aberto()) {
       const char *id = player_id_canal();
       CatItem it;
       // Na ponta da lista entra a Minha noite (minhanoite.h), se tiver grade.
@@ -12811,11 +12871,14 @@ void app_atualizar(float dt, Uint32 agora) {
       else guia_carregar();
     } }
   mnAtualizar(agora);
+  canalNoAr();
 
-  // ULTIMO CANAL: "0" ou o botao do OSD na Live TV.
-  if (player_pediu_ultimo() && player_aberto() && aguardandoFonte != 2) {
+  // ULTIMO CANAL: "0", OK segurado ou o botao do OSD na Live TV. Na primeira
+  // vez da sessao, o canal anterior vem do que o perfil guardou. Espera como o zap.
+  if (aguardandoFonte != 2 && player_pediu_ultimo() && player_aberto()) {
     CatItem it;
-    if (ultCanalId[0] && guia_item_do_canal(ultCanalId, ultCanalNome, ultCanalBase, &it)) {
+    if (ultCanalId[0] ? guia_item_do_canal(ultCanalId, ultCanalNome, ultCanalBase, &it)
+                      : guia_canal_anterior(player_id_canal(), &it)) {
       printf("[livetv] ultimo canal\n"); fflush(stdout);
       tocarCanal(&it);
     }
@@ -13271,8 +13334,7 @@ static void desenharCena(Uint32 agora) {
     sidebarToqueRegistrar(0);
 #endif
     switch (tela) {
-      case TELA_EXPLORAR:   { float ix, iy, iw, ih; if (ilha_rect(&ix, &iy, &iw, &ih)) paraagora_ilha_x(ix); }
-                            explorar_desenhar(agora);   break;
+      case TELA_EXPLORAR:   explorar_desenhar(agora);   break;
       case TELA_GUIA:       guia_desenhar(agora);       break;
       case TELA_BUSCA:      busca_desenhar(agora);      break;
       case TELA_BIBLIOTECA: biblioteca_desenhar(agora); break;
@@ -13442,7 +13504,7 @@ static void desenharAtrasDoPainel(void *ctx) {
                  : tela == TELA_HOME ? home_topo_fracao()
                  : ajustes_menu_topo() ? -1.0f   // #461: a barra no topo fechada so mora na home
                  : (tela == TELA_EXPLORAR && explorar_resultados_ativos()) ? -1.0f   // F-04: a barra do Sense mora nesse canto
-                 : (tela == TELA_EXPLORAR && paraagora_ativo()) ? -1.0f   // Para agora: a marca Explorar mora nesse canto
+                 : (tela == TELA_EXPLORAR && paraagora_ativo()) ? -1.0f   // a marca Explorar mora nesse canto
                  : (tela == TELA_EXPLORAR || tela == TELA_BUSCA ||
                     (tela == TELA_BIBLIOTECA && !layout_tv_ativo()) || tela == TELA_AGENDA ||   // a Biblioteca da TV tem pilula propria
                     tela == TELA_AJUSTES) ? 1.0f : -1.0f;   // F07-01: o Perfil tem titulo proprio nesse canto
@@ -13672,7 +13734,7 @@ static int relogioSocial(void) {
 }
 // FPS scenes need the Home to own the D-pad, not merely be underneath a modal.
 int app_home_recebe_teclas(void) {
-  return app_na_home() && !relogioCamadaAberta() &&
+  return app_na_home() && !relogioCamadaAberta() && !sensecard_aberta() && !sensepag_aberta() &&
       !ctx_aberto() && !menu_aberto() && !spainel_aberto() && !vertudo_aberta() &&
       !central_aberta() && !senseui_aberto() && !ilha_modal_aberto() && !celb_aberto() && !spot_aberto() &&
       !registro_aberto() && !registro_envio_aberto() && !estatvivo_aberto() &&
@@ -13762,6 +13824,11 @@ static int relogioSemClique(void) {
 }
 void app_desenhar(Uint32 agora) {
   int ilhaSocial = 0;
+  txt_brilho(ajustes_texto_brilho_k(ajustes_texto_brilho()));
+  if (calibra_aberta() && !registro_aberto() && !player_aberto()) {
+    gfx_sem_recorte(); ponteiro_camada(); calibra_desenhar();
+    return;
+  }
   if (aioui_opaco() && !registro_aberto() && !player_aberto()) {
     // Opaque dashboard: avoid rendering Settings, title and sources underneath.
     gfx_sem_recorte(); ponteiro_camada(); aioui_desenhar(agora); celb_desenhar(); pecatv_desenhar();
@@ -13860,13 +13927,16 @@ void app_desenhar(Uint32 agora) {
     // Fora do Guia e com o trailer calado: o furo do video nao vai para a textura.
     int sense = senseui_aberto() && !spot_aberto() && tela != TELA_LOGIN && tela != TELA_GUIA &&
                 tela != TELA_ESCOLHA_PERFIL && !player_visivel() && !trailer_tocando();
-    int de = sense ? 1 + tela * 2 + detail_aberto() : 0;
+    // O CARD DO SENSE virando: a Home atras dele fica parada na copia, desfocada.
+    const int card = (sensecard_aberta() || sensepag_aberta()) && tela == TELA_HOME && !detail_aberto() && !spot_aberto() && !senseui_aberto() && !player_visivel() && !trailer_tocando();
+    if (card) sense = 1;
+    int de = card ? 999 : sense ? 1 + tela * 2 + detail_aberto() : 0;
     int parar = !registro_aberto() && (spot_cheio() || sense) && gfx_snap_ok() &&
                 !player_mini_ativo() && !player_aberto() && !spainel_visivel();
     spotVeuPronto = 0;
     if (!parar || de != origem) { pronto = 0; refeitas = 0; }
     else if (revPronta != cat_revisao()) pronto = 0;
-    else if (pronto && refeitas < 3 && SDL_GetTicks() - desde >= REFAZ[refeitas]) {
+    else if (pronto && refeitas < 3 && SDL_GetTicks() - desde >= REFAZ[refeitas] + (card && !refeitas ? 600u : 0u)) {   // nunca no meio do giro
       pronto = 0; refeitas++;
     }
     origem = de;
@@ -13874,7 +13944,7 @@ void app_desenhar(Uint32 agora) {
     // o fechar liam a ausencia como volta de outra tela, e as fileiras sumiam
     // um quadro para entrar de novo em cascata.
     if ((parar ? pronto : regCongelado) && tela == TELA_HOME && !detail_aberto()) home_fileiras_vistas(agora);
-    if (parar && pronto) { gfx_snap_desenhar(); spotVeuPronto = !sense; }
+    if (parar && pronto) { if (!card) gfx_snap_desenhar(); spotVeuPronto = !sense; }
     else if (parar) {
       gfx_snap_comecar();
       gfx_sem_recorte();
@@ -13884,7 +13954,7 @@ void app_desenhar(Uint32 agora) {
       if (!sense) spot_veu();
       gfx_sem_recorte();
       gfx_snap_terminar();
-      gfx_snap_desenhar();
+      if (!card) gfx_snap_desenhar();
       if (!refeitas) desde = SDL_GetTicks();
       pronto = 1; revPronta = cat_revisao();
       spotVeuPronto = !sense;
@@ -13906,6 +13976,15 @@ void app_desenhar(Uint32 agora) {
       if (regCongelado) gfx_snap_desenhar();
     } else desenharTelas(agora);
     if (!registro_aberto()) regCongelado = 0;
+    if (sensecard_aberta()) {
+      if (tela != TELA_HOME || detail_aberto()) sensecard_fechar();
+      else if (!registro_aberto()) { gfx_sem_recorte(); sensecard_desenhar(parar && pronto); }
+    }
+    // As paginas do Sense cobrem tudo; entrando ou saindo, a Home parada aparece por tras.
+    if (sensepag_aberta()) {
+      if (tela != TELA_HOME || detail_aberto()) sensepag_fechar();
+      else if (!registro_aberto()) { if (parar && pronto) gfx_snap_fundo(30.0f, 0.0f, 0.0f, 0, 0, 0); gfx_sem_recorte(); sensepag_desenhar(); }
+    }
 #ifdef NV_TOUCH_UI
     fundoGeracao = gfx_snap_geracao();
 #endif
@@ -14180,7 +14259,8 @@ int app_central_pode(void) {
          !teclado_aberto() && !diagnostico_intro_aberto() && !novidades20_aberto() &&
          !novidades201_aberto() && !novidades202_aberto() && !novcartao_aberto() &&
          !resolver_aberto() && !comecar_aberto() && !conquistas_aberto() && !trilhas_aberta() &&
-         !dicascontrole_ocupado() && !companionui_aberta() && !grupoui_aberta();
+         !dicascontrole_ocupado() && !companionui_aberta() && !grupoui_aberta() &&
+         (!calibra_aberta() || player_aberto());   // sob o video ela nem aparece
 }
 
 void app_encerrar(void) {

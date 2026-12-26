@@ -99,6 +99,7 @@
 #endif
 #include "sessao.h"
 #include "perfis.h"
+#include "perfilvaga.h"
 #include "sync.h"
 #include "traktauth.h"
 #include "simklauth.h"
@@ -2039,6 +2040,7 @@ int main(int argc, char **argv) {
   nuvem_configurar(dirArte);
   sessao_iniciar();
   perfis_carregar_ativo();
+  perfil_vagas_arranque();   // antes de qualquer leitura de arquivo por perfil
   // Vinculos feitos NESTA TV. Vem antes de trakt_carregar (que le o arquivo do
   // pacote) para o vinculo do usuario ganhar do arquivo de quem montou — e num
   // pacote distribuivel esse arquivo nem existe.
@@ -2264,6 +2266,9 @@ int main(int argc, char **argv) {
         int age = e.type == SDL_KEYDOWN || e.type == SDL_MOUSEBUTTONDOWN || e.type == SDL_FINGERDOWN;
         // OK na vitrine da tela de descanso abre o titulo que esta nela
         // (descanso.h). A tecla continua engolida: quem abre e o app.c.
+        if ((e.type == SDL_KEYDOWN || e.type == SDL_KEYUP) && esmaecer_descanso() &&
+            (e.key.keysym.sym == SDLK_LEFT || e.key.keysym.sym == SDLK_RIGHT) &&
+            descanso_tecla(e.key.keysym.sym == SDLK_LEFT ? -1 : 1, e.type == SDL_KEYDOWN)) continue;
         if (e.type == SDL_KEYDOWN && esmaecer_descanso() &&
             (e.key.keysym.sym == SDLK_RETURN || e.key.keysym.sym == SDLK_KP_ENTER))
           descanso_pedir_abrir();
@@ -2735,7 +2740,7 @@ int main(int argc, char **argv) {
     ponteiro_quadro(agora);
     desktop_native_sidebar(0,0);
     NV_PASSO("desenho");
-    app_desenhar(agora);
+    if (!esmaecer_descanso() || !descanso_cobre()) app_desenhar(agora);
     desktop_native_finish();
     if (perftv_enabled) snprintf(perfScreen, sizeof perfScreen, "%s", perfTvScreen());
     // A abertura (#213) cobre os primeiros quadros, com a home montando por baixo.

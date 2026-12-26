@@ -1,8 +1,8 @@
-// Visual novo do Companion, servido em /c/novo ate substituir o atual.
+// Visual do Companion em /c e /g. Mantem /c/novo para instalacoes anteriores.
 // Roda dentro do <script> de companion.js: sem crase nem interpolacao aqui.
 export const JS_NOVO = String.raw`
-const N_ICONES = {"arrow-clockwise":"e036","arrow-counter-clockwise":"e038","arrow-square-out":"e5de","arrow-u-up-left":"e08a","balloon":"e76c","bell":"e0ce","bell-ringing":"e5e8","bookmark-simple":"e0ea","cards":"e0f8","caret-left":"e138","caret-right":"e13a","check":"e182","check-circle":"e184","circle":"e18a","circle-notch":"eb44","closed-captioning":"e1a4","copy":"e1ca","device-mobile":"e1e0","dots-three-vertical":"e208","download-simple":"e20c","export":"eaf0","eye":"e220","heart":"e2a8","keyboard":"e2d8","list-dashes":"e2f4","lock-key":"e2fe","magnifying-glass":"e30c","notebook":"e34e","paper-plane-right":"e396","pause":"e39e","play":"e3d0","play-circle":"e3d2","plus-square":"ed4a","power":"e3da","sign-out":"e42a","speaker-high":"e44a","squares-four":"e464","star":"e46a","television-simple":"eae6","users-three":"e68e","wifi-high":"e4ea","wifi-slash":"e4f2","x":"e4f6"};
-// ==== Visual novo (/c/novo). Redefine so o desenho: conexao, pareamento, votos,
+const N_ICONES = {"arrow-clockwise":"e036","arrow-counter-clockwise":"e038","arrow-line-up":"e066","arrow-square-out":"e5de","arrow-u-up-left":"e08a","balloon":"e76c","bell":"e0ce","bell-ringing":"e5e8","bookmark-simple":"e0ea","broadcast":"e0f2","cards":"e0f8","caret-left":"e138","caret-right":"e13a","check":"e182","check-circle":"e184","circle":"e18a","circle-notch":"eb44","closed-captioning":"e1a4","copy":"e1ca","device-mobile":"e1e0","dots-six-vertical":"eae2","dots-three-vertical":"e208","download-simple":"e20c","export":"eaf0","eye":"e220","eye-slash":"e224","heart":"e2a8","keyboard":"e2d8","list-dashes":"e2f4","lock-key":"e2fe","magnifying-glass":"e30c","music-notes":"e340","notebook":"e34e","paper-plane-right":"e396","pause":"e39e","play":"e3d0","play-circle":"e3d2","plugs-connected":"eb5a","plus-square":"ed4a","power":"e3da","qr-code":"e3e6","receipt":"e3ec","sign-out":"e42a","speaker-high":"e44a","squares-four":"e464","stack":"e466","star":"e46a","television-simple":"eae6","terminal-window":"eae8","users-three":"e68e","wifi-high":"e4ea","wifi-slash":"e4f2","x":"e4f6"};
+// ==== Visual do Companion. Redefine so o desenho: conexao, pareamento, votos,
 // avisos e resenha continuam nas funcoes de companion.js.
 const N_TEXTOS = {
   pt: { agora: "Agora", buscar: "Buscar", juntos: "Juntos", diario: "Diário", tv: "TV", principal: "Principal", voltar: "Voltar",
@@ -168,13 +168,14 @@ function nVerInicio(e) {
 
 // ---- Buscar -----------------------------------------------------------------
 function nVerBusca(s, e) {
+  const link = nOnline() ? nBot(C.link, nFaz("filme"), "", "copy") : "";
   if (nTelaTv() !== "busca") return { k: "buscar-fora", esq: nCh(T.buscarTitulo, N.buscaSub), html:
-    nBot(T.abrirBusca, 'type="button" data-cmd="abrir_busca"', "pri", "magnifying-glass") + (nTelaTv() === "player" ? '<small class="meio">' + esc(N.buscaPara) + '</small>' : "") };
+    nBot(T.abrirBusca, 'type="button" data-cmd="abrir_busca"', "pri", "magnifying-glass") + (nTelaTv() === "player" ? '<small class="meio">' + esc(N.buscaPara) + '</small>' : "") + nMicrofone(false) + nSituacaoVoz() + link };
   const foco = s.focoTeclado, outro = foco && foco.celId && foco.celId !== st.cred.celId;
   const rec = (Array.isArray(e.recentes) ? e.recentes : []).slice(0, 8);
-  return { k: "buscar", esq: '<div class="busca">' + ph("magnifying-glass") + '<input id="query" type="search" enterkeyhint="search" autocomplete="off" aria-label="' + esc(T.buscarTitulo) + '" placeholder="' + esc(T.buscarPlaceholder) + '" value="' + esc(st.textoLocal) + '"' + (outro ? " disabled" : "") + '></div>' +
+  return { k: "buscar", esq: '<div class="busca">' + ph("magnifying-glass") + '<input id="query" type="search" enterkeyhint="search" autocomplete="off" aria-label="' + esc(T.buscarTitulo) + '" placeholder="' + esc(T.buscarPlaceholder) + '" value="' + esc(st.textoLocal) + '"' + (outro ? " disabled" : "") + '>' + nMicrofone(true) + '</div>' + nSituacaoVoz() +
       (outro ? '<div class="area"><div class="lado" style="gap:14px">' + nPes(foco.nome || T.celPadrao, 1) + '<b>' + esc(fmt(T.outroDigitando, { n: foco.nome || T.celPadrao })) + '</b></div>' + nBot(T.assumirTeclado, nAct("assumir-foco"), "cla", "keyboard") + '</div>' : ""),
-    html: '<small>' + esc(T.buscarDica) + '</small>' + (rec.length ? '<h2>' + esc(T.buscasRapidas) + '</h2><div class="chips">' + rec.map((c) => '<button type="button" class="c" data-quick="' + esc(c) + '"' + (outro ? " disabled" : "") + '>' + esc(c) + '</button>').join("") + '</div>' : "") };
+    html: '<small>' + esc(T.buscarDica) + '</small>' + (rec.length ? '<h2>' + esc(T.buscasRapidas) + '</h2><div class="chips">' + rec.map((c) => '<button type="button" class="c" data-quick="' + esc(c) + '"' + (outro ? " disabled" : "") + '>' + esc(c) + '</button>').join("") + '</div>' : "") + link };
 }
 
 // ---- Juntos: votacao em grupo -----------------------------------------------
@@ -284,8 +285,9 @@ function nVerTv(s) {
     : p === "denied" ? nLin("bell", T.avTitulo, T.avisosBloqueados) : p === "ios_hint" ? nLin("bell", T.avTitulo, T.avisosIosDica, nAct("instalar"))
     : p === "busy" ? nLin("bell", T.ativandoAvisos, "") : nLin("bell-ringing", T.ativarAvisos, p === "erro" ? T.avisosErro : N.avisosSub, nAct("ativar-avisos"));
   return { k: "tv", esq: nCh(s.nomeTv || st.cred.nomeTv || T.tvPadrao, s.perfilNome ? fmt(N.perfil, { n: s.perfilNome }) : ""), html:
-    nBl(av, EH_CELULAR && !instalado() ? nLin("device-mobile", T.instalarApp, N.instSub, nAct("instalar")) : "") +
-    nBl('<label class="li">' + ph("squares-four") + '<div><b>' + esc(N.tema) + '</b></div><input type="checkbox" class="sw" id="nTema"' + (nClaro ? " checked" : "") + '></label>') +
+    nMenuTv() + nBl(av, EH_CELULAR && !instalado() ? nLin("device-mobile", T.instalarApp, N.instSub, nAct("instalar")) : "") +
+    nBl('<label class="li">' + ph("squares-four") + '<div><b>' + esc(N.tema) + '</b></div><input type="checkbox" class="sw" id="nTema"' + (nClaro ? " checked" : "") + '></label>', nOpcaoTela()) + nMenuSuporte() +
+    nBl(nLin("qr-code", N.outra, N.outraSub, nFaz("qr"))) +
     nBot(T.desconectarTv, nFaz("folha", "sair"), "per", "sign-out") };
 }
 
@@ -295,7 +297,7 @@ function nVerParear() {
     '<form id="pairForm" autocomplete="off">' + nDigs("codInput", st.codigoForm, T.codLabel) +
     nCampo(T.nomeLabel, '<input id="nomeInput" maxlength="40" placeholder="' + esc(T.celPadrao) + '" value="' + esc(st.nomeForm) + '">') + nErro(st.erroParear) +
     '<button id="pairBtn" type="submit" class="b pri"' + (st.pareando ? " disabled" : "") + '>' + ph(st.pareando ? "circle-notch" : "television-simple", 0, st.pareando ? "gira" : "") + esc(st.pareando ? T.confirmandoTitulo : T.conectarBtn) + '</button></form>' +
-    '<small>' + esc(T.conectarDica) + '</small>' + nFim(nBot(N.votarCod, nAct("tab-grupo"), "", "cards")) };
+    '<small>' + esc(T.conectarDica) + '</small>' + nFim(nBot(N.lerQr, nFaz("qr"), "", "qr-code"), nBot(N.votarCod, nAct("tab-grupo"), "", "cards")) };
 }
 const nTvIcone = (id, icone, x) => nTvLisa(id, '<span class="' + (x || "") + '">' + ph(icone, 1) + '</span>');
 function nGuarda(k, icone, t, d, extra, tv) {
@@ -323,12 +325,12 @@ function nBloqueio(s) {
 const nFolhaHtml = (id, rot, x) => '<div class="cam" id="cam-' + id + '"><div class="veu" data-n="fecha"></div><div class="folha" id="folha-' + id + '" role="dialog" aria-modal="true" tabindex="-1" aria-label="' + esc(rot) + '">' + x + '</div></div>';
 function nCamada(e) {
   if (st.chamado && nAtivo()) {
-    const m = st.chamado.motivo, editor = m === "chamar_editor", local = editor || m === "chamar_grupo";
+    const m = st.chamado.motivo, editor = m === "chamar_editor", aqui = editor && !!nChave(), local = !aqui && (editor || m === "chamar_grupo");
     const icone = { chamar_busca: "keyboard", convite_sala: "users-three", chamar_grupo: "cards", convite_grupo: "cards", chamar_resenha: "notebook", chamar_diario: "notebook", chamar_editor: "list-dashes" }[m] || "bell-ringing";
-    const rot = local ? (editor ? T.editorLocal : T.votacaoLocal) : T.tvChamando;
+    const rot = aqui ? N.canais : local ? (editor ? T.editorLocal : T.votacaoLocal) : T.tvChamando;
     return '<div class="cam" id="cam-chamado"><div class="chamado" role="status"><div class="lado" style="gap:14px"><span class="selao">' + ph(icone, 1) + '</span><div><small>' + esc(st.snap.nomeTv || T.tvPadrao) + '</small><b style="font-size:17px">' + esc(rot) + '</b></div></div>' +
       (local ? '<form id="votacaoLocal"><label class="campo"><input id="enderecoLocal" required autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="' + esc(rot) + '" placeholder="192.168.1.10:12345/abcdefgh"></label><button class="b pri" type="submit">' + esc(T.entrarSala) + '</button></form>' : "") +
-      nBot(T.fecharAviso, nAct("fechar-chamado"), local ? "" : "cla") + '</div></div>';
+      (aqui ? nBot(N.canais, nFaz("chamadoCanais"), "pri", "list-dashes") : "") + nBot(T.fecharAviso, nAct("fechar-chamado"), local || aqui ? "" : "cla") + '</div></div>';
   }
   if (st.instalar) {
     const direto = !EH_IOS && conviteInstalar, passos = DENTRO_DE_APP || direto ? [] : EH_IOS ? T.instIos : T.instAndroid;
@@ -346,6 +348,9 @@ function nCamada(e) {
       nBl(li("detalhes", "eye", T.avDetalhes, st.detalhes), li("silencio", "bell", T.avSilencio, silencio)) + (silencio ? '<div class="entre">' + hora("ini", T.avDas) + hora("fim", T.avAs) + '</div>' : "") +
       nBot(T.pronto, nAct("avisos-fechar"), "pri") + nBot(T.avTestar, nAct("avisos-teste"), "", "paper-plane-right") + nBot(T.avDesligar, nAct("avisos-desligar"), "per"));
   }
+  if (nFolha === "filme" && nFilme && nOnline()) return nVerFilme();
+  if (nFolha === "qr") return nVerQr();
+  if (nFolha === "canal") return nFolhaCanal();
   if (nFolha === "faixas" && nTelaTv() === "player") return nFolhaHtml("faixas", N.faixas, '<h2>' + esc(N.faixas) + '</h2>' + nListas(e));
   if (nFolha === "sair" && st.cred) return nFolhaHtml("sair", T.desconectarTv, '<div class="ch"><h2>' + esc(fmt(N.sairTit, { n: st.cred.nomeTv || T.tvPadrao })) + '</h2><p>' + esc(N.sairSub) + '</p></div>' + nBot(T.desconectarTv, nAct("desconectar"), "per", "sign-out") + nBot(N.voltar, nFaz("fecha")));
   return "";
@@ -353,15 +358,15 @@ function nCamada(e) {
 function nFecha() {
   if (st.chamado) return;
   if (st.instalar) { recusarInstalar(); return; }
-  st.ajAvisos = false; nFolha = "";
+  st.ajAvisos = false; nFolha = ""; nFilme = null; nParaCam();
   render();
 }
 
 // ---- Montagem ---------------------------------------------------------------
 const N_ABAS = [["agora", "play-circle"], ["buscar", "magnifying-glass"], ["juntos", "users-three"], ["diario", "notebook"], ["tv", "television-simple"]];
 const nAba = () => (st.tab === "grupo" ? "juntos" : st.tab === "controle" ? nSub : "diario");
-function nIr(a) {
-  nFolha = "";
+function nSelecionarAba(a) {
+  nFolha = ""; nPag = ""; nVezPag++; nOcupado = ""; nRuim = "";
   if (a === "juntos") st.tab = "grupo";
   else if (a === "diario") {
     st.tab = "resenha";
@@ -369,8 +374,11 @@ function nIr(a) {
     if (id) { st.resenha.imdbAtivo = id; if (st.resenha.carregadoImdb !== id) carregarResenhaServidor(id); }
   } else {
     st.tab = "controle"; nSub = a;
-    if (a === "buscar" && nTelaTv() === "home" && st.snap.tvOnline !== 0) nCmd("abrir_busca");
   }
+}
+function nIr(a) {
+  nSelecionarAba(a);
+  if (a === "buscar" && nTelaTv() === "home" && st.snap.tvOnline !== 0) nCmd("abrir_busca");
   render();
 }
 // O celular acompanha a TV: abre a busca com ela e volta quando ela sai.
@@ -394,13 +402,14 @@ function nVista(s) {
   if (st.codigoUrl && !st.substituirConfirmado) return { k: "trocar", semAbas: true, esq: nCh(T.substituirTitle, fmt(T.substituirSub, { n: st.cred.nomeTv || T.tvPadrao, c: fmtCod(st.codigoUrl) })),
     html: nFim(nBot(T.usarNovoCodigo, nAct("usar-novo-codigo"), "pri"), nBot(T.voltarTvAtual, nAct("manter-tv"))) };
   const fechada = s.status === "restrito" || s.status === "pausado_perfil";
-  if (nAba() === "tv" && s.status !== "pendente") return nVerTv(s);
+  if (nAba() === "tv" && s.status !== "pendente") return (nPag && (nBloqueio(s) || nPagina(e))) || nVerTv(s);
   if (st.tab === "grupo" && !fechada && s.status !== "pendente") return nVerGrupo();
   const b = nBloqueio(s);
   if (b) return b;
   if (!st.snap) return nGuarda("ligando", "television-simple", T.statusReconectando, "", "", nTvIcone("ligando", "television-simple", "pulsa"));
   if (st.tab === "resenha") return nVerResenha();
   if (st.tab === "letterboxd") return nVerLetterboxd();
+  if (e.campoId && nChave()) return nVerCampo(e);
   if (nSub === "buscar") return nVerBusca(s, e);
   const t = nTelaTv();
   if (t === "player") return nVerPlayer(e);
@@ -427,9 +436,13 @@ function render() {
   if (!app) return;
   if (nPega) { nDeve = true; return; }
   nSegue();
+  nAplicarEntrada();
+  if (!nPodeOuvir() || (nVoz && nTelaVoz !== nTelaTv())) { nVozParar(); nErroVoz = ""; }
+  if (nFilme && (!nOnline() || nFolha !== "filme")) { nFilme = null; if (nFolha === "filme") nFolha = ""; }
   const foco = document.activeElement, fId = foco?.id, fAct = foco?.dataset?.act, endereco = $("enderecoLocal")?.value;
   const s = st.snap || { status: "", nomeTv: st.cred?.nomeTv };
   const v = nVista(s), tv = nTvDe(v), info = statusCabecalho(), aba = nAba(), k = N_ABAS.findIndex((a) => a[0] === aba);
+  nManterTela(v.k);
   const abas = !!st.cred && !v.semAbas && s.status !== "pendente", camada = nCamada(nEstado()), preso = camada && !st.chamado ? " inert" : "";
   const quem = s.perfilNome || st.cred?.nomeCel || "N", largo = nLargo();
   const corpo = (largo ? "" : v.depois ? v.html + v.esq : v.esq + v.html) + (largo ? v.html : "") + (v.pe || "");
@@ -460,32 +473,50 @@ function atualizarCabecalho() {
 const nVibra = (n) => navigator.vibrate?.(n || 8);
 document.addEventListener("input", (ev) => {
   const id = ev.target.id;
-  if (id === "query" && $("nEco")) $("nEco").textContent = ev.target.value || T.buscarPlaceholder;
-  if (id !== "codInput" && id !== "gCodInput") return;
+  if (id === "nLink" && nFilme) {
+    nFilme.entrada = ev.target.value;
+    if (nFilme.erro) { nFilme.erro = ""; render(); }
+  }
+  if (id === "query") {
+    if ($("nEco")) $("nEco").textContent = ev.target.value || T.buscarPlaceholder;
+    if (nVoz || nErroVoz) { nVozParar(); nErroVoz = ""; render(); }
+  }
+  if (id !== "codInput" && id !== "gCodInput" && id !== "nQrCod") return;
   const d = ev.target.value.replace(/\D/g, ""), c = ev.target.parentNode.querySelectorAll("span");
   c.forEach((x, i) => { if (x.textContent !== (d[i] || "")) x.innerHTML = d[i] ? "<b>" + d[i] + "</b>" : ""; x.className = i === d.length ? "f" : ""; });
 });
 document.addEventListener("change", (ev) => {
+  if (ev.target.id === "nAcesa") {
+    nAcesa = ev.target.checked;
+    try { localStorage.setItem(CHAVE_ACESA, nAcesa ? "1" : "0"); } catch {}
+    render(); return;
+  }
   if (ev.target.id !== "nTema") return;
   nClaro = ev.target.checked;
   nTema(nClaro);
   try { localStorage.setItem(CHAVE_TEMA, nClaro ? "claro" : ""); } catch {}
 });
 document.addEventListener("keydown", (ev) => {
-  if (ev.key === "Escape") nFecha();
+  if (ev.key === "Escape") { nVozParar(); nFecha(); }
+  if (ev.key === "Enter" && ev.target.id === "nLink") nEnviarFilme();
   if (ev.key === "Enter" && ev.target.id === "query") ev.target.blur();
   if (ev.target.id === "nScrub" && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) { ev.preventDefault(); nBusca((Number(st.posLocal) || 0) + (ev.key === "ArrowLeft" ? -10 : 10)); }
 });
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest?.("[data-n]");
+  if (nVoz && ev.target.closest?.("[data-quick]")) { nVozParar(); render(); }
   if (ev.target.closest?.("button,label")) nVibra();
   if (!b || b.disabled) return;
   const f = b.dataset.n, v = b.dataset.v;
-  if (f === "aba") nIr(v);
+  if (f === "voz") nVozIniciar();
+  else if (f === "filme") { nMostrarFilme({ titulo: "", imdb: "", manual: true }); render(); $("nLink")?.focus(); }
+  else if (f === "enviarFilme") nEnviarFilme();
+  else if (f === "aba") nIr(v);
   else if (f === "fecha") nFecha();
   else if (f === "folha") { nFolha = v; render(); }
   else if (f === "continuar" && nUltimo) { if (nCmd("assistir", { imdb: nUltimo.imdb })) dizer(fmt(N.continuar, { n: nUltimo.titulo })); }
   else if ((f === "legenda" || f === "audio") && nCmd(f, { valor: v || "off" })) { st.snap.estado[f] = v; render(); }
+  else nFuncao(f, v);
 });
 // A carta sai voando antes de o voto seguir; se o voto for recusado, ela volta.
 document.addEventListener("click", (ev) => {
@@ -522,10 +553,11 @@ function nBusca(pos) {
 function nSolta() { nPega = null; if (nDeve) { nDeve = false; render(); } }
 document.addEventListener("pointerdown", (ev) => {
   if (nPega || ev.button) return;
-  const s = ev.target.closest?.("#nScrub"), c = ev.target.closest?.(".pilha .carta:first-child"), f = ev.target.closest?.(".folha");
+  const s = ev.target.closest?.("#nScrub"), c = ev.target.closest?.(".pilha .carta:first-child"), f = ev.target.closest?.(".folha"), a = ev.target.closest?.(".alca");
   const base = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: ev.timeStamp };
   if (s) { nPega = { ...base, tipo: "scrub", el: s, pos: st.posLocal }; s.classList.add("pega"); nMove(ev); }
   else if (c) nPega = { ...base, tipo: "carta", el: c };
+  else if (a) { nPega = { ...base, tipo: "canal", el: a.parentNode }; a.parentNode.classList.add("leva"); }
   else if (f && f.scrollTop <= 0 && !ev.target.closest("button,input,label,select,a")) nPega = { ...base, tipo: "folha", el: f };
   if (nPega) try { nPega.el.setPointerCapture(ev.pointerId); } catch {}
 });
@@ -540,7 +572,8 @@ function nMove(ev) {
   } else if (p.tipo === "carta") {
     p.el.style.transform = "translate(" + dx + "px," + dy * 0.5 + "px) rotate(" + dx * 0.06 + "deg)";
     nq(".sim", p.el).style.opacity = Math.max(0, dx / 90); nq(".nao", p.el).style.opacity = Math.max(0, -dx / 90);
-  } else { p.el.style.animation = "none"; p.el.style.transform = "translateY(" + (dy > 0 ? dy : dy / 6) + "px)"; }
+  } else if (p.tipo === "canal") nMoveCanal(p, ev);
+  else { p.el.style.animation = "none"; p.el.style.transform = "translateY(" + (dy > 0 ? dy : dy / 6) + "px)"; }
 }
 document.addEventListener("pointermove", nMove);
 function nLarga(ev) {
@@ -560,7 +593,8 @@ function nLarga(ev) {
       p.el.animate([{ transform: p.el.style.transform }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(.2,1.2,.3,1)" });
       p.el.style.transform = "none"; nq(".sim", p.el).style.opacity = 0; nq(".nao", p.el).style.opacity = 0;
     }
-  } else {
+  } else if (p.tipo === "canal") nSoltaCanal(p);
+  else {
     nPega = null;
     if (vale && dy > 90) nFecha();
     else { p.el.animate([{ transform: p.el.style.transform }, { transform: "none" }], { duration: 400, easing: "cubic-bezier(.2,1.2,.3,1)" }); p.el.style.transform = ""; }
@@ -569,12 +603,13 @@ function nLarga(ev) {
 }
 document.addEventListener("pointerup", nLarga);
 document.addEventListener("pointercancel", nLarga);
-setInterval(() => { if (!nPega) nPinta(); }, 1000);
 
 // iPhone Duo e telas largas: fechado, aberto e na mesa.
 function nMede() {
   const w = window.innerWidth || 0, h = window.innerHeight || 0, a = document.activeElement;
   if (!w || (/^(INPUT|TEXTAREA)$/.test(a?.tagName || "") && w === nMede.w)) return;
+  // O Safari do Duo pode ampliar o layout ate a borda por baixo da barra lateral.
+  if (nMede.w !== w) document.documentElement.style?.setProperty("--janela", w + "px");
   nMede.w = w;
   const toque = !!window.matchMedia?.("(pointer: coarse)").matches;
   const p = !toque ? "" : w > h ? (w >= 600 && h >= 480 ? "aberto" : "") : w >= 600 ? "mesa" : w >= 440 && w / h > 0.6 ? "fechado" : "";
@@ -583,6 +618,5 @@ function nMede() {
   if (p) document.documentElement.dataset.duo = p; else delete document.documentElement.dataset.duo;
   render();
 }
-nMede();
 window.addEventListener?.("resize", nMede);
 `;

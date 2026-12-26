@@ -89,12 +89,17 @@ static void testar_dedup_e_privacidade(void) {
   assert(m.temBusca == 1);
   assert(m.cmdN == 1);
 
+  const char *pedido = "{\"t\":\"cofre\",\"geracao\":1,\"celId\":\"c1\",\"k\":\"k\",\"n\":\"n\",\"c\":\"c\"}";
+  assert(comp_motor_receber_ws(&m, pedido, strlen(pedido)) == 1);
+  assert(m.cofreN == 1);
+
   /* Enter profile choice -> bumps geracao (1 -> 2), clears queues, scrubs consulta/titulo. */
   st.emEscolha = 1;
   assert(comp_motor_publicar_estado(&m, &st) == 1);
   assert(m.geracao == 2u);
   assert(m.temBusca == 0);
   assert(m.cmdN == 0);
+  assert(m.cofreN == 0);
   assert(m.estado.consulta[0] == '\0');
   assert(comp_motor_pegar_busca(&m, q, sizeof q) == 0);
   assert(comp_motor_pegar_cmd(&m, &cmd) == 0);
@@ -231,6 +236,18 @@ static void testar_foco_unico_pareamento_revogar(void) {
          92) == 1);
   assert(comp_motor_pegar_cmd(&m, &cmd) == 1);
   assert(cmd.tipo == COMP_CMD_SEEK_REL && cmd.delta == -10);
+
+  /* Voz e compartilhamento usam os mesmos comandos das TVs já instaladas. */
+  {
+    const char busca[] = "{\"t\":\"cmd\",\"geracao\":1,\"celId\":\"c1\",\"op\":\"abrir_busca\",\"valor\":\"Cidade de Deus\"}";
+    const char filme[] = "{\"t\":\"cmd\",\"geracao\":1,\"celId\":\"c1\",\"op\":\"assistir\",\"imdb\":\"tt1160419\"}";
+    assert(comp_motor_receber_ws(&m, busca, sizeof busca - 1) == 1);
+    assert(comp_motor_pegar_cmd(&m, &cmd) == 1);
+    assert(cmd.tipo == COMP_CMD_ABRIR_BUSCA && strcmp(cmd.valor, "Cidade de Deus") == 0);
+    assert(comp_motor_receber_ws(&m, filme, sizeof filme - 1) == 1);
+    assert(comp_motor_pegar_cmd(&m, &cmd) == 1);
+    assert(cmd.tipo == COMP_CMD_ASSISTIR && strcmp(cmd.imdb, "tt1160419") == 0);
+  }
 
   assert(comp_motor_gerar_sala_bilhete_json("S1", "445566", NULL, buf, sizeof buf) == 1);
   assert(strstr(buf, "\"t\":\"sala_bilhete\"") != NULL && strstr(buf, "445566") != NULL);
@@ -1320,6 +1337,8 @@ static float uiAlfaFoco;
 static int uiSawGrupo = 0;
 static int uiSawResenha = 0;
 static int uiSawLetterboxd = 0;
+static int uiSawAcessos = 0;
+static int uiSawPin = 0;
 static char uiUltMotivo[32];
 
 int companion_iniciar(void) { return 1; }
@@ -1483,6 +1502,8 @@ const char *i18n(const char *s) {
   if (strstr(s, "grupo")) uiSawGrupo = 1;
   if (strstr(s, "resenhas")) uiSawResenha = 1;
   if (strstr(s, "Letterboxd")) uiSawLetterboxd = 1;
+  if (strstr(s, "editar canais e fontes") && strstr(s, "registro da TV")) uiSawAcessos = 1;
+  if (strstr(s, "PINs só podem ser digitados na TV")) uiSawPin = 1;
   return s;
 }
 void ponteiro_camada(void) { uiCliques = uiFocos = 0; uiAlfaFoco = 0; }
@@ -1772,11 +1793,13 @@ int main(void) {
   assert(companionui_evento(&ev) == 1);
   ui_soltar(ev);
   uiSawGrupo = uiSawResenha = uiSawLetterboxd = 0;
+  uiSawAcessos = uiSawPin = 0;
   companionui_atualizar(0.5f, 200u);
   companionui_desenhar(200u);
   assert(strcmp(uiQrUrl, "https://j.local/c/483921") == 0);
   assert(uiClockOverlap == 0);
   assert(uiSawGrupo && uiSawResenha && uiSawLetterboxd);
+  assert(uiSawAcessos && uiSawPin);
 
   /* Toggle scope via RIGHT arrow -> escopoCasa = 1. */
   ev.key.keysym.sym = SDLK_RIGHT;
