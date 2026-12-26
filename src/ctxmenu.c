@@ -2474,7 +2474,8 @@ static void linhaCtxTinta(GfxRect r, const char *rot, const char *icone, float f
     if (k > 0.01f) gfx_cor(r, 0.5f, tinta, tinta, tinta, .12f * k * a);
   } else if (k > 0.01f) {
     if (listaTv) {
-      if (ajustes_vidro())
+      if (ajustes_player_foco) gfx_foco_pintar(r, T21_R_ROW / r.h, k, a);
+      else if (ajustes_vidro())
         gfx_cor(r, T21_R_ROW / r.h, 1, 1, 1, k * a * (NV_C_GLASS_ROW_FOCUS & 255u) / 255.0f);
       else
         gfx_cor(r, T21_R_ROW / r.h,
@@ -3614,7 +3615,9 @@ int ctx_inline_painel_ativo(void) { return aberto && modoInline() && pagina == 0
 #endif
 void ctx_inline_pedir(int on) { inlinePend = on; }
 static int modoInline(void) { return inlineOn && doPainel && !doSocial && !doLista && !soFileira; }
-float ctx_estilo_t(void) { return estPag; }
+// So com a pagina na tela: aplicar o estilo fecha o menu e `pagina` fica em 1, com estPag
+// em 1 para a ilha apagar inteira. A Home, nessa hora, ja mostra todas as fileiras.
+float ctx_estilo_t(void) { return aberto ? estPag : anim * estPag; }
 float ctx_inline_t(void) { return modoInline() ? (anim < 0.0f ? 0.0f : anim > 1.0f ? 1.0f : anim) : 0.0f; }
 static CtxInfoEstado estInline(const CatItem *ci) {
   CtxInfoEstado e; e.salvo = tituloSalvo(ci); e.visto = historicoDe(ci); return e;

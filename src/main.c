@@ -103,6 +103,7 @@
 #include "sync.h"
 #include "traktauth.h"
 #include "simklauth.h"
+#include "simklprox.h"
 #include "app.h"
 #include "okgesto.h"
 #include "conquistas.h"
@@ -789,6 +790,15 @@ static int telaHz(void) {
   SDL_DisplayMode modo;
   return SDL_GetCurrentDisplayMode(0, &modo) == 0 ? modo.refresh_rate : 0;
 }
+// O painel que a escada de efeitos usa como meta. No modo celular so conta abaixo
+// de 60: a 50 Hz a meta de 60 nunca chega e o efeito reduzido nao voltava; acima
+// de 60 a meta continua 60 (telefone de 120 Hz).
+#if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
+static int hzDaUi(void) {
+  int hz = telaHz();
+  return resolucaoDaTv() || hz < 60 ? hz : 0;
+}
+#endif
 static int resolucaoTvJanela(Uint32 agora, Uint32 inicio, int w, int h, int pedidoW, int pedidoH) {
 #ifdef NV_TOUCH_UI
   if (!resolucaoDaTv()) return 0;
@@ -1343,6 +1353,10 @@ int main(int argc, char **argv) {
 #endif
   NV_ETAPA("SDL_Init");
   arranque_etapa("SDL_Init");
+#ifdef _WIN32
+  // Sem isto o Windows desenha a janela em 96 dpi e a amplia: 4K a 150% saia borrado.
+  SDL_SetHint(SDL_HINT_WINDOWS_DPI_AWARENESS, "permonitorv2");
+#endif
   if (SDL_Init(SDL_INIT_VIDEO) != 0) { printf("SDL_Init: %s\n", SDL_GetError()); return 1; }
 #ifdef NV_DESKTOP_RELEASE
   SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER);
@@ -1356,7 +1370,7 @@ int main(int argc, char **argv) {
   // Antes de qualquer fio: ver nv_blindar_formatos em sdlcompat.h (issue #65).
   nv_blindar_formatos();
 
-#if (defined(__APPLE__) && !defined(NV_IOS)) || defined(_WIN32)
+#if (defined(__APPLE__) && !defined(NV_IOS)) || defined(_WIN32) || (defined(NV_LINUX_DESKTOP) && defined(NV_DESKTOP_MPV))
   // Perfil de compatibilidade: e o unico do macOS que ainda aceita GLSL 1.20 e
   // as funcoes fixas que o GLES2 tem como core.
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_COMPATIBILITY);
@@ -1560,6 +1574,10 @@ int main(int argc, char **argv) {
     SDL_GL_SetAttribute(SDL_GL_ALPHA_SIZE, 2);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
   }
+#endif
+#if defined(_WIN32) && !defined(NV_DESKTOP_UI)
+  // Tela de TV no PC: tela cheia na resolucao do monitor. NUVIO_JANELA=1 abre em janela.
+  if (getenv("NUVIO_JANELA")) flags |= SDL_WINDOW_RESIZABLE; else flags |= SDL_WINDOW_FULLSCREEN_DESKTOP;
 #endif
 #ifdef NV_DESKTOP_UI
   pedeW = NV_DESKTOP_WINDOW_W; pedeH = NV_DESKTOP_WINDOW_H;
@@ -2022,6 +2040,7 @@ int main(int argc, char **argv) {
   // passar do metahub (1920, barato) para a reserva do TMDB sem pedir duas
   // vezes a mesma arte que nao existe. Ver artehero.h.
   artehero_definir_falhou(tex_falhou);
+  artehero_definir_foto(arte_reserva_foto);
   // "Destaque com outra arte" confere se a outra arte nao e o MESMO arquivo
   // do card (mesma url real ou mesmos bytes) — artereserva.h.
   artehero_definir_igual(arte_mesma_imagem);
@@ -2048,6 +2067,7 @@ int main(int argc, char **argv) {
   // Se a tela de escolha trocar o perfil, app.c chama traktauth_trocar_perfil.
   traktauth_carregar_perfil(perfis_ativo());
   simklauth_carregar_perfil(perfis_ativo());
+  simklprox_fotos();
   NV_ETAPA("app_iniciar");
   arranque_etapa("app_iniciar");
   if (!app_iniciar(dirArte)) return 1;
@@ -2122,6 +2142,7 @@ int main(int argc, char **argv) {
   trakt_carregar(dirArte);
   desc_tmdb(dirArte);
   desc_espera_addons_definir(esperaAddonsDaConta);
+  { SimklProxListas l; desc_simkl_listas(&l); simklprox_listas(&l); }
 #if defined(NV_DESKTOP_RELEASE) || defined(NV_LINUX_DESKTOP)
   if (!getenv("NUVIO_UI_PREVIEW") || strcmp(getenv("NUVIO_UI_PREVIEW"), "1"))
 #endif
@@ -2149,7 +2170,7 @@ int main(int argc, char **argv) {
 #if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
   int gpuRelatoCena = 0, gpuRelatoCheia = 0, gpuRelatoMisto = 0;
   RitmoUi ritmoUi = {0}, ritmoMov = {0};
-  int hzUi = resolucaoDaTv() ? telaHz() : 0;
+  int hzUi = hzDaUi();
   // Swap cadence can fall with FPS; prefer the panel's advertised refresh.
   double gpuRelatoPeriodo = hzUi > 0 ? 1000.0 / hzUi : 16.70;
 #endif
@@ -2760,6 +2781,7 @@ int main(int argc, char **argv) {
     gpun_quadro_fim();
 #ifdef NV_DESKTOP_MPV
     video_desktop_render(dw, dh);
+    video_desktop_opaca();
 #endif
     fDes = NV_DT(t0);
     fGfxMs = gfx_ms_rect; fTexMs = tex_ms_busca;
@@ -2946,11 +2968,11 @@ int main(int argc, char **argv) {
           setlocale(LC_NUMERIC, "C");
         } }
 #if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
-      int hzAgora = resolucaoDaTv() ? telaHz() : 0;
+      int hzAgora = hzDaUi();
       if (hzAgora != hzUi) {
         gpuRelatoMisto = 1;  // a janela atravessou uma troca de frequencia
         hzUi = hzAgora;
-        if (hzUi > 0) gpuRelatoPeriodo = 1000.0 / hzUi;
+        gpuRelatoPeriodo = hzUi > 0 ? 1000.0 / hzUi : 16.70;
       } else if (ritmoUi.n) {
         printf("[ritmo-ui] hz=%d n=%u fps=%.1f atrasos=%u acima100=%u movDetalhe=%u/%.1fms atrasosMov=%u\n",
                hzUi, ritmoUi.n, 1000.0 * ritmoUi.n / ritmoUi.ms, ritmoUi.atrasados, ritmoUi.pausas,
