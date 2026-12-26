@@ -3615,7 +3615,9 @@ int ctx_inline_painel_ativo(void) { return aberto && modoInline() && pagina == 0
 #endif
 void ctx_inline_pedir(int on) { inlinePend = on; }
 static int modoInline(void) { return inlineOn && doPainel && !doSocial && !doLista && !soFileira; }
-float ctx_estilo_t(void) { return estPag; }
+// So com a pagina na tela: aplicar o estilo fecha o menu e `pagina` fica em 1, com estPag
+// em 1 para a ilha apagar inteira. A Home, nessa hora, ja mostra todas as fileiras.
+float ctx_estilo_t(void) { return aberto ? estPag : anim * estPag; }
 float ctx_inline_t(void) { return modoInline() ? (anim < 0.0f ? 0.0f : anim > 1.0f ? 1.0f : anim) : 0.0f; }
 static CtxInfoEstado estInline(const CatItem *ci) {
   CtxInfoEstado e; e.salvo = tituloSalvo(ci); e.visto = historicoDe(ci); return e;

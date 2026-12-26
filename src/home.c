@@ -6093,7 +6093,9 @@ static void m6LuzDin(Uint32 agora) {
     static float sx = 0.3f, sy = 0.6f; static Uint32 ult;
     float dt = ult ? fminf((float)(agora - ult) / 1000.0f, 0.1f) : 0.0f, ax = sx, ay = sy;
     ult = agora ? agora : 1u;
-    if (temItemFoco && !focoHero) { ax = (itemFoco.rect.x + itemFoco.rect.w * 0.5f) / NV_TELA_W;
+    // temItemFoco zera antes do fundo e so volta quando o cartao e desenhado: vale o
+    // retangulo do quadro anterior, senao a luz ficava parada onde nasceu.
+    if (itemFoco.rect.w > 0.0f && !focoHero) { ax = (itemFoco.rect.x + itemFoco.rect.w * 0.5f) / NV_TELA_W;
                                     ay = (itemFoco.rect.y + itemFoco.rect.h * 0.5f) / NV_TELA_H; }
     ax = anim_clamp(ax, 0.0f, 1.0f); ay = anim_clamp(ay, 0.1f, 1.0f);
     sx = anim_mola(sx, ax, dt, 2.4f); sy = anim_mola(sy, ay, dt, 2.4f);
@@ -11859,6 +11861,12 @@ static void home_desenhar_(Uint32 agora) {
           }
           if(tipo==FILEIRA_TOP10 && fileiras[r].stackN) {
             pilhaFoco = focoHero ? 0.0f : f;
+            if (pilhaFoco > 0.01f && gfx_home_estilo == 3) {   // Projecao: a luz da arte do painel, como nos outros cartoes
+              const char *luz = arte_por_identidade(fileiraItemIndice(&fileiras[r], c * 3), 1);
+              float asp = luz && luz[0] ? tex_aspecto(luz) : 0.0f;
+              brilhoGuardar(r, (GfxRect){ px, py, w, h }, (GfxRect){ px, py, w, h }, luz, larguraDe(FILEIRA_TOP10),
+                            asp > 0.01f ? asp : w / h, pilhaFoco);
+            }
             desenhaPilha(&fileiras[r], c, fileiras[r].stackN, px, py, h, 1.0f);
             pilhaFoco = 0.0f;
             if(foco.fileira==r)temItemFoco=0;
@@ -12041,8 +12049,7 @@ static void home_desenhar_(Uint32 agora) {
           // (brilhosPintar), e nenhum cartao fica sob a luz. O halo atras do
           // cartao saiu de todos os acabamentos (dono, 24/12/2026).
           if (t && f > 0.01f && !focoHero && tipo != FILEIRA_SOCIAL &&
-              tipo != FILEIRA_CATALOGOS && tipo != FILEIRA_HEROI && tipo != FILEIRA_FICHA &&
-              gfx_home_estilo == 3) {
+              tipo != FILEIRA_CATALOGOS && gfx_home_estilo == 3) {
             // Aberto, sao DUAS luzes paradas (a do cartaz fechado e a da arte
             // deitada aberta) que se fundem: nenhuma e desfocada de novo pela
             // largura do quadro.

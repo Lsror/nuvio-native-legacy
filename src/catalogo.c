@@ -3070,7 +3070,7 @@ int cat_episodio_na_cortada(int indice, const char *id, int t, int e) {
   catTravar();
   pthread_mutex_lock(&epTrava);
   if (episodioFaixaValidaEx(indice, id, 0) && itens[indice].epsParciais == CAT_EPS_CORTADA) {
-    const CatEp *v = eps + epIni[indice];
+    const CatEp *v = epFaixa[epIni[indice]];
     int q = epQtd[indice];
     r = 1;
     for (int i = 0; i < q; i++)

@@ -10180,7 +10180,7 @@ void gfx_projecao(GfxRect r, GLuint tex, float a) {
 #define SALA_ALVOS 3
 static GfxMini salaAlvo[SALA_ALVOS];
 static int salaAtual = -1, salaPede;
-static float salaK[10], salaFeito[10];
+static float salaK[11], salaFeito[11];   // o ultimo e o pontilhado: assado com ele, muda com ele
 static GLuint salaTex[2], salaTexFeito[2];
 static void salaAssar(void) {
   if (!salaPede) return;
@@ -10210,9 +10210,9 @@ static void salaEsquecer(GLuint tex) { if (tex == salaTex[0] || tex == salaTex[1
 void gfx_sala_fundo(const float topo[3], float queda, const GLuint tex[2], const float asp[2],
                     const float a[2], float cx, float cy) {
   const GfxRect tela = { 0, 0, NV_TELA_W, NV_TELA_H };
-  float k[10] = { topo[0], topo[1], topo[2], queda, asp[0], asp[1], a[0], a[1], cx, cy };
+  float k[11] = { topo[0], topo[1], topo[2], queda, asp[0], asp[1], a[0], a[1], cx, cy, ajustes_suavizar_degrades() };
   int mudou = salaAtual < 0 || tex[0] != salaTexFeito[0] || tex[1] != salaTexFeito[1];
-  for (int i = 0; i < 10 && !mudou; i++) mudou = fabsf(k[i] - salaFeito[i]) > 0.002f;
+  for (int i = 0; i < 11 && !mudou; i++) mudou = fabsf(k[i] - salaFeito[i]) > 0.002f;
   if (mudou) { memcpy(salaK, k, sizeof k); salaTex[0] = tex[0]; salaTex[1] = tex[1]; salaPede = 1; }
   if (salaAtual < 0 || !salaAlvo[salaAtual].tex) return;   // 1o quadro: fica o degrade que ja esta pendente
   dinPendente = dinAdiado = 0; ambPendente = 0; ambIntacta = 0;   // cobre a tela, opaco
@@ -10227,7 +10227,7 @@ void gfx_sala_fundo(const float topo[3], float queda, const GLuint tex[2], const
 // deixavam o destaque em 24-30 fps. Os degrades so mudam com a paleta da arte.
 static GfxMini veuAlvo[SALA_ALVOS];
 static int veuAtual = -1, veuPede;
-static float veuK[9], veuFeito[9];
+static float veuK[10], veuFeito[10];   // o ultimo e o pontilhado, como na sala
 static void veuAssar(void) {
   if (!veuPede) return;
   veuPede = 0;
@@ -10250,12 +10250,13 @@ static void veuAssar(void) {
   veuAtual = n;
 }
 int gfx_veu_assado(const float base[3], const float sombra[3], const float luz[3]) {
-  float k[9]; int mudou = veuAtual < 0;
+  float k[10]; int mudou = veuAtual < 0;
   static int ligado = -1;   // NUVIO_OPT_OFF=herolz: os degrades direto na tela
   if (ligado < 0) { const char *e = getenv("NUVIO_OPT_OFF"); ligado = !(e && gfxOptContem(e, "herolz")); }
   if (!ligado) return 0;
   memcpy(k, base, 3 * sizeof *k); memcpy(k + 3, sombra, 3 * sizeof *k); memcpy(k + 6, luz, 3 * sizeof *k);
-  for (int i = 0; i < 9 && !mudou; i++) mudou = fabsf(k[i] - veuFeito[i]) > 0.0015f;
+  k[9] = ajustes_suavizar_degrades();
+  for (int i = 0; i < 10 && !mudou; i++) mudou = fabsf(k[i] - veuFeito[i]) > 0.0015f;
   if (mudou) { memcpy(veuK, k, sizeof k); veuPede = 1; }
   return veuAtual >= 0 && veuAlvo[veuAtual].tex != 0;
 }

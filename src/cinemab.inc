@@ -69,6 +69,7 @@ static float cbLiParado;
 static void cbTodos(float y, int foco, float a);
 static float cbTodosW(void);
 static void cbGrande(GfxRect r, const char *url, float raio);
+static void cbGrandeOculto(int o);
 static int  cbGrandeParado(void);
 static void cbTrFechar(void);
 static float cbDeMarca(const char *logo, float x, float y, float hMax, float wMax, float a);
@@ -166,7 +167,7 @@ static int cbTem(int s) {
   }
   return 0;
 }
-static int cbVoltaSecPendente = -2, cbVoltaItem;
+static int cbVoltaSecPendente = -2, cbVoltaItem, cbVoltaAba;
 static int cbRelFoco, cbElFoco, cbColFoco;   // as secoes de onde se abre outro titulo
 static float cbRelPos, cbElPos, cbColPos;
 static int cbModo(void);
@@ -174,8 +175,10 @@ static int cbFoTem(int s);
 static void cbEpSincronizar(void);
 static int cbItemSecao(void) {
   int s = cbSecao();
+  if (s == CB_ELENCO && cbFo && cbFoAba) return cbFoCur;   // a pessoa da equipe, na aba dela
   return s == CB_REL ? cbRelFoco : s == CB_ELENCO ? cbElFoco : s == CB_COL ? cbColFoco : 0;
 }
+static int cbAbaSecao(void) { return cbSecao() == CB_ELENCO && cbFo ? cbFoAba : 0; }
 static int cbPosSecao(int sec) {
   int pos;
   for (pos = 1; pos <= cbN; pos++) if (cbLista[pos] == sec) return pos;
@@ -201,15 +204,16 @@ static void cbMontar(void) {
       cbVoltaSecPendente = -2;
       // O item de onde a pessoa saiu, e a lista se era nela que estava (cbIrPara).
       if (cbSecao() == CB_REL) cbRelPos = (float)(cbRelFoco = cbVoltaItem);
-      else if (cbSecao() == CB_ELENCO) cbElPos = (float)(cbElFoco = cbVoltaItem);
+      else if (cbSecao() == CB_ELENCO && !cbVoltaAba) cbElPos = (float)(cbElFoco = cbVoltaItem);
       else if (cbSecao() == CB_COL) cbColPos = (float)(cbColFoco = cbVoltaItem);
       else if (cbSecao() == CB_EPI) cbEpSincronizar();
-      if (cbModo() && cbFoTem(cbSecao())) cbFoAbrir(cbSecao());
+      if ((cbModo() || cbVoltaAba) && cbFoTem(cbSecao())) cbFoAbrir(cbSecao());
+      if (cbVoltaAba && cbFo) { cbFoAba = cbVoltaAba; cbFoCur = cbVoltaItem; cbVoltaAba = 0; }
     }
   }
   if (cbAt > cbN) cbAt = cbN;
 }
-static void cbPrepararVolta(int sec, int item) { cbVoltaSecPendente = sec; cbVoltaItem = item; }
+static void cbPrepararVolta(int sec, int item, int aba) { cbVoltaSecPendente = sec; cbVoltaItem = item; cbVoltaAba = aba; }
 static void cbReiniciar(void) {
   const CatItem *ci = cat_item(idx);
   int voltaSec = cbVoltaSecPendente;
@@ -1267,6 +1271,7 @@ static void cbEpLado(float a) {
   static CbTroca tr = CB_TROCA_PRONTA;
   static int cur = -1, ant = -1;
   static char url[600], dono;
+  static int oculto;
   static CbTxt vb;
   int abs = epAbsoluto(cbEpCol);
   const CatEp *e = cbEp(cbEpCol);
@@ -1274,8 +1279,9 @@ static void cbEpLado(float a) {
   if (abs != cur) { if (cbTrocaVai(&tr)) ant = cur; cur = abs; }
   cbTrocaPasso(&tr, cbDt);
   // Com a tecla presa so a lista anda; a foto espera o foco parar.
-  if (!url[0] || cbLiParado > 0.07f) snprintf(url, sizeof url, "%s", e->thumb[0] ? cbUrlTam(e->thumb, "w780") : "");
+  if (!url[0] || cbLiParado > 0.07f) { snprintf(url, sizeof url, "%s", e->thumb[0] ? cbUrlTam(e->thumb, "w780") : ""); oculto = epOculto(e); }
   cbGrande(cbFo ? (GfxRect){ 120.0f, 730.0f, 480.0f, 270.0f } : (GfxRect){ 120.0f, 621.0f, 640.0f, 360.0f }, url, 22.0f);
+  cbGrandeOculto(oculto);
   a *= cbFo ? anim_clamp((cbFoE - 0.82f) * 7.0f, 0, 1) : anim_clamp(2.2f * cbFoE - 1.2f, 0, 1);   // depois que o cartao encolheu
   if (tr.sai > 0.0f && ant >= 0) cbEpLadoTexto(ant, NULL, tr.sai, a);
   cbEpLadoTexto(cur, &tr, 1.0f, a);
@@ -1416,13 +1422,15 @@ static void cbLadoBotao(const char *ico, const char *rot, float a) {
 // de forma (retrato -> trailer -> disco) com o pe parado em 1000, e a imagem cruza
 // dentro dele. Cada pagina diz onde o quer e com que imagem; quem desenha e
 // cbDesenhar, depois do conteudo.
-static struct { GfxRect r, v, quer; float raio, a, t; char url[600], ant[600]; int pediu, vivo; } cbGd = { .t = 1.0f };
+static struct { GfxRect r, v, quer; float raio, a, t; char url[600], ant[600]; int pediu, vivo, oculto, ocultoAnt; } cbGd = { .t = 1.0f };
 static int cbSaindoConteudo;   // desenhando a pagina que sai: ela nao manda no cartao
+static void cbGrandeOculto(int o) { cbGd.oculto = o; }
 static void cbGrande(GfxRect r, const char *url, float raio) {
   if (cbSaindoConteudo) return;
   cbGd.quer = r; cbGd.raio = raio; cbGd.pediu = 1;
   if (!url) url = "";
   if (strcmp(url, cbGd.url)) {
+    cbGd.ocultoAnt = cbGd.oculto; cbGd.oculto = 0;   // quem esconde (cbEpLado, cbFoAbrir) marca logo depois
     if (cbGd.vivo) { snprintf(cbGd.ant, sizeof cbGd.ant, "%s", cbGd.url); cbGd.t = 0.0f; } else { cbGd.ant[0] = 0; cbGd.t = 1.0f; }
     snprintf(cbGd.url, sizeof cbGd.url, "%s", url);
   }
@@ -1430,8 +1438,9 @@ static void cbGrande(GfxRect r, const char *url, float raio) {
 static int cbGrandeParado(void) {
   return cbGd.vivo && cbGd.t >= 1.0f && fabsf(cbGd.r.w - cbGd.quer.w) < 0.5f && fabsf(cbGd.r.h - cbGd.quer.h) < 0.5f;
 }
-static void cbGrandeImg(const char *u, GfxRect r, float a) {
+static void cbGrandeImg(const char *u, int oculto, GfxRect r, float a) {
   GLuint t = u[0] && !tex_falhou(u) ? tex_obter(u) : 0;
+  if (t && oculto) t = gfx_desfocado(t, u);   // sem spoilers: sem o desfoque pronto, nao mostra
   if (a <= 0.002f) return;
   if (t) gfx_arte_cover_pb(r, t, tex_aspecto(u), cbGd.raio, 0, 0.0f, a * arteChega(u, 1));
 }
@@ -1461,11 +1470,11 @@ static void cbGrandeDesenhar(float a) {
     espera = pronta || nada ? 0.0f : espera + dt;
     // A antiga so segura o lugar enquanto a nova esta chegando, nunca o de quem nao tem foto.
     if (!pronta && !nada && espera < 0.45f && cbGd.t < 1.0f) cbGd.t = 0.0f;
-    if (cbGd.t < 1.0f) cbGrandeImg(cbGd.ant, cbGd.r, nada ? a * (1.0f - anim_suave(cbGd.t)) : a);
-    if (pronta) cbGrandeImg(cbGd.url, cbGd.r, a * anim_suave(cbGd.t));
+    if (cbGd.t < 1.0f) cbGrandeImg(cbGd.ant, cbGd.ocultoAnt, cbGd.r, nada ? a * (1.0f - anim_suave(cbGd.t)) : a);
+    if (pronta) cbGrandeImg(cbGd.url, cbGd.oculto, cbGd.r, a * anim_suave(cbGd.t));
     else if (nada) cbIcone("aj_user", cbGd.r.x + cbGd.r.w * 0.5f - 44.0f, cbGd.r.y + cbGd.r.h * 0.5f - 44.0f, 88.0f, NV_C_GLASS_FG_32, a * anim_suave(cbGd.t) * (cbFoUlt == CB_FO_ELENCO));
-  } else if (cbGd.t < 0.5f) cbGrandeImg(cbGd.ant, cbGd.r, a * (1.0f - cbGd.t * 2.0f));
-  else cbGrandeImg(cbGd.url, cbGd.r, a * anim_suave(cbGd.t * 2.0f - 1.0f));
+  } else if (cbGd.t < 0.5f) cbGrandeImg(cbGd.ant, cbGd.ocultoAnt, cbGd.r, a * (1.0f - cbGd.t * 2.0f));
+  else cbGrandeImg(cbGd.url, cbGd.oculto, cbGd.r, a * anim_suave(cbGd.t * 2.0f - 1.0f));
 }
 
 // ---- a fila -----------------------------------------------------------------

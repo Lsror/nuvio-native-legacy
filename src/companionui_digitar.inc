@@ -135,6 +135,33 @@ static void digitar_celular(GfxRect folha, const char *cod, int vale, Uint32 ago
   gfx_cor((GfxRect){ k.x + 70, k.y + 46, 200, 9 }, .5f, 1, 1, 1, .16f * a);
   gfx_recorte_voltar(rec);
 }
+#define NV_CP_FOLHA_R    NV_R_ISLAND
+static GLuint blur_fixo(void) {
+  if (!ajustes_vidro() || gfx_efeitos_leves() || gfx_efeitos_minimos()) return 0;
+  return gfx_modal_blur_obter();
+}
+
+static void folha_material(GfxRect r, GLuint fundo, float a) {
+  if (a <= 0 || r.w <= 0 || r.h <= 0) return;
+  float raio = NV_CP_FOLHA_R / r.h;
+  unsigned sombra = NV_C_VEU_MOMENTO_VIDRO;
+  sombra = (sombra & ~255u) | (unsigned)((sombra & 255u) * a + .5f);
+  gfx_sombra_caixa(r, NV_CP_FOLHA_R, 0, NV_SP_BLOCKS, NV_SP_FLOW00_IME, sombra);
+  if (fundo) {
+    /* A captura fica no espaço da tela. Só o recorte da folha acompanha
+     * a altura do T8. O véu incide também na região sob o vidro. */
+    const float aspecto = (float)NV_TELA_W / NV_TELA_H;
+    float anterior = gfx_tex_aspect_atual;
+    gfx_tex_aspect_atual = aspecto;
+    gfx_rect(r, fundo, GFX_TELA_ARTE, 0, aspecto, 0, raio, 1, 1, 1, a);
+    gfx_tex_aspect_atual = anterior;
+    tok_cor(r, raio, NV_C_VEU_TELA_VIDRO, a);
+  }
+  tok_cor(r, raio, ajustes_vidro() ? NV_C_GLASS_MODAL : NV_C_GLASS_SOLID, a);
+  if (ajustes_vidro())
+    gfx_brilho_topo(r, raio, NV_SP_FLOW00_HAIRLINE / r.h, GFX_TOK_RGB(NV_C_STROKE_SOFT),
+                    a * GFX_TOK_A(NV_C_STROKE_SOFT));
+}
 static void digitar_desenhar(float a, Uint32 agora) {
   const CompPareamentoInfo *pi = &U.parInfo;
   const CompParEstado e = pi->estado;

@@ -91,6 +91,7 @@ static void cbFoAbrir(int s) {
     cbGd.r = (GfxRect){ 120.0f, 621.0f, 640.0f, 360.0f }; cbGd.v = (GfxRect){ 0, 0, 0, 0 };
     cbGd.vivo = 1; cbGd.a = cbGd.t = 1.0f; cbGd.ant[0] = 0;
     snprintf(cbGd.url, sizeof cbGd.url, "%s", e && e->thumb[0] ? cbUrlTam(e->thumb, "w780") : "");
+    cbGd.oculto = e && epOculto(e);
   }
 }
 static void cbIrPara(int pos);
