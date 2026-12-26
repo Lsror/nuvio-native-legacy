@@ -2,14 +2,17 @@
 // verdade e sem desenhar nada.
 #define extras_n_relacionados relQuantos
 #define extras_relacionado_imdb relId
+#define equipe_n eqN
 #include "ilhaacao.h"
 #include "../src/detail.c"
 #undef extras_n_relacionados
 #undef extras_relacionado_imdb
+#undef equipe_n
 #include <assert.h>
 #include "dados.h"
 static int relTotal = 20;
 int relQuantos(void) { return relTotal; }
+int eqN(int g) { return g == 1 ? 8 : 0; }
 const char *relId(int i) { (void)i; return "fixture-rel"; }
 
 static void tecla(Uint32 tipo, SDL_Keycode k) {
@@ -50,7 +53,7 @@ static void voltar(void) {
   detail_volta_notar(1); idx = 1; cbConferirTitulo();      // abre o outro titulo
   assert(nVolta == 1 && cbAt == 0 && !cbFo && cbRelFoco == 0);
   nVolta = 0; idx = 0; relTotal = 0;                       // Voltar: os relacionados ainda nao chegaram
-  cbPrepararVolta(voltaEstado[0].cbSec, voltaEstado[0].cbItem); cbConferirTitulo();
+  cbPrepararVolta(voltaEstado[0].cbSec, voltaEstado[0].cbItem, voltaEstado[0].cbAba); cbConferirTitulo();
   assert(cbSecao() != CB_REL && !cbFo);
   relTotal = 20; cbMontar();
   assert(cbSecao() == CB_REL && cbFo == CB_FO_REL && cbRelFoco == 16);
@@ -58,8 +61,28 @@ static void voltar(void) {
   cbFoFechar(); assert(!cbModo());
   detail_volta_notar(1); idx = 1; cbConferirTitulo();
   nVolta = 0; idx = 0;
-  cbPrepararVolta(voltaEstado[0].cbSec, voltaEstado[0].cbItem); cbConferirTitulo();
+  cbPrepararVolta(voltaEstado[0].cbSec, voltaEstado[0].cbItem, voltaEstado[0].cbAba); cbConferirTitulo();
   assert(cbSecao() == CB_REL && !cbFo && cbRelFoco == 16);
+}
+// A pessoa da equipe volta para a aba dela, e nao para a mesma linha do elenco.
+static void voltarEquipe(void) {
+  na(CB_ELENCO);
+  cbFoAba = 2; cbFoCur = 5; cbElFoco = 1;
+  detail_volta_notar(1); idx = 1; cbConferirTitulo();
+  assert(nVolta == 1 && voltaEstado[0].cbAba == 2 && voltaEstado[0].cbItem == 5);
+  nVolta = 0; idx = 0;
+  cbPrepararVolta(voltaEstado[0].cbSec, voltaEstado[0].cbItem, voltaEstado[0].cbAba); cbConferirTitulo();
+  assert(cbSecao() == CB_ELENCO && cbFo == CB_FO_ELENCO && cbFoAba == 2 && cbFoCur == 5);
+  cbFoFechar();
+}
+// Temporada sem episodio na lista: a secao fica, o OK nao toca nada e ha volta.
+static void temporadaVazia(void) {
+  na(CB_EPI); cbFoFechar();
+  cbEpTemporadaIr(1); cbMontar();
+  assert(temporada == 1 && epVisiveis() == 0 && cbTem(CB_EPI) && cbSecao() == CB_EPI);
+  toque(SDLK_RETURN); assert(!pedReproduzir);
+  toque(SDLK_LEFT);
+  assert(temporada == 0 && epVisiveis() == 3);
 }
 int main(void) {
   static CatItem t[2];
@@ -74,7 +97,7 @@ int main(void) {
   ajustes_dir(dados_dir());
   for (int i = 0; i < 2; i++) {
     snprintf(t[i].tipo, sizeof t[i].tipo, "series"); snprintf(t[i].imdb, sizeof t[i].imdb, "fixture-%d", i);
-    t[i].temporadas[0] = 1; t[i].nTemporadas = 1;
+    t[i].temporadas[0] = 1; t[i].temporadas[1] = 2; t[i].nTemporadas = 2; t[i].nElenco = 3;
   }
   cat_definir_tudo(t, 2, NULL, 0); idx = 0;
   for (int i = 0; i < 3; i++) { ep[i].temporada = 1; ep[i].episodio = i + 1; }
@@ -82,6 +105,8 @@ int main(void) {
   assert(cbAtivo());
   segurar();
   voltar();
+  voltarEquipe();
+  temporadaVazia();
   puts("cinemab_lista: ok");
   SDL_Quit();
   return 0;
