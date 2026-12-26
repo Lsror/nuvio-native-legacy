@@ -790,6 +790,15 @@ static int telaHz(void) {
   SDL_DisplayMode modo;
   return SDL_GetCurrentDisplayMode(0, &modo) == 0 ? modo.refresh_rate : 0;
 }
+// O painel que a escada de efeitos usa como meta. No modo celular so conta abaixo
+// de 60: a 50 Hz a meta de 60 nunca chega e o efeito reduzido nao voltava; acima
+// de 60 a meta continua 60 (telefone de 120 Hz).
+#if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
+static int hzDaUi(void) {
+  int hz = telaHz();
+  return resolucaoDaTv() || hz < 60 ? hz : 0;
+}
+#endif
 static int resolucaoTvJanela(Uint32 agora, Uint32 inicio, int w, int h, int pedidoW, int pedidoH) {
 #ifdef NV_TOUCH_UI
   if (!resolucaoDaTv()) return 0;
@@ -2161,7 +2170,7 @@ int main(int argc, char **argv) {
 #if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
   int gpuRelatoCena = 0, gpuRelatoCheia = 0, gpuRelatoMisto = 0;
   RitmoUi ritmoUi = {0}, ritmoMov = {0};
-  int hzUi = resolucaoDaTv() ? telaHz() : 0;
+  int hzUi = hzDaUi();
   // Swap cadence can fall with FPS; prefer the panel's advertised refresh.
   double gpuRelatoPeriodo = hzUi > 0 ? 1000.0 / hzUi : 16.70;
 #endif
@@ -2959,11 +2968,11 @@ int main(int argc, char **argv) {
           setlocale(LC_NUMERIC, "C");
         } }
 #if defined(NV_TPK) || defined(NV_ANDROID) || defined(NV_WEBOS)
-      int hzAgora = resolucaoDaTv() ? telaHz() : 0;
+      int hzAgora = hzDaUi();
       if (hzAgora != hzUi) {
         gpuRelatoMisto = 1;  // a janela atravessou uma troca de frequencia
         hzUi = hzAgora;
-        if (hzUi > 0) gpuRelatoPeriodo = 1000.0 / hzUi;
+        gpuRelatoPeriodo = hzUi > 0 ? 1000.0 / hzUi : 16.70;
       } else if (ritmoUi.n) {
         printf("[ritmo-ui] hz=%d n=%u fps=%.1f atrasos=%u acima100=%u movDetalhe=%u/%.1fms atrasosMov=%u\n",
                hzUi, ritmoUi.n, 1000.0 * ritmoUi.n / ritmoUi.ms, ritmoUi.atrasados, ritmoUi.pausas,

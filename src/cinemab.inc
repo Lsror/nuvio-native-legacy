@@ -143,7 +143,9 @@ static int cbTem(int s) {
   const CatItem *ci = cat_item(idx);
   if (!ci) return 0;
   switch (s) {
-    case CB_EPI:    return ehSerie() && secaoN(SEC_EPISODIOS) > 0;
+    // Temporada sem episodio na lista nao leva a secao embora: a linha das
+    // temporadas e o caminho de volta para as outras.
+    case CB_EPI:    return ehSerie() && (secaoN(SEC_EPISODIOS) > 0 || (nTemporadasReais() > 1 && cat_n_episodios(idx) > 0));
     case CB_PROG: {
       // Serie: algum episodio visto ou um comecado (o ponto salvo ja conta).
       if (ehSerie()) {
@@ -848,6 +850,7 @@ static void cbEpOutraTemporada(int d, int junto) {
   int velha = temporada, nv = epVisiveis(), abs = epAbsoluto(cbEpCol);
   float pos = cbEpPos;
   temporada += d; epAncora = 0;
+  desc_episodios(idx, temporadaEm(temporada));   // ausente ou cortada pelo teto da lista (#787)
   if (cbTrocaVai(&cbEpTxt)) { cbEpTxtDe = abs; cbEpSobeDe = cbEpSobe; }
   cbEpSobe = cbEpSobeV = 0.0f;
   if (junto) {
@@ -880,7 +883,7 @@ static void cbEpTemporadaIr(int d) {
   n = epVisiveis();
   for (c = 0; ci && c < n; c++) {
     const CatEp *e = cbEp(c);
-    if (e && e->temporada == ci->temporada && e->episodio == ci->episodio && ci->progresso > 0) { cbEpCol = c; break; }
+    if (e && e->temporada == ci->temporada && e->episodio == ci->episodio && ci->progresso > 0 && ci->progresso < 90) { cbEpCol = c; break; }
   }
   cbEpPos = (float)cbEpCol; cbEpPosV = 0.0f;
   cbEpSincronizar();
@@ -1303,9 +1306,14 @@ static void cbEpisodios(float a) {
   int c, c0;
   float q, longe;
   cbEpSincronizar();
-  if (epVisiveis() < 1) return;
   cbEpTempo += cbDt; cbEpTrocaT += cbDt;
   if ((cbEpTempT += cbDt) >= CB_EP_TEMP_PARA_S) cbEpTempAplicar();
+  if (epVisiveis() < 1) {   // a lista desta temporada ainda nao chegou (ou nao existe): ficam as outras
+    a *= cbFoE > 0.0f ? cbFoVis() : 1.0f;
+    cbEpTemporadas(a);
+    cbTexto(TXT_CB_24M, i18n(desc_episodios_carregando(idx) ? "Carregando episódios…" : "Esta temporada ainda não tem episódios"), NV_C_GLASS_FG_88, 120.0f, 621.0f, a);
+    return;
+  }
   // Foco parado: a cena do episodio seguinte ja escolhida e aquecida, para a
   // cortina nao esperar a rede quando a pessoa andar.
   if (cbEpTempo > 0.7f && nivel && cbSecao() == CB_EPI) {
@@ -4177,7 +4185,7 @@ static int cbEvento(const SDL_Event *e) {
     if (e->type == SDL_KEYUP) { if (cbEpNaTemp == 2) cbFoAbrir(CB_EPI); else { cbEpTempAplicar(); cbEpNaTemp = 0; } }
     return 1;
   }
-  if (s == CB_EPI && (k == SDLK_RETURN || k == SDLK_KP_ENTER)) { cbEpSincronizar(); return 0; }
+  if (s == CB_EPI && (k == SDLK_RETURN || k == SDLK_KP_ENTER)) { if (epVisiveis() < 1) return 1; cbEpSincronizar(); return 0; }
   if (e->type == SDL_KEYUP) {
     if (k == SDLK_RETURN || k == SDLK_KP_ENTER) cbTeclaSecao(s, k, 2);
     return 1;
