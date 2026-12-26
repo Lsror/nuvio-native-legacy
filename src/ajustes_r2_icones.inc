@@ -204,6 +204,7 @@ static const char *const R2_ICONES[AJ_N][2] = {
   [AJ_AJUSTES_DO_PRINCIPAL] = { "aj_copy-check", "aj_copy" },
   [AJ_BUSCA_CINEMETA] = { "aj_search-check", "aj_search-x" },
   [AJ_BUSCA_ORIGEM] = { "aj_tag", NULL },
+  [AJ_BUSCA_CELULAR] = { "aj_smartphone", NULL },
   [AJ_BUSCA_NUVIO] = { "aj_list-ordered", NULL },
   [AJ_FALHA_PROVEDORES] = { "aj_refresh-ccw", NULL },
   [AJ_FALHA_ADDONS] = { "aj_puzzle", NULL },

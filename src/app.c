@@ -33,6 +33,7 @@
 #include "iptvfontes.h"
 #include "companionui.h"
 #include "tecladocel.h"
+#include "digitarcel.h"
 #include "grupo.h"
 #include "grupoui.h"
 #include "reacao.h"
@@ -8972,6 +8973,12 @@ static void companionPublicarEstado(void) {
     companion_publicar_estado(&st);
     return;
   }
+  if (spot_aberto()) {   // quem digita no celular ve o campo que esta na TV
+    compCopiar(st.tela, sizeof st.tela, "busca");
+    compCopiar(st.consulta, sizeof st.consulta, spot_consulta());
+    companion_publicar_estado(&st);
+    return;
+  }
   if (player_aberto() && !juntosui_cobre_tela())
     compCopiar(st.tela, sizeof st.tela, "player");
   else if (juntos_ativo())
@@ -9292,6 +9299,7 @@ static void companionExecutarCmd(const CompCmd *cmd, Uint32 agora) {
       break;
     case COMP_CMD_ABRIR_BUSCA:
       if (companionui_busca_comando(cmd->valor)) break;
+      if (spot_aberto()) { if (cmd->valor[0]) spot_texto_externo(cmd->valor); break; }   // o campo aberto e o do Spotlight
       /* Ao sair pelo QR, feche também a sessão local e a camada que a abriu. */
       if (companionui_busca_folha()) {
         if (resolver_aberto()) resolver_fechar();
@@ -9618,8 +9626,12 @@ static void companionPasso(float dt, Uint32 agora) {
   companion_atualizar(agora);
   // A porta do Perfil já avança T-01 e T8. As demais entradas são globais.
   if (tela != TELA_PERFIL || !perfil_celulares_abertos()) companionui_atualizar(dt, agora);
+  if (companionui_digitar_conectou()) { digitarcel_chamar(); busca_celular_novo(); spot_celular_novo(); }
   companionSincronizarContexto();
   companionPublicarEstado();
+  { int b = ilhasinais_pediu_digitar();   // o aviso aberto na ilha do relogio
+    if (b == 1) digitarcel_chamar();
+    else if (b == 2) { if (spot_aberto()) spot_teclado_da_tv(); else if (tela == TELA_BUSCA) busca_teclado_da_tv(); } }
   compPassoSala(agora);
 
   if (!compRestritoAtual() && sessao_logada()) {
@@ -14081,7 +14093,7 @@ static int relogioSemClique(void) {
                              biblioteca_veu() > 0.0f);
 }
 void app_desenhar(Uint32 agora) {
-  int ilhaSocial = 0;
+  int ilhaSocial = 0, ilhaSobreSpot = 0;
   txt_brilho(ajustes_texto_brilho_k(ajustes_texto_brilho()));
   if (calibra_aberta() && !registro_aberto() && !player_aberto()) {
     gfx_sem_recorte(); ponteiro_camada(); calibra_desenhar();
@@ -14407,7 +14419,9 @@ void app_desenhar(Uint32 agora) {
 #ifdef NV_TOUCH_UI
     if (layout_modo_mobile()) CAMADA_SE(central_aberta() || ilha_modal_aberto());
 #endif
-    if (!ilhaSocial) {
+    // Sob o veu do Spotlight o aviso sairia apagado: enquanto ele fala, a ilha vem por cima.
+    ilhaSobreSpot = !ilhaSocial && layout_tv_ativo() && spot_visivel() && (ilha_tem(DIGITARCEL_AVISO) || ilha_modal_visivel());
+    if (!ilhaSocial && !ilhaSobreSpot) {
       float opIlha = gfx_opacidade_grupo;
       if (layout_tv_ativo() && tela == TELA_BIBLIOTECA && !detail_aberto() && !vertudo_aberta())
         gfx_opacidade_grupo *= (1.0f - biblioteca_veu()) * (1.0f - ctx_veu());
@@ -14445,6 +14459,7 @@ void app_desenhar(Uint32 agora) {
     if (layout_modo_mobile()) CAMADA_SE(spot_aberto());
 #endif
     spot_desenhar(agora, spotVeuPronto);
+    if (ilhaSobreSpot) ilha_desenhar(agora);
   }
   if (!registro_aberto()) {
 #ifdef NV_TOUCH_UI

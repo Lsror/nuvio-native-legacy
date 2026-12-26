@@ -305,6 +305,7 @@ static const Item TELA[] = {
         OPC(AJ_BUSCA_CINEMETA),
         OPC(AJ_BUSCA_ORIGEM),
         OPC(AJ_BUSCA_NUVIO),
+        OPC(AJ_BUSCA_CELULAR),
     SUB("Se a fonte falhar", "Quem tenta de novo, e quantas vezes.", "aj_life-buoy", "falha"),
         OPC(AJ_FALHA_PROVEDORES),
         OPC(AJ_FALHA_ADDONS),

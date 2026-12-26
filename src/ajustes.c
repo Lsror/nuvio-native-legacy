@@ -1076,6 +1076,9 @@ typedef enum {
   AJ_GRAV_LUGAR, AJ_CACHE_AUTO, AJ_COPIA_AJUSTES, AJ_COPIA_TRAZER,
   // Tailscale dentro do app, em Servidores (dono, 26/12/2026). Acao; append-only.
   AJ_TAILNET,
+  // Celular pareado na Busca e no Spotlight (dono, 25/12/2026): Perguntar | Sempre |
+  // Nunca chamar o celular no lugar do teclado. LOCAL, append-only.
+  AJ_BUSCA_CELULAR,
   AJ_N
 } OpcaoId;
 #define AJ_OPENSEEK_ULT AJ_OPENSEEK_REJEITAR
@@ -1212,6 +1215,7 @@ static const char *V_DTS_SAIDA[] = { "Original", "Estéreo (AAC)", "5.1 (Dolby D
 #endif
 static const char *V_PROPORCAO[] = { "Último usado", "Original", "Recortar", "Esticar", "Zoom leve", "Zoom cinema", "Zoom ultra", "Ajustar altura", "Ajustar largura" };
 static const char *V_LOGO_APP[] = { "Novo", "Clássico" };
+static const char *V_BUSCA_CELULAR[] = { "Perguntar", "Sempre", "Nunca" };
 static const char *V_BUSCA_NUVIO[] = { "Primeiro", "Por último", "Desligado" };
 static const char *V_ABERTURA[] = { "Padrão", "Só esmaece", "Direto" };
 // #202: "Instantâneo" e 15/30 s, como o "Stream Selection Timeout" do
@@ -2470,6 +2474,7 @@ static const Opcao OPCOES[AJ_N] = {
   ESC("Copiar os ajustes", V_COPIA_AJ, 2),              // local: copiaAjustesLocal
   ACAO("Trazer a cópia"),
   ACAO("Tailscale"),
+  ESC("Digitar pelo celular na busca",   V_BUSCA_CELULAR, 3),   // local: buscaCelularLocal
 };
 
 // Nome de cada opcao no arquivo. O formato era POSICIONAL — uma linha por
@@ -2940,6 +2945,7 @@ static const char *CHAVE[] = {
   "copiaAjustesLocal",
   "-copiaTrazer",
   "-tailnet",
+  "buscaCelularLocal",
 };
 // QUATRO VETORES PARALELOS indexados pelo mesmo enum AJ_*: OPCOES, CHAVE,
 // valor e as secoes. OPCOES ja e declarado [AJ_N], e `valor` aceita inicializacao
@@ -3307,6 +3313,7 @@ static int valor[] = {
   1, /* copiaAjustesLocal: Nao copiar */
   0, /* trazer a copia: acao */
   0, /* tailscale: acao */
+  0, /* buscaCelularLocal: Perguntar */
 };
 // S-19/S-21 (fluxo08 D0oiIl): o ajuste que o pacote "Avaliar TV" do Sense
 // mudou leva a marca do Sense na linha e a frase de origem na ajuda, enquanto
@@ -3339,6 +3346,7 @@ static const int valorPadrao[] = {
   1, /* copiaAjustesLocal: Nao copiar */
   0, /* trazer a copia: acao */
   0, /* tailscale: acao */
+  0, /* buscaCelularLocal: Perguntar */
 };
 _Static_assert(sizeof valor / sizeof *valor == AJ_N,
                "valor[] fora de sincronia com o enum AJ_*");
@@ -4235,6 +4243,12 @@ int ajustes_fonte_precarregar(void) {
 }
 int ajustes_cw_proximo(void) { return lig(AJ_CW_PROXIMO); }
 int ajustes_busca_nuvio(void) { int v = valor[AJ_BUSCA_NUVIO]; return v < 0 || v > 2 ? 0 : v; }
+int ajustes_busca_celular(void) { int v = valor[AJ_BUSCA_CELULAR]; return v < 0 || v > 2 ? 0 : v; }
+void ajustes_definir_busca_celular(int v) {
+  if (v < 0 || v > 2 || valor[AJ_BUSCA_CELULAR] == v) return;
+  valor[AJ_BUSCA_CELULAR] = v;
+  AJ_COM_ORIGEM(AJLOG_CENTRAL, gravar());
+}
 int ajustes_busca_origem(void) { return lig(AJ_BUSCA_ORIGEM); }
 int ajustes_fonte_escopo(void)      { int v = valor[AJ_FONTE_ESCOPO]; return v < 0 || v > 2 ? 0 : v; }
 int ajustes_fonte_regex_modo(void)  { int v = valor[AJ_FONTE_REGEX]; return v < 0 || v > 2 ? 0 : v; }
@@ -8454,7 +8468,7 @@ static int somenteDesteAparelho(int op) {
     case AJ_ARTE_TOM:       /* Art tone belongs to this device. */
     case AJ_FOCO_ESTILO:    /* local appearance */
     case AJ_FUNDO_ACENTO:   /* idem */
-    case AJ_CARTAO_ACAB:  /* idem */
+    case AJ_BUSCA_CELULAR: case AJ_CARTAO_ACAB:  /* idem */
     case AJ_CALIBRAR: case AJ_LUZ_FUNDO: case AJ_TEXTO_BRILHO:   /* deste painel */
     case AJ_LAYOUT_AJUSTES: /* #339: o arranjo dos Ajustes e desta TV */
     case AJ_INTERFACE_MODO: /* TV/Mobile follows this device, never the account */
@@ -11078,6 +11092,7 @@ static const char *ajudaOpcaoTv(int op) {
 
     // --- Posteres e cards
     case AJ_FUNDO_ACENTO: return "O fundo dos Ajustes sai da sua cor de destaque, com as mesmas luzes. Os detalhes rosa dos desenhos seguem a cor também.";
+    case AJ_BUSCA_CELULAR: return "Com um celular pareado, a Busca e o Spotlight chamam o celular em vez de mostrar o teclado. Perguntar (padrão): a TV pergunta na primeira vez. Vale só nesta TV.";
     case AJ_CALIBRAR: return "Duas perguntas rápidas para acertar a luz do fundo e o brilho do texto nesta TV.";
     case AJ_LUZ_FUNDO: return "Quanto da cor da arte aparece no fundo da Home Dinâmica.";
     case AJ_TEXTO_BRILHO: return "Deixa os textos do app mais suaves ou mais claros nesta TV.";
@@ -15189,7 +15204,7 @@ static AjPreview familiaPreviaOpcao(int op) {
     case AJ_EP_TAMANHO:
     case AJ_DET_TOPO: case AJ_DET_ELENCO_VISTO:
     case AJ_DET_BLUR_NAO_VISTOS: case AJ_DET_TRAILER: case AJ_DET_META_EXT:
-    case AJ_DET_SO_CINEMETA: case AJ_BUSCA_CINEMETA: case AJ_BUSCA_NUVIO: case AJ_BUSCA_ORIGEM:
+    case AJ_DET_SO_CINEMETA: case AJ_BUSCA_CINEMETA: case AJ_BUSCA_NUVIO: case AJ_BUSCA_ORIGEM: case AJ_BUSCA_CELULAR:
     case AJ_DET_DATA_CHEIA: case AJ_DET_VEU: case AJ_DET_TRAILER_AUTO:
     case AJ_DET_TRAILER_SOM:
     case AJ_TRAILER_QUAL: case AJ_TRAILER_ASPECTO: case AJ_TRAILER_FONTE: case AJ_TRAILER_ZOOM_TPK:
