@@ -38,7 +38,7 @@ typedef struct {
   long tmdb;
   long long vistoMs;       // when the show was last watched
   char tituloEp[122], data[40];   // Simkl's, of the new season's first episode
-  long long estreiaMs;     // the list's date, else Simkl's
+  long long estreiaMs;     // simklprox_estreia: the row uses the same
   long long quandoMs;      // its place in the row: out since the show was last watched, that date, else vistoMs
   SimklProx r;
 } SimklNova;

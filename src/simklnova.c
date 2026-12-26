@@ -166,6 +166,9 @@ static void escrever(void) {
   }
   dados_gravar_leve(SIMKLNOVA_ARQ, buf);
   free(buf);
+  // Signed out meanwhile: simklprox_esquecer goes up first and deletes after, so
+  // either it deletes this file, or it is seen here.
+  if (simklprox_epoca() != minhaEpoca) dados_apagar(SIMKLNOVA_ARQ);
 }
 
 static Salva *achar(const char *imdb, unsigned visto, unsigned assinatura) {
@@ -192,8 +195,7 @@ static int cartao(const Serie *s, const Salva *a, SimklNova *v) {
   memset(v, 0, sizeof *v);
   if (!a->simkl || a->r.e <= 0) return 0;
   v->r = a->r;
-  v->estreiaMs = js_ms_iso(v->r.data);
-  if (v->estreiaMs <= 0) v->estreiaMs = js_ms_iso(a->data);
+  v->estreiaMs = simklprox_estreia(v->r.data, a->data);
   // The rule of cwo_virada_aceita, for a new season on the page's list. The rest
   // of the season watched last (One-Punch Man S3E13) shows at any distance, as
   // the next episode of any show.
@@ -352,7 +354,7 @@ static int primeiroLer(const SimklNovaFontes *f, Ligada *l) {
     js_texto_raiz_em(p, pf, "date", l->data, sizeof l->data);
     l->tmdb = par(p, pf, "tmdb");
     l->tvdb = par(p, pf, "tvdb");
-    l->seg = js_ms_iso(l->data) / 1000;
+    l->seg = simklprox_ms(l->data) / 1000;
     break;
   }
   free(corpo);

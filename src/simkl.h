@@ -287,6 +287,7 @@ typedef struct {
   void (*passar)(const SimklNovaItem *itens, int n, const SimklNovaFontes *f);
   int (*oculto)(const char *imdb, long long vistoMs);   // taken off the row since it was last watched
   int (*tocando)(void);                                 // nothing is looked up meanwhile
+  int (*naoExibidos)(void);                             // 0 = the row leaves out what is not out yet
 } SimklNovas;
 void simkl_novas(const SimklNovas *f);
 

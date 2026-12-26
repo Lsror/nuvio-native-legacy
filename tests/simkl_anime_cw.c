@@ -150,6 +150,8 @@ static void novaPassar(const SimklNovaItem *it, int n, const SimklNovaFontes *f)
 }
 static int novaOculto(const char *imdb, long long ms) { assert(ms > 0); return !strcmp(imdb, tirado); }
 static int novaTocando(void) { return lerSob(&tocandoAgora); }
+static int mostraFuturos = 1;
+static int novaNaoExibidos(void) { return mostraFuturos; }
 static SimklNova nova(const char *imdb, int t, int e, const char *visto, const char *estreia) {
   SimklNova n = {0};
   snprintf(n.imdb, sizeof n.imdb, "%s", imdb);
@@ -365,7 +367,7 @@ int main(void) {
     SOB(nNovas = 4;)
     n = simkl_continuar(v, 16);
     assert(n == 4 && !passadas);   // nobody handed the functions over: as before
-    simkl_novas(&(SimklNovas){ novaCartoes, novaPassar, novaOculto, novaTocando });
+    simkl_novas(&(SimklNovas){ novaCartoes, novaPassar, novaOculto, novaTocando, novaNaoExibidos });
     n = simkl_continuar(v, 16);
     const char *ordem[] = { "tt12590266:2:1", "tt31:2:1", "tt0388629:22:38", "tt7", "tmdb:123", "tt32:4:1", "tt33:3:13" };
     assert(n == 7);
@@ -384,6 +386,20 @@ int main(void) {
     // A full row: the oldest go, never what is newer.
     SOB(nNovas = 3;) n = simkl_continuar(v, 3);
     assert(n == 3 && !strcmp(v[0].imdb, ordem[0]) && !strcmp(v[1].imdb, ordem[1]) && !strcmp(v[2].imdb, ordem[2]));
+    // One still to come, in a full row: it takes the place of a show that is out,
+    // but not when the row leaves out what is not out yet. Nobody gives it back.
+    { SimklNova guarda = novas_[0];
+      novas_[0] = nova("tt34", 2, 1, "2027-03-01T10:00:00Z", depois);
+      SOB(nNovas = 1;)
+      for (mostraFuturos = 1; mostraFuturos >= 0; mostraFuturos--) {
+        int futuro = 0, fora = 0;
+        n = simkl_continuar(v, 4);
+        for (int i = 0; i < n; i++) { futuro += !strcmp(v[i].imdb, "tt34:2:1"); fora += !strcmp(v[i].imdb, "tmdb:123"); }
+        assert(n == 4 && futuro == mostraFuturos && fora == !mostraFuturos && simkl_e_a_seguir("tt34:2:1") == mostraFuturos);
+      }
+      mostraFuturos = 0; novas_[0] = guarda;   // out already: as before
+      n = simkl_continuar(v, 16); assert(n == 5 && !strcmp(v[1].imdb, "tt31:2:1"));
+      mostraFuturos = 1; }
     // Many shows being watched, and many newer new seasons: those take the free
     // places, and only ten in all when there is none.
     { const char *antes = WATCHING; static char muitas[20000]; static CatItem cheia[64]; static const int vendo[] = { 12, 45 };

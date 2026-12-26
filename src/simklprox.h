@@ -15,7 +15,12 @@
 // and the answer only changes with the next episode or the list used.
 #ifndef NV_SIMKLPROX_H
 #define NV_SIMKLPROX_H
+#include "js.h"
 #include "simkleps.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef struct {
   const char *imdb;        // "tt0388629"
@@ -76,6 +81,25 @@ void simklprox_fotos(void);
 // one and it still holds (r->e == 0: the card has no number). 0 = ask for it; one
 // that ran out is still in `r`, the best guess until then.
 int simklprox_salvo(const char *imdb, long long simkl, int numero, unsigned visto, SimklProx *r);
+
+// Simkl's air times are local to the country: "2025-04-05T23:15:00+09:00".
+// js_ms_iso leaves the offset out.
+static inline long long simklprox_ms(const char *s) {
+  long long ms = js_ms_iso(s);
+  const char *t = strchr(s, 'T'), *z = t ? strpbrk(t, "+-") : NULL;
+  int h, m = 0;
+  if (ms > 0 && z && sscanf(z + 1, "%2d:%2d", &h, &m) >= 1 && h <= 14 && m < 60)
+    ms -= (*z == '-' ? -1 : 1) * (h * 60 + m) * 60000LL;
+  return ms;
+}
+
+// When the episode airs, from the list's date and Simkl's. <= 0: unknown.
+// Simkl's has the hour, but its copy here is as old as the last thing done with
+// the show: an episode moved since keeps the list's.
+static inline long long simklprox_estreia(const char *lista, const char *simkl) {
+  long long ms = js_ms_iso(lista), dele = simklprox_ms(simkl);
+  return dele > 0 && (ms <= 0 || llabs(dele - ms) <= 36 * 3600000LL) ? dele : ms;
+}
 
 // Forgets every saved answer, the file too: the account signed out.
 void simklprox_esquecer(void);

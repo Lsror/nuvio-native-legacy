@@ -28,7 +28,11 @@ static int falhas, provas;
 static char *disco[2];
 static int qualArq(const char *n) { return !strcmp(n, SIMKLNOVA_ARQ); }
 char *dados_ler(const char *n) { return disco[qualArq(n)] ? strdup(disco[qualArq(n)]) : NULL; }
-int dados_gravar_leve(const char *n, const char *t) { free(disco[qualArq(n)]); disco[qualArq(n)] = strdup(t); return 1; }
+static int saiAoGravar;   // the account signs out while the file is on its way to the disk
+int dados_gravar_leve(const char *n, const char *t) {
+  if (saiAoGravar && qualArq(n)) { saiAoGravar = 0; simklprox_esquecer(); }
+  free(disco[qualArq(n)]); disco[qualArq(n)] = strdup(t); return 1;
+}
 int dados_apagar(const char *n) { free(disco[qualArq(n)]); disco[qualArq(n)] = NULL; return 1; }
 static int fotos;
 void arte_reserva_stills_esquecer(void) { fotos = 0; }
@@ -162,7 +166,7 @@ static void regra(void) {
   { int p = passar(); OK(p == 2 && paginas == 1 && avisos == 1, "%d requests, %d lists, %d builds", p, paginas, avisos); }
   OK(E_S2E1 && !strcmp(v[0].imdb, "tt1") && !strcmp(v[0].titulo, "Edgerunners") && v[0].ano == 2022, "S%dE%d", v[0].r.t, v[0].r.e);
   OK(!strcmp(v[0].r.foto, "https://a.example/2x1.jpg") && !strcmp(v[0].tituloEp, "Second Start") && !strcmp(v[0].data, "2026-10-20T00:00:00+09:00"), "texts");
-  OK(v[0].estreiaMs == js_ms_iso("2026-10-20T07:00:00Z") && v[0].vistoMs == js_ms_iso("2023-01-05T10:00:00Z") && v[0].quandoMs == v[0].estreiaMs, "dates");
+  OK(v[0].estreiaMs == js_ms_iso("2026-10-19T15:00:00Z") && v[0].vistoMs == js_ms_iso("2023-01-05T10:00:00Z") && v[0].quandoMs == v[0].estreiaMs, "dates");
   OK(passar() == 0 && avisos == 1, "asked again at once");
   // The app starts again, the add-ons not known yet: the card is there.
   reabrir(); assin = 1;
@@ -240,6 +244,25 @@ static void quando(void) {
   assin = 9;
   OK(cartoes() == 1 && v[0].r.mesma, "and so after a restart");
 
+  // The day it airs, as the row has it (animesFechar): Simkl's hour, which is
+  // Japan's, unless the list says the episode moved.
+  static const struct { const char *lista, *hoje, *vale; int ha; } dias[] = {   // Simkl: 15:30 UTC on the 7th
+    { "", "2026-12-30T23:59:00Z", NULL, 0 }, { "", "2026-12-31T12:00:00Z", "2027-01-07T15:30:00Z", 1 },
+    { "2027-01-08T00:00:00.000Z", "2026-12-31T12:00:00Z", "2027-01-07T15:30:00Z", 1 },
+    { "2027-01-08T00:00:00.000Z", "2027-01-07T16:00:00Z", "2027-01-07T15:30:00Z", 1 },
+    { "2027-01-22T00:00:00.000Z", "2027-01-07T16:00:00Z", NULL, 0 }, { "2027-01-22T00:00:00.000Z", "2027-01-15T01:00:00Z", "2027-01-22T00:00:00Z", 1 } };
+  for (int i = 0; i < 6; i++) {
+    char b[900];
+    edgerunners(dias[i].hoje);
+    por("/anime/episodes/200", EP1("\"Second Start\"", "\"2027-01-08T00:30:00+09:00\"", TVDB(2, 1)));
+    snprintf(b, sizeof b, VIDEOS(LINHA(1, 1, "Let You Down", "2022-09-13T07:00:00.000Z") "," LINHA(1, 2, "Like a Boy", "2022-09-13T07:00:00.000Z") ","
+                                 LINHA(2, 1, "Second Start", "%s")), dias[i].lista);
+    por("tt1", b); passar();
+    int n = cartoes();
+    OK(salvas[0].simkl == 200 && n == dias[i].ha, "premiere %d: %d cards", i, n);
+    if (n) OK(v[0].estreiaMs == js_ms_iso(dias[i].vale) && v[0].quandoMs == (v[0].estreiaMs / 1000 <= agora ? v[0].estreiaMs : v[0].vistoMs), "premiere %d: %lld", i, v[0].estreiaMs);
+  }
+
   // Every day the links alone. More when they change, and every week.
   edgerunners("2026-12-23T12:00:00Z"); passar();
   agora += DIA; OK(passar() == 1 && paginas == 1, "the second day");
@@ -281,6 +304,8 @@ static void quando(void) {
   OK(cartoes() == 0 && !disco[0] && !disco[1], "forgotten");
   edgerunners("2026-12-23T12:00:00Z"); esqueceNo = 2; passar();
   OK(cartoes() == 0 && (!disco[1] || !strstr(disco[1], "tt1")), "forgotten in the middle of a look");
+  edgerunners("2026-12-23T12:00:00Z"); saiAoGravar = 1; passar();
+  OK(cartoes() == 0 && !disco[1], "signed out while the answers were being saved: the file came back");
   // Damaged files.
   { const char *ruins[] = { "", "nuvio-simkl-temporadas 2", "nuvio-simkl-temporadas 9\ntt1 0 7 0 1 1 200 - x\n", "nuvio-simkl-temporadas 2\nxx\n\ntt1 7 7\n",
       "nuvio-simkl-temporadas 2\ntt1 c1e 7 0 1 1 200 2 1 3 0 - - - no tab\n" };

@@ -2888,33 +2888,18 @@ static AnimeProx *animesNumerar(CatItem *saida, int n, const char *lib, const ch
   return lista;
 }
 
-// Simkl's air times are local to the country: "2025-04-05T23:15:00+09:00".
-// js_ms_iso leaves the offset out.
-static long long msComFuso(const char *s) {
-  long long ms = js_ms_iso(s);
-  const char *t = strchr(s, 'T'), *z = t ? strpbrk(t, "+-") : NULL;
-  int h, m = 0;
-  if (ms > 0 && z && sscanf(z + 1, "%2d:%2d", &h, &m) >= 1 && h <= 14 && m < 60)
-    ms -= (*z == '-' ? -1 : 1) * (h * 60 + m) * 60000LL;
-  return ms;
-}
-
 // After the cards got their art and texts: the episode's name and air date from
 // the list its number came from. The other sheet may number it differently.
 static void animesFechar(CatItem *saida, int n, const AnimeProx *a, int quantos, uint64_t sessao) {
   for (int k = 0; k < quantos; k++) {
     char id[sizeof saida->imdb];
-    long long ms, daSimkl;
+    long long ms;
     if (a[k].r.e <= 0) continue;
     snprintf(id, sizeof id, "%s:%d:%d", a[k].imdb, a[k].r.t, a[k].r.e);
     for (int i = 0; i < n; i++)
       if (!strcmp(saida[i].imdb, id) && saida[i].progresso == 0)
         snprintf(saida[i].nomeEpisodio, sizeof saida[i].nomeEpisodio, "%s", a[k].r.titulo[0] ? a[k].r.titulo : a[k].titulo);
-    // Simkl's date has the hour it airs, but its copy here is as old as the
-    // last thing done with the show: an episode moved since keeps the list's.
-    ms = js_ms_iso(a[k].r.data);
-    daSimkl = msComFuso(a[k].data);
-    if (daSimkl > 0 && (ms <= 0 || llabs(daSimkl - ms) <= 36 * 3600000LL)) ms = daSimkl;
+    ms = simklprox_estreia(a[k].r.data, a[k].data);
     if (cwo_marcar_estreia && nv_perfil_sessao_travar(sessao)) {
       cwo_marcar_estreia(id, ms > 0 ? ms : CWO_SEM_DATA);
       nv_perfil_sessao_destravar();
@@ -3057,6 +3042,9 @@ static AnimeProx *novasJuntar(CatItem *prox, int *nP, const SimklNovaItem *itens
     // Asked with the last time watched, not the card's own date: a release does
     // not bring back what was taken off the row.
     if (novas.oculto && novas.oculto(v[i].imdb, v[i].vistoMs)) continue;
+    // The row would leave it out later, and not give back the show whose place
+    // it took.
+    if (novas.naoExibidos && !novas.naoExibidos() && v[i].estreiaMs > (long long)time(NULL) * 1000LL) continue;
     memset(d, 0, sizeof *d);
     snprintf(d->titulo, sizeof d->titulo, "%s", v[i].titulo);
     if (v[i].ano > 1800) snprintf(d->meta, sizeof d->meta, "%d", v[i].ano);
