@@ -6,6 +6,7 @@
 #include <assert.h>
 #include "catalogo.h"
 #include "creditotoca.h"
+#include "diario.h"
 static CatItem cat[2];
 static CreditoToca pedido;
 static int pedAbrir = -1, pronto = -1, buscando, aberta = -1, tocou, menu;

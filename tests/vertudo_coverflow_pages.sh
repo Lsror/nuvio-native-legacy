@@ -40,6 +40,7 @@ static int yearOf(const CatItem *it) { return it->year; }
 static void ctxhold_cancelar(int *p) { (void)p; }
 static int cpPorNota(void) { return 0; }
 static int cpAtivo(void) { return 0; }
+static void cpVirarAchar(int count, unsigned rev) { (void)count; (void)rev; }
 static int imdbnota_obter(const char *id, int nota, int serie) { (void)id; (void)serie; return nota; }
 static int precisaMontar(int count) { return celLay!=lay || celN!=count; }
 '''

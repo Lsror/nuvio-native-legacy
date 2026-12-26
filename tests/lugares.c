@@ -20,6 +20,9 @@ void p2pmotor_usb_info(P2pmUsbInfo *o) { memset(o, 0, sizeof *o); }
 int ajustes_direct_cache_usb(void) { return 1; }
 unsigned ajustes_p2p_limite_mb(void) { return 0; }
 int rede_baixar_stream(void) { return 0; }
+int rede_baixar_fluxo(const char *u, int s, const char *const *c, int (*cb)(const char *, size_t, void *), void *d,
+                      long long m, int *st, long long *b) { (void)u; (void)s; (void)c; (void)cb; (void)d; (void)m; (void)st; (void)b; return 0; }
+void rede_parar_quando(int (*p)(void *), void *u) { (void)p; (void)u; }
 static void cria(const char *d, const char *sub, const char *nome, int kb) {
   char p[1000], z[1024] = { 1 };
   FILE *f;

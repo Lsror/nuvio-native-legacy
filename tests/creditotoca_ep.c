@@ -19,6 +19,7 @@ int dados_gravar(const char *n, const char *s) { (void)n; (void)s; return 1; }
 int dados_apagar(const char *n) { (void)n; return 1; }
 const CatItem *cat_item(int i) { (void)i; return &it; }
 const CatEp *cat_episodio(int i, int e) { (void)i; return e < nEps ? eps + e : NULL; }
+const CatEp *cat_episodios(int i, int *n) { (void)i; *n = nEps; return eps; }
 int cat_n_episodios(int i) { (void)i; return nEps; }
 int cat_episodio_fixado_item(int i, int *t, int *e, char *n, size_t c) { (void)i; (void)t; (void)e; (void)n; (void)c; return 0; }
 static int jfid_e(const char *s) { (void)s; return 0; }

@@ -58,11 +58,11 @@ static void pc_imagemsom(void) {
   pcRet(223.6f, (147.5f - (t20 / 2.0f)), 3.4f, fmaxf(0.0f, t20), 1.7f, PC_C(NV_C_AJ_MARCA_XTREAM), 0.9f);
   pcTraco("M236 148H262V166", PC_C(NV_C_GLASS_FG), 2.0f, pcMi(0.2f, 1.0f, pcV(AJ_AUDIO_PASSTHROUGH)));
   pcTexto(184.0f, 161.0f, 74.0f, i18n("No receiver"), 8.5f, PC_C(NV_C_GLASS_FG), 0.55f, 500, 0, NULL);
-  pcDisco(206.0f, 178.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_TRUEHD)));
+  pcDisco(206.0f, 178.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_TRUEHD)));
   pcTexto(211.0f, 173.5f, 170.0f, "TrueHD", 8.0f, PC_C(NV_C_GLASS_FG), 0.85f, 500, 0, NULL);
-  pcDisco(249.0f, 178.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_DTSHD)));
+  pcDisco(249.0f, 178.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_DTSHD)));
   pcTexto(254.0f, 173.5f, 170.0f, i18n("DTS"), 8.0f, PC_C(NV_C_GLASS_FG), 0.85f, 500, 0, NULL);
-  pcDisco(279.0f, 178.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_EAC3)));
+  pcDisco(279.0f, 178.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), pcMi(0.2f, 1.0f, pcV(AJ_BITSTREAM_EAC3)));
   pcTexto(284.0f, 173.5f, 170.0f, "DD+", 8.0f, PC_C(NV_C_GLASS_FG), 0.85f, 500, 0, NULL);
   pcTexto(12.0f, 172.0f, 170.0f, pcJ(2, pcJ(3, "", i18n("Som"), " "), pcOuS(pcX(AJ_AUDIO_OFFSET), "0 ms")), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 500, 0, NULL);
   if (pcFoco(1, AJ_QUALIDADE)) {
@@ -120,7 +120,7 @@ static void pc_regras(void) {
   pcTexto(34.0f, 75.0f, 150.0f, "4K WEB-DL", (t4 ? 11.5f : 10.0f), PC_C(NV_C_GLASS_FG), (t4 ? 1.0f : 0.6f), (int)(t4 ? 700.0f : 500.0f), 0, NULL);
   pcTexto(200.0f, 75.0f, 56.0f, "18 GB", 9.0f, PC_C(NV_C_GLASS_FG), (t4 ? 0.9f : 0.45f), 500, 2, NULL);
   if (t3) {
-    pcDisco(280.0f, 80.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(280.0f, 80.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M277 80.5L279 83.1L283.4 77.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(24.0f, 126.0f, 272.0f, 0.8f, 0.4f, PC_C(NV_C_GLASS_FG), (t2 ? 0.0f : 0.12f));
@@ -174,18 +174,18 @@ static void pc_repetir(void) {
   pcTexto(182.0f, 112.0f, 170.0f, i18n("Episódio 2"), 10.0f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
   pcRet(182.0f, 152.0f, 114.0f, 0.8f, 0.4f, PC_C(NV_C_GLASS_FG), 0.13f);
   pcTexto(192.0f, 135.0f, 170.0f, i18n("Grupo FLUX"), 9.0f, PC_C(NV_C_GLASS_FG), pcMi(0.25f, 1.0f, pcV(AJ_FONTE_GRUPO)), 600, 0, NULL);
-  pcDisco(283.0f, 140.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), pcV(AJ_FONTE_GRUPO));
+  pcDisco(283.0f, 140.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), pcV(AJ_FONTE_GRUPO));
   pcTraco("M280 140L282 142.6L286.4 137.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, pcV(AJ_FONTE_GRUPO));
   pcTraco("M81 38C95 12 225 12 239 34", PC_C(NV_C_ACCENT), 2.0f, pcMi(0.15f, 1.0f, fmaxf(pcV(AJ_FONTE_GRUPO), pcV(AJ_LINK_REUSAR))));
   pcTraco("M233 28L239 35L245 28", PC_C(NV_C_ACCENT), 2.0f, pcMi(0.15f, 1.0f, pcV(AJ_FONTE_GRUPO)));
   if (t0) {
-    pcDisco(28.0f, 174.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(28.0f, 174.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(28.0f, 174.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(36.0f, 169.0f, 106.0f, i18n("Lembrar amanhã"), 9.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 600.0f : 500.0f), 0, NULL);
   if (t1) {
-    pcDisco(138.0f, 174.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(138.0f, 174.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(138.0f, 174.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -354,7 +354,7 @@ static void pc_esconder(void) {
   if (t0 != 0.0f) {
     pcIcone("aj_eye-off", 166.0f, 26.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(173.0f, 33.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(173.0f, 33.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M170 33L172 35.6L176.4 30.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   if (pcFoco(1, AJ_FONTE_OCULTAR_DV)) {
@@ -369,7 +369,7 @@ static void pc_esconder(void) {
   if (t1 != 0.0f) {
     pcIcone("aj_eye-off", 166.0f, 68.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(173.0f, 75.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(173.0f, 75.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M170 75L172 77.6L176.4 72.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   if (pcFoco(1, AJ_FONTE_OCULTAR_AUDIO)) {
@@ -384,7 +384,7 @@ static void pc_esconder(void) {
   if (t2 != 0.0f) {
     pcIcone("aj_eye-off", 166.0f, 110.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(173.0f, 117.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(173.0f, 117.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M170 117L172 119.6L176.4 114.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   if (pcFoco(1, AJ_FONTE_OCULTAR_VIDEO)) {
@@ -399,7 +399,7 @@ static void pc_esconder(void) {
   if (t3) {
     pcIcone("aj_eye-off", 166.0f, 152.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(173.0f, 159.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(173.0f, 159.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M170 159L172 161.6L176.4 156.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   if (pcFoco(1, AJ_TAM_MIN)) {
@@ -422,7 +422,7 @@ static void pc_cartaofonte(void) {
   pcTexto(36.0f, ((t3 != 0.0f ? 102.0f : 88.0f) + 3.0f), 46.0f, "4K", 9.5f, (t4 ? PC_C(NV_C_GOLD) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 0, NULL);
   pcTexto(66.0f, ((t3 != 0.0f ? 102.0f : 88.0f) + 3.0f), 61.0f, "HDR10", 9.5f, (t4 ? PC_C(NV_C_AJ_MARCA_M3U) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 0, NULL);
   pcTexto(111.0f, ((t3 != 0.0f ? 102.0f : 88.0f) + 3.0f), 61.0f, "Atmos", 9.5f, (t4 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 0, NULL);
-  pcTexto(156.0f, ((t3 != 0.0f ? 102.0f : 88.0f) + 3.0f), 61.0f, "18 GB", 9.5f, (t4 ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 0, NULL);
+  pcTexto(156.0f, ((t3 != 0.0f ? 102.0f : 88.0f) + 3.0f), 61.0f, "18 GB", 9.5f, (t4 ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 0, NULL);
   pcTexto(24.0f, 146.0f, 170.0f, pcX(AJ_FONTE_ORDEM_ADDON), 10.0f, PC_C(NV_C_GLASS_FG), 0.9f, 600, 0, NULL);
   pcRet(24.0f, 166.0f, 86.0f, 16.0f, 6.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(116.0f, 166.0f, 86.0f, 16.0f, 6.0f, PC_C(NV_C_GLASS_FG), 0.18f);
@@ -464,7 +464,7 @@ static void pc_pausa(void) {
   pcIcone("aj_user", 178.0f, 151.5f, 12.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 * pcV(AJ_PAUSA_ELENCO)));
   pcDisco(214.0f, 158.0f, 11.0f, PC_C(NV_C_AJ_MARCA_M3U), (t0 * pcV(AJ_PAUSA_ELENCO)));
   pcIcone("aj_user", 208.0f, 151.5f, 12.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 * pcV(AJ_PAUSA_ELENCO)));
-  pcDisco(244.0f, 158.0f, 11.0f, PC_C(NV_C_PRESSURE_OK), (t0 * pcV(AJ_PAUSA_ELENCO)));
+  pcDisco(244.0f, 158.0f, 11.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t0 * pcV(AJ_PAUSA_ELENCO)));
   pcIcone("aj_user", 238.0f, 151.5f, 12.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 * pcV(AJ_PAUSA_ELENCO)));
   pcDisco(274.0f, 158.0f, 11.0f, PC_C(NV_C_AJ_MARCA_STALKER), (t0 * pcV(AJ_PAUSA_ELENCO)));
   pcIcone("aj_user", 268.0f, 151.5f, 12.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 * pcV(AJ_PAUSA_ELENCO)));
@@ -625,10 +625,10 @@ static void pc_abertura(void) {
   pcTraco(pcD("M%g %gA11 11 0 1 1 %g %g", (double)(t1 != 0.0f ? 90.0f : 160.0f), (double)((t1 != 0.0f ? 140.0f : 86.0f) + 27.0f), (double)(roundf((((t1 != 0.0f ? 90.0f : 160.0f) + -9.4258f) * 100.0f)) / 100.0f), (double)(roundf(((((t1 != 0.0f ? 140.0f : 86.0f) + 38.0f) + 5.6705f) * 100.0f)) / 100.0f)), PC_C(NV_C_GLASS_FG), 2.4f, 1.0f);
   pcTexto(((t1 != 0.0f ? 90.0f : 160.0f) - 60.0f), ((t1 != 0.0f ? 140.0f : 86.0f) + 56.0f), 120.0f, i18n("AIOStreams"), 9.0f, PC_C(NV_C_GLASS_FG), pcMi(0.2f, 0.85f, pcV(AJ_ABERTURA_ADDON)), 500, 1, NULL);
   if (t2) {
-    pcDisco(218.0f, 146.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+    pcDisco(218.0f, 146.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
     pcTraco("M215 146L217 148.6L221.4 143.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 0.9f);
     pcTexto(230.0f, 141.0f, 170.0f, i18n("Fonte escolhida"), 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 500, 0, NULL);
-    pcDisco(218.0f, 162.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+    pcDisco(218.0f, 162.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
     pcTraco("M215 162L217 164.6L221.4 159.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 0.9f);
     pcTexto(230.0f, 157.0f, 170.0f, i18n("Conectando"), 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 500, 0, NULL);
     pcAnel(218.0f, 178.0f, 5.0f, PC_C(NV_C_GLASS_FG), 1.5f, 0.6f);
@@ -708,9 +708,9 @@ static void pc_teclasplayer(void) {
   if (pcFoco(1, AJ_COR_PLAYER_VERMELHA)) {
     pcZ(44.0f, 86.0f, 264.0f, 15.0f, 8.0f);
   }
-  pcRet(44.0f, 110.0f, 54.0f, 15.0f, 7.5f, PC_C(NV_C_PRESSURE_OK), 1.0f);
-  pcTraco("M104 117.5H140", PC_C(NV_C_PRESSURE_OK), 1.6f, 0.8f);
-  pcDisco(140.0f, 117.5f, 2.4f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(44.0f, 110.0f, 54.0f, 15.0f, 7.5f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
+  pcTraco("M104 117.5H140", PC_C(NV_C_DOCK_ASSISTINDO), 1.6f, 0.8f);
+  pcDisco(140.0f, 117.5f, 2.4f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(150.0f, 112.0f, 164.0f, pcX(AJ_COR_PLAYER_VERDE), 10.5f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
   if (pcFoco(1, AJ_COR_PLAYER_VERDE)) {
     pcZ(44.0f, 110.0f, 264.0f, 15.0f, 8.0f);
@@ -745,9 +745,9 @@ static void pc_teclasguia(void) {
   if (pcFoco(1, AJ_COR_GUIA_VERMELHA)) {
     pcZ(44.0f, 86.0f, 264.0f, 15.0f, 8.0f);
   }
-  pcRet(44.0f, 110.0f, 54.0f, 15.0f, 7.5f, PC_C(NV_C_PRESSURE_OK), 1.0f);
-  pcTraco("M104 117.5H140", PC_C(NV_C_PRESSURE_OK), 1.6f, 0.8f);
-  pcDisco(140.0f, 117.5f, 2.4f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(44.0f, 110.0f, 54.0f, 15.0f, 7.5f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
+  pcTraco("M104 117.5H140", PC_C(NV_C_DOCK_ASSISTINDO), 1.6f, 0.8f);
+  pcDisco(140.0f, 117.5f, 2.4f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(150.0f, 112.0f, 164.0f, pcX(AJ_COR_GUIA_VERDE), 10.5f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
   if (pcFoco(1, AJ_COR_GUIA_VERDE)) {
     pcZ(44.0f, 110.0f, 264.0f, 15.0f, 8.0f);
@@ -811,18 +811,18 @@ static void pc_openseek(void) {
   pcTexto(24.0f, 132.0f, 104.0f, i18n("Esta TV"), 10.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 1, NULL);
   pcRet(222.0f, 42.0f, 66.0f, 84.0f, 8.0f, PC_C(NV_C_GLASS_FG), 0.12f);
   pcRet(230.0f, 52.0f, 50.0f, 16.0f, 4.0f, PC_C(NV_C_GLASS_FG), 0.16f);
-  pcDisco(238.0f, 60.0f, 2.4f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(238.0f, 60.0f, 2.4f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcRet(230.0f, 76.0f, 50.0f, 16.0f, 4.0f, PC_C(NV_C_GLASS_FG), 0.16f);
-  pcDisco(238.0f, 84.0f, 2.4f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(238.0f, 84.0f, 2.4f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcRet(230.0f, 100.0f, 50.0f, 16.0f, 4.0f, PC_C(NV_C_GLASS_FG), 0.16f);
-  pcDisco(238.0f, 108.0f, 2.4f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(238.0f, 108.0f, 2.4f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(206.0f, 132.0f, 98.0f, i18n("Seu servidor"), 10.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 1, NULL);
   pcTraco("M136 84H214", PC_C(NV_C_GLASS_FG), 1.6f, 0.35f);
   pcDisco((136.0f + (fmodf(pcFase, 1.0f) * 78.0f)), 84.0f, 3.0f, PC_C(NV_C_ACCENT), 1.0f);
   pcDisco((136.0f + (fmodf((0.3333f + pcFase), 1.0f) * 78.0f)), 84.0f, 3.0f, PC_C(NV_C_ACCENT), 1.0f);
   pcDisco((136.0f + (fmodf((0.6667f + pcFase), 1.0f) * 78.0f)), 84.0f, 3.0f, PC_C(NV_C_ACCENT), 1.0f);
   pcIcone("aj_lock", 168.0f, 58.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.8f);
-  pcDisco(28.0f, 172.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(28.0f, 172.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(36.0f, 167.0f, 156.0f, i18n("Biblioteca compartilhada"), 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
   if (pcFoco(1, AJ_OPENSEEK_SERVIDOR)) {
     pcZ(222.0f, 42.0f, 66.0f, 84.0f, 8.0f);
@@ -1023,13 +1023,13 @@ static void pc_outroaudio(void) {
   pcRet(132.0f, 22.0f, 2.0f, 100.0f, 1.0f, PC_C(NV_C_ACCENT), 1.0f);
   pcTexto(140.0f, 120.0f, 120.0f, (t2 != 0.0f ? i18n("fora de sincronia") : i18n("em sincronia")), 9.0f, PC_C(NV_C_GLASS_FG), 0.9f, 600, 0, NULL);
   if (t3) {
-    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(28.0f, 154.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(36.0f, 149.0f, 121.0f, i18n("Vale para a série"), 9.0f, PC_C(NV_C_GLASS_FG), (t3 ? 1.0f : 0.5f), (int)(t3 ? 600.0f : 500.0f), 0, NULL);
   if (t4) {
-    pcDisco(132.0f, 154.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(132.0f, 154.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(132.0f, 154.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -1066,30 +1066,30 @@ static void pc_imagemtv(void) {
     pcRet(24.0f, 122.0f, 272.0f, 12.0f, 0.0f, PC_C(NV_C_AJ_FOCO_TINTA), 1.0f);
   }
   pcTexto(24.0f, 150.0f, 170.0f, i18n("Quadros do filme"), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 500, 0, NULL);
-  pcRet(24.0f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((35.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((46.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(58.2f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((69.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((81.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(92.4f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((103.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((115.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(126.6f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((138.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((149.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(160.8f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((172.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((183.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(195.0f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((206.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((217.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(229.2f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((240.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((252.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet(263.4f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((274.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
-  pcRet((286.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_PRESSURE_OK) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(24.0f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((35.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((46.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(58.2f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((69.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((81.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(92.4f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((103.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((115.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(126.6f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((138.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((149.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(160.8f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((172.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((183.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(195.0f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((206.4f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((217.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(229.2f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((240.6f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((252.0f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet(263.4f, 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((274.8f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 2.4f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
+  pcRet((286.2f + (pcV(AJ_AFR) != 0.0f ? 0.0f : 4.8f)), 166.0f, 5.0f, 14.0f, 1.5f, (pcV(AJ_AFR) != 0.0f ? PC_C(NV_C_DOCK_ASSISTINDO) : PC_C(NV_C_GLASS_FG)), 0.8f);
   pcTexto(170.0f, 150.0f, 126.0f, (pcV(AJ_AFR) != 0.0f ? i18n("ritmo regular") : i18n("ritmo irregular")), 9.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 2, NULL);
   if (pcFoco(6, AJ_HDR10P_STRIP, AJ_DV_MKV, AJ_DV7, AJ_DV7_MAPPING, AJ_MP4_BD_TEST, AJ_TUNNELING)) {
     pcZ(162.0f, 18.0f, 134.0f, 116.0f, 5.0f);
@@ -1496,7 +1496,7 @@ static void pc_falha(void) {
   pcRet(56.0f, 187.0f, 240.0f, 0.8f, 0.4f, PC_C(NV_C_GLASS_FG), 0.169f);
   pcTexto(70.0f, 157.0f, 200.0f, i18n("Toca"), 11.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(70.0f, 172.0f, 200.0f, i18n("sem você fazer nada"), 9.0f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 0, NULL);
-  pcDisco(34.0f, 168.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(34.0f, 168.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTraco("M31 168L33 170.6L37.4 165.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
 }
 static void pc_debrid(void) {
@@ -1641,7 +1641,7 @@ static void pc_stalker(void) {
   }
 }
 static void pc_m3u(void) {
-  pcRet(24.0f, 22.0f, 5.0f, 22.0f, 2.5f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(24.0f, 22.0f, 5.0f, 22.0f, 2.5f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(40.0f, 23.0f, 150.0f, "M3U", 17.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(160.0f, 28.0f, 136.0f, pcX(AJ_IPTV_LISTA_M3U), 10.0f, PC_C(NV_C_GLASS_FG), 0.65f, 600, 2, NULL);
   pcTexto(24.0f, 80.0f, 66.0f, i18n("Canais"), 9.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 0, NULL);
@@ -1668,7 +1668,7 @@ static void pc_contatv(void) {
   pcTexto(98.0f, 28.0f, 120.0f, i18n("Sala"), 13.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(98.0f, 46.0f, 170.0f, i18n("Xtream"), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 500, 0, NULL);
   if (t0) {
-    pcDisco(((t0 ? 238.0f : 222.0f) + 4.0f), 42.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(((t0 ? 238.0f : 222.0f) + 4.0f), 42.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(((t0 ? 238.0f : 222.0f) + 4.0f), 42.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -2030,7 +2030,7 @@ static void pc_dadosdestaque(void) {
   pcRet(24.0f, 112.0f, 214.0f, 3.4f, 1.7f, PC_C(NV_C_GLASS_FG), pcMi(0.12f, 0.8f, pcV(AJ_HERO_SINOPSE)));
   pcRet(24.0f, 120.0f, 150.0f, 3.4f, 1.7f, PC_C(NV_C_GLASS_FG), pcMi(0.12f, 0.8f, pcV(AJ_HERO_SINOPSE)));
   if (t0) {
-    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(28.0f, 154.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -2118,7 +2118,7 @@ static void pc_oqueentra(void) {
     pcBorda(24.0f, 38.0f, 62.0f, 93.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.0f, 0.35f);
     pcIcone("aj_eye-off", 46.0f, 75.0f, 18.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(76.0f, 120.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(76.0f, 120.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M73 120L75 122.6L79.4 117.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(20.0f, 140.0f, 70.0f, i18n("Não lançado"), 9.0f, PC_C(NV_C_GLASS_FG), pcMi(1.0f, 0.55f, pcV(AJ_OCULTAR_NLANC)), 600, 1, NULL);
@@ -2130,7 +2130,7 @@ static void pc_oqueentra(void) {
     pcBorda(94.0f, 38.0f, 62.0f, 93.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.0f, 0.35f);
     pcIcone("aj_eye-off", 116.0f, 75.0f, 18.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(146.0f, 120.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(146.0f, 120.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M143 120L145 122.6L149.4 117.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(90.0f, 140.0f, 70.0f, i18n("Já assistido"), 9.0f, PC_C(NV_C_GLASS_FG), pcMi(1.0f, 0.55f, pcV(AJ_OCULTAR_FILMES_VISTOS)), 600, 1, NULL);
@@ -2142,7 +2142,7 @@ static void pc_oqueentra(void) {
     pcBorda(164.0f, 38.0f, 62.0f, 93.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.0f, 0.35f);
     pcIcone("aj_eye-off", 186.0f, 75.0f, 18.0f, PC_C(NV_C_GLASS_FG), 0.8f);
   } else {
-    pcDisco(216.0f, 120.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(216.0f, 120.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M213 120L215 122.6L219.4 117.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(160.0f, 140.0f, 70.0f, i18n("Da Biblioteca"), 9.0f, PC_C(NV_C_GLASS_FG), pcMi(1.0f, 0.55f, (1.0f - pcV(AJ_BIB_HOME))), 600, 1, NULL);
@@ -2150,7 +2150,7 @@ static void pc_oqueentra(void) {
     pcZ(164.0f, 38.0f, 62.0f, 93.0f, 6.0f);
   }
   pcArte(234.0f, 38.0f, 62.0f, 93.0f, 6.0f, 5, 1.0f, 0);
-  pcDisco(286.0f, 120.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(286.0f, 120.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTraco("M283 120L285 122.6L289.4 117.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   pcTexto(230.0f, 140.0f, 70.0f, i18n("Dos amigos"), 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 1, NULL);
   if (pcFoco(1, AJ_AMIGOS_ESTILO)) {
@@ -2177,7 +2177,7 @@ static void pc_nocartaz(void) {
     pcTexto(30.0f, 51.5f, 38.0f, "★ 8,5", 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   }
   if (t3) {
-    pcDisco(101.0f, 53.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(101.0f, 53.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M98 53L100 55.6L104.4 50.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   if (t4) {
@@ -2267,7 +2267,7 @@ static void pc_regrascw(void) {
   pcTexto(24.0f, 14.0f, 272.0f, i18n("Quanto do vídeo você viu"), 9.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 0, NULL);
   pcRet(24.0f, 64.0f, 272.0f, 10.0f, 5.0f, PC_C(NV_C_GLASS_FG), 0.12f);
   pcRet(t0, 64.0f, fmaxf(0.0f, (t1 - t0)), 10.0f, 3.0f, PC_C(NV_C_ACCENT), 0.9f);
-  pcRet(t1, 64.0f, fmaxf(0.0f, (296.0f - t1)), 10.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), 0.8f);
+  pcRet(t1, 64.0f, fmaxf(0.0f, (296.0f - t1)), 10.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.8f);
   pcTexto(24.0f, 82.0f, pcOuN(fmaxf((t0 - 24.0f), 50.0f), 170.0f), i18n("não entra"), 9.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 0, NULL);
   pcTexto(t0, 82.0f, pcOuN(fmaxf((t1 - t0), 50.0f), 170.0f), i18n("fica em Continuar"), 9.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 1, NULL);
   pcTexto((t1 - 20.0f), 82.0f, pcOuN(fmaxf((316.0f - t1), 50.0f), 170.0f), i18n("visto"), 9.0f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 0, NULL);
@@ -2275,7 +2275,7 @@ static void pc_regrascw(void) {
   pcTexto((t1 - 20.0f), 44.0f, 40.0f, pcOuS(pcX(AJ_CW_CONCLUIDO), "90%"), 10.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   pcRet(24.0f, 164.0f, 86.0f, 0.8f, 0.4f, PC_C(NV_C_GLASS_FG), 0.156f);
   pcTexto(34.0f, 128.0f, 40.0f, "E7", 12.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
-  pcTexto(34.0f, 146.0f, 74.0f, i18n("visto"), 9.0f, PC_C(NV_C_PRESSURE_OK), 1.0f, 600, 0, NULL);
+  pcTexto(34.0f, 146.0f, 74.0f, i18n("visto"), 9.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f, 600, 0, NULL);
   pcRet(117.0f, 164.0f, 86.0f, 0.8f, 0.4f, PC_C(NV_C_GLASS_FG), 0.156f);
   pcTexto(127.0f, 128.0f, 40.0f, "E8", 12.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(127.0f, 146.0f, 74.0f, (t2 != 0.0f ? i18n("próximo") : ""), 9.0f, PC_C(NV_C_ACCENT), 1.0f, 600, 0, NULL);
@@ -2546,7 +2546,7 @@ static void pc_estilopagina(void) {
   pcArte(20.0f, 46.0f, 120.0f, 18.0f, 0.0f, 9, 1.0f, 1);
   pcTexto(20.0f, 72.0f, 170.0f, pcJ(2, pcJ(3, "", i18n("Estilo"), ": "), pcX(AJ_PAGINA_ESTILO)), 9.5f, PC_C(NV_C_GLASS_FG), 0.85f, 600, 0, NULL);
   pcArte(20.0f, 126.0f, 88.0f, 50.0f, 6.0f, 8, 1.0f, 0);
-  pcDisco(99.0f, 135.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(99.0f, 135.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTraco("M96 135L98 137.6L102.4 132.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   pcTexto(20.0f, 181.0f, 90.0f, i18n("E1 · O início"), 9.0f, PC_C(NV_C_GLASS_FG), 0.85f, 600, 0, NULL);
   pcArte(116.0f, 126.0f, 88.0f, 50.0f, 6.0f, 6, (t0 ? 0.12f : 1.0f), 0);
@@ -2560,7 +2560,7 @@ static void pc_estilopagina(void) {
   }
   pcTexto(212.0f, 181.0f, 90.0f, pcJ(2, "E3", (t0 ? pcJ(3, " · ", i18n("Episódio 3"), "") : pcJ(3, " · ", i18n("O cerco"), ""))), 9.0f, PC_C(NV_C_GLASS_FG), 0.85f, 600, 0, NULL);
   pcRet(180.0f, 96.0f, 120.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), 0.2f);
-  pcRet(180.0f, 96.0f, 42.0f, 5.0f, 2.5f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(180.0f, 96.0f, 42.0f, 5.0f, 2.5f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(180.0f, 82.0f, 120.0f, i18n("3 de 9 episódios"), 8.5f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 0, NULL);
   if (pcFoco(1, AJ_DET_BLUR_NAO_VISTOS)) {
     pcZ(116.0f, 126.0f, 184.0f, 50.0f, 6.0f);
@@ -2941,7 +2941,7 @@ static void pc_dados(void) {
   pcIcone("aj_user", 26.0f, 151.0f, 14.0f, PC_C(NV_C_AJ_FOCO_TINTA), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
   pcDisco(65.0f, 158.0f, 13.0f, PC_C(NV_C_AJ_MARCA_M3U), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
   pcIcone("aj_user", 58.0f, 151.0f, 14.0f, PC_C(NV_C_AJ_FOCO_TINTA), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
-  pcDisco(97.0f, 158.0f, 13.0f, PC_C(NV_C_PRESSURE_OK), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
+  pcDisco(97.0f, 158.0f, 13.0f, PC_C(NV_C_DOCK_ASSISTINDO), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
   pcIcone("aj_user", 90.0f, 151.0f, 14.0f, PC_C(NV_C_AJ_FOCO_TINTA), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
   pcDisco(129.0f, 158.0f, 13.0f, PC_C(NV_C_AJ_MARCA_STALKER), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
   pcIcone("aj_user", 122.0f, 151.0f, 14.0f, PC_C(NV_C_AJ_FOCO_TINTA), pcMi(0.1f, 1.0f, (pcV(AJ_TMDB_ELENCO) * pcV(AJ_TMDB_LIGADO))));
@@ -3168,7 +3168,7 @@ static void pc_trailers(void) {
     pcZ(212.0f, 26.0f, 92.0f, 60.0f, 7.0f);
   }
   if (t0) {
-    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(28.0f, 154.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTexto(36.0f, 149.0f, 151.0f, i18n("Botão Trailer na página"), 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
   } else {
     pcAnel(28.0f, 154.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
@@ -3256,13 +3256,13 @@ static void pc_perfil(void) {
   pcTexto(108.0f, 34.0f, 170.0f, pcX(AJ_PERFIL_ATIVO), 18.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(108.0f, 58.0f, 190.0f, (t0 ? i18n("entra direto neste perfil") : i18n("pergunta quem é ao abrir")), 9.5f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 0, NULL);
   if (t1) {
-    pcDisco(112.0f, 82.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(112.0f, 82.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(112.0f, 82.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(120.0f, 77.0f, 76.0f, i18n("Infantil"), 9.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 600.0f : 500.0f), 0, NULL);
   if (t2) {
-    pcDisco(176.0f, 82.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(176.0f, 82.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(176.0f, 82.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3315,7 +3315,7 @@ static void pc_trakt(void) {
   pcTraco("M78 86H108M212 86H242", PC_C(NV_C_GLASS_FG), 1.6f, 0.35f);
   pcTexto(24.0f, 20.0f, 272.0f, i18n("Histórico, listas e notas nos dois sentidos"), 9.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 1, NULL);
   if (t0) {
-    pcDisco(40.0f, 168.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(40.0f, 168.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(40.0f, 168.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3324,7 +3324,7 @@ static void pc_trakt(void) {
     pcZ(36.0f, 160.0f, 61.0f, 16.0f, 8.0f);
   }
   if (t1) {
-    pcDisco(132.0f, 168.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(132.0f, 168.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(132.0f, 168.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3333,7 +3333,7 @@ static void pc_trakt(void) {
     pcZ(128.0f, 160.0f, 46.0f, 16.0f, 8.0f);
   }
   if (t2) {
-    pcDisco(224.0f, 168.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(224.0f, 168.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(224.0f, 168.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3489,7 +3489,7 @@ static void pc_tela(void) {
 }
 static void pc_diagnostico(void) {
   pcAnel(84.0f, 84.0f, 48.0f, PC_C(NV_C_GLASS_FG), 8.0f, 0.12f);
-  pcTraco("M50 118A48 48 0 1 1 118 118", PC_C(NV_C_PRESSURE_OK), 8.0f, 1.0f);
+  pcTraco("M50 118A48 48 0 1 1 118 118", PC_C(NV_C_DOCK_ASSISTINDO), 8.0f, 1.0f);
   pcTexto(44.0f, 66.0f, 80.0f, "92", 30.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   pcTexto(44.0f, 98.0f, 80.0f, i18n("Mbps · exemplo"), 8.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 1, NULL);
   pcTexto(172.0f, 28.0f, 170.0f, i18n("Imagens"), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 500, 0, NULL);
@@ -3500,13 +3500,13 @@ static void pc_diagnostico(void) {
   pcTexto(172.0f, 92.0f, 170.0f, pcX(AJ_TEX_MB), 12.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
   pcTexto(172.0f, 118.0f, 170.0f, i18n("Medidor na tela"), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 500, 0, NULL);
   pcTexto(172.0f, 130.0f, 170.0f, pcX(AJ_MEDIDOR), 12.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
-  pcDisco(36.0f, 172.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+  pcDisco(36.0f, 172.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
   pcTraco("M33 172L35 174.6L39.4 169.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 0.9f);
   pcTexto(48.0f, 167.0f, 70.0f, i18n("Rede"), 10.0f, PC_C(NV_C_GLASS_FG), 0.9f, 600, 0, NULL);
-  pcDisco(128.0f, 172.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+  pcDisco(128.0f, 172.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
   pcTraco("M125 172L127 174.6L131.4 169.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 0.9f);
   pcTexto(140.0f, 167.0f, 70.0f, i18n("Vídeo"), 10.0f, PC_C(NV_C_GLASS_FG), 0.9f, 600, 0, NULL);
-  pcDisco(220.0f, 172.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+  pcDisco(220.0f, 172.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
   pcTraco("M217 172L219 174.6L223.4 169.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 0.9f);
   pcTexto(232.0f, 167.0f, 70.0f, i18n("Memória"), 10.0f, PC_C(NV_C_GLASS_FG), 0.9f, 600, 0, NULL);
   if (pcFoco(1, AJ_VELOCIDADE)) {
@@ -3567,7 +3567,7 @@ static void pc_farol(void) {
   pcTexto(92.0f, 47.0f, 60.0f, i18n("Ficção"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), 1.0f, 700, 1, NULL);
   pcDisco(176.0f, 64.0f, 23.0f, PC_C(NV_C_AJ_MARCA_M3U), 0.9f);
   pcTexto(146.0f, 59.0f, 60.0f, i18n("Drama"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), 1.0f, 700, 1, NULL);
-  pcDisco(232.0f, 52.0f, 17.0f, PC_C(NV_C_PRESSURE_OK), 0.9f);
+  pcDisco(232.0f, 52.0f, 17.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.9f);
   pcTexto(202.0f, 47.0f, 60.0f, i18n("Anime"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), 1.0f, 700, 1, NULL);
   pcDisco(276.0f, 66.0f, 14.0f, PC_C(NV_C_GOLD), 0.9f);
   pcTexto(246.0f, 61.0f, 60.0f, i18n("Doc"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), 1.0f, 700, 1, NULL);
@@ -3606,31 +3606,31 @@ static void pc_sense(void) {
   pcTraco("M160 58V76", PC_C(NV_C_GLASS_FG), 1.6f, 0.4f);
   pcTexto(24.0f, 84.0f, 272.0f, i18n("Quem responde"), 9.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 1, NULL);
   if (t0) {
-    pcDisco(40.0f, 110.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(40.0f, 110.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(40.0f, 110.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(48.0f, 105.0f, 106.0f, i18n("Servidor Nuvio"), 9.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 600.0f : 500.0f), 0, NULL);
   if (t1) {
-    pcDisco(152.0f, 110.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(152.0f, 110.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(152.0f, 110.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(160.0f, 105.0f, 66.0f, i18n("Gemini"), 9.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 600.0f : 500.0f), 0, NULL);
   if (t2) {
-    pcDisco(230.0f, 110.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(230.0f, 110.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(230.0f, 110.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(238.0f, 105.0f, 66.0f, i18n("OpenAI"), 9.0f, PC_C(NV_C_GLASS_FG), (t2 ? 1.0f : 0.5f), (int)(t2 ? 600.0f : 500.0f), 0, NULL);
   if (t3) {
-    pcDisco(40.0f, 132.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(40.0f, 132.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(40.0f, 132.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(48.0f, 127.0f, 66.0f, i18n("Claude"), 9.0f, PC_C(NV_C_GLASS_FG), (t3 ? 1.0f : 0.5f), (int)(t3 ? 600.0f : 500.0f), 0, NULL);
   if (t4) {
-    pcDisco(152.0f, 132.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(152.0f, 132.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(152.0f, 132.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3713,7 +3713,7 @@ static void pc_pin(void) {
   pcIcone((t0 ? "aj_baby" : "aj_user"), 46.0f, 42.0f, 32.0f, PC_C(NV_C_GLASS_FG), 1.0f);
   pcTexto(20.0f, 94.0f, 84.0f, pcX(PC_TRI_ALVO), 12.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   if (t0) {
-    pcDisco(((62.0f - (pcPw((t0 ? i18n("Infantil") : i18n("Comum"))) / 2.0f)) + 4.0f), 120.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(((62.0f - (pcPw((t0 ? i18n("Infantil") : i18n("Comum"))) / 2.0f)) + 4.0f), 120.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(((62.0f - (pcPw((t0 ? i18n("Infantil") : i18n("Comum"))) / 2.0f)) + 4.0f), 120.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3772,7 +3772,7 @@ static void pc_limites(void) {
   pcTraco(pcD("M78 30A44 44 0 %g 1 %g %g", (double)(t1 > 0.5f ? 1.0f : 0.0f), (double)(roundf(((78.0f + (44.0f * cosf(t2))) * 100.0f)) / 100.0f), (double)(roundf(((74.0f + (44.0f * sinf(t2))) * 100.0f)) / 100.0f)), PC_C(NV_C_AJ_MARCA_XTREAM), 9.0f, 1.0f);
   pcTexto(38.0f, 63.0f, 80.0f, (t0 != 0.0f ? pcSem(pcX(PC_TRI_TEMPO), " min") : "∞"), 26.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   pcTexto(38.0f, 132.0f, 80.0f, (t0 != 0.0f ? i18n("minutos por dia") : i18n("sem limite")), 9.5f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 1, NULL);
-  pcRet(158.0f, 34.0f, 38.0f, 36.0f, 8.0f, PC_C(NV_C_PRESSURE_OK), (t3 ? 1.0f : 0.16f));
+  pcRet(158.0f, 34.0f, 38.0f, 36.0f, 8.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t3 ? 1.0f : 0.16f));
   pcTexto(158.0f, 44.0f, 38.0f, "L", 13.0f, ((t3 && 1) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), (t3 ? 1.0f : 0.4f), 800, 1, NULL);
   pcRet(204.0f, 34.0f, 38.0f, 36.0f, 8.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t4 ? 1.0f : 0.16f));
   pcTexto(204.0f, 44.0f, 38.0f, "10", 13.0f, ((t4 && 1) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), (t4 ? 1.0f : 0.4f), 800, 1, NULL);
@@ -3786,13 +3786,13 @@ static void pc_limites(void) {
   pcTexto(250.0f, 88.0f, 38.0f, "18", 13.0f, ((t8 && 0) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), (t8 ? 1.0f : 0.4f), 800, 1, NULL);
   pcTexto(158.0f, 18.0f, 170.0f, i18n("Pode ver"), 9.5f, PC_C(NV_C_GLASS_FG), 0.65f, 500, 0, NULL);
   if (t10) {
-    pcDisco(28.0f, 174.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(28.0f, 174.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(28.0f, 174.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
   pcTexto(36.0f, 169.0f, (pcPw((t9 ? i18n("Busca mostra tudo") : i18n("Busca filtrada"))) + 20.0f), (t9 ? i18n("Busca mostra tudo") : i18n("Busca filtrada")), 9.0f, PC_C(NV_C_GLASS_FG), (t10 ? 1.0f : 0.5f), (int)(t10 ? 600.0f : 500.0f), 0, NULL);
   if (t11) {
-    pcDisco(162.0f, 174.0f, 2.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(162.0f, 174.0f, 2.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   } else {
     pcAnel(162.0f, 174.0f, 2.4f, PC_C(NV_C_GLASS_FG), 1.2f, 0.5f);
   }
@@ -3911,7 +3911,7 @@ static void pc_c_FONTE_PRAZO(void) {
   pcRet(166.0f, 36.0f, 136.0f, 24.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t0 ? 0.14f : 0.05f));
   pcTexto(178.0f, 42.5f, 90.0f, i18n("AIOStreams"), 10.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.45f), 600, 0, NULL);
   if (t0) {
-    pcDisco(288.0f, 48.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(288.0f, 48.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M285 48L287 50.6L291.4 45.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     pcAnel(288.0f, 48.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.5f, 0.35f);
@@ -3919,7 +3919,7 @@ static void pc_c_FONTE_PRAZO(void) {
   pcRet(166.0f, 66.0f, 136.0f, 24.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.14f : 0.05f));
   pcTexto(178.0f, 72.5f, 90.0f, i18n("Cinemeta"), 10.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.45f), 600, 0, NULL);
   if (t1) {
-    pcDisco(288.0f, 78.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(288.0f, 78.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M285 78L287 80.6L291.4 75.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     pcAnel(288.0f, 78.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.5f, 0.35f);
@@ -3927,7 +3927,7 @@ static void pc_c_FONTE_PRAZO(void) {
   pcRet(166.0f, 96.0f, 136.0f, 24.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t2 ? 0.14f : 0.05f));
   pcTexto(178.0f, 102.5f, 90.0f, "AIOMetadata", 10.5f, PC_C(NV_C_GLASS_FG), (t2 ? 1.0f : 0.45f), 600, 0, NULL);
   if (t2) {
-    pcDisco(288.0f, 108.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(288.0f, 108.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M285 108L287 110.6L291.4 105.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     pcAnel(288.0f, 108.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.5f, 0.35f);
@@ -3935,7 +3935,7 @@ static void pc_c_FONTE_PRAZO(void) {
   pcRet(166.0f, 126.0f, 136.0f, 24.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t3 ? 0.14f : 0.05f));
   pcTexto(178.0f, 132.5f, 90.0f, i18n("Nuvio"), 10.5f, PC_C(NV_C_GLASS_FG), (t3 ? 1.0f : 0.45f), 600, 0, NULL);
   if (t3) {
-    pcDisco(288.0f, 138.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(288.0f, 138.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M285 138L287 140.6L291.4 135.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     pcAnel(288.0f, 138.0f, 6.0f, PC_C(NV_C_GLASS_FG), 1.5f, 0.35f);
@@ -3967,7 +3967,7 @@ static void pc_c_LINK_PRAZO(void) {
   pcRet(79.0f, 27.0f, 10.0f, 6.0f, 2.0f, PC_C(NV_C_GLASS_FG), 0.4f);
   pcTexto(14.0f, 147.0f, 140.0f, pcX(AJ_LINK_PRAZO), 17.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
   pcArte(166.0f, 40.0f, 136.0f, 76.0f, 8.0f, 2, 1.0f, 0);
-  pcIcone("aj_link", 224.0f, 122.0f, 20.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcIcone("aj_link", 224.0f, 122.0f, 20.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTexto(166.0f, 147.0f, 136.0f, i18n("Mesmo link"), 11.5f, PC_C(NV_C_GLASS_FG), 0.8f, 600, 1, NULL);
 }
 static void pc_c_MANTER_PRAZO(void) {
@@ -4214,7 +4214,7 @@ static void pc_c_RELOGIO_12H(void) {
   pcTexto(20.0f, 100.0f, 132.0f, "21:20", 19.0f, PC_C(NV_C_GLASS_FG), (!(t0) ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("24 horas"), 11.5f, PC_C(NV_C_GLASS_FG), (!(t0) ? 1.0f : 0.5f), (int)(!(t0) ? 700.0f : 500.0f), 1, NULL);
   if (!(t0)) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t0 ? 0.2f : 0.035f));
   pcDisco(234.0f, 60.0f, 28.0f, PC_C(NV_C_GLASS_FG), 0.05f);
@@ -4239,7 +4239,7 @@ static void pc_c_RELOGIO_12H(void) {
   pcTexto(168.0f, 100.0f, 132.0f, "9:20 PM", 19.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("12 horas"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_AUDIO_OFFSET(void) {
@@ -4319,7 +4319,7 @@ static void pc_c_LEG_ESTILO_LIGADO(void) {
   pcTexto(36.0f, 84.0f, 100.0f, "Aa", 11.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Simples"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4328,7 +4328,7 @@ static void pc_c_LEG_ESTILO_LIGADO(void) {
   pcTexto(184.0f, 80.0f, 100.0f, "Aa", 13.0f, PC_C(NV_C_AJ_PECA_LEGENDA_AMARELA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Com estilo"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG1_OPACIDADE(void) {
@@ -4438,7 +4438,7 @@ static void pc_c_LEG2_POS(void) {
   pcRet(48.0f, 86.0f, 76.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("No topo"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -4447,7 +4447,7 @@ static void pc_c_LEG2_POS(void) {
   pcRet(196.0f, 86.0f, 76.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Junto da principal"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG2_POSICAO(void) {
@@ -4481,7 +4481,7 @@ static void pc_c_LEG_MOSTRAR(void) {
   pcTexto(38.0f, 57.6f, 96.0f, "EN", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Só meus idiomas"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.28f));
@@ -4494,7 +4494,7 @@ static void pc_c_LEG_MOSTRAR(void) {
   pcTexto(186.0f, 101.6f, 96.0f, "FR", 9.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Todas"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_SYNC_AUTO(void) {
@@ -4523,7 +4523,7 @@ static void pc_c_LEG_SYNC_AUTO(void) {
   pcRet(104.0f, 84.0f, 34.0f, 11.0f, 4.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 52.0f, 3.0f, 4.0f, 1.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4544,11 +4544,11 @@ static void pc_c_LEG_SYNC_AUTO(void) {
   pcRet(272.0f, 50.3218f, 3.0f, 7.3563f, 1.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcRet(278.0f, 45.6252f, 3.0f, 16.7495f, 1.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcRet(284.0f, 46.2f, 3.0f, 15.5999f, 1.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcRet(184.0f, 84.0f, 40.0f, 11.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcRet(234.0f, 84.0f, 34.0f, 11.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(184.0f, 84.0f, 40.0f, 11.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(234.0f, 84.0f, 34.0f, 11.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_SYNC_AUDIO(void) {
@@ -4559,7 +4559,7 @@ static void pc_c_LEG_SYNC_AUDIO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só o tempo do arquivo"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 50.0f, 3.0f, 4.0f, 1.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4584,7 +4584,7 @@ static void pc_c_LEG_SYNC_AUDIO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Ouve a fala"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_SYNC_AUDIO_MOVEL(void) {
@@ -4595,7 +4595,7 @@ static void pc_c_LEG_SYNC_AUDIO_MOVEL(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só no Wi-Fi ou cabo"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_wifi", 192.0f, 52.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4603,7 +4603,7 @@ static void pc_c_LEG_SYNC_AUDIO_MOVEL(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Até 150 MB"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_QUEIMAR(void) {
@@ -4615,7 +4615,7 @@ static void pc_c_LEG_QUEIMAR(void) {
   pcRet(50.0f, 106.0f, 72.0f, 10.0f, 4.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4624,7 +4624,7 @@ static void pc_c_LEG_QUEIMAR(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Dentro da imagem"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_AUD_LINGUA(void) {
@@ -4668,7 +4668,7 @@ static void pc_c_FONTE_IDIOMA_AUDIO(void) {
   pcTexto(38.0f, 79.6f, 96.0f, "4K · DUAL", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.28f));
@@ -4679,7 +4679,7 @@ static void pc_c_FONTE_IDIOMA_AUDIO(void) {
   pcTexto(186.0f, 79.6f, 96.0f, "4K · EN", 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FOLHA_CLASSICA(void) {
@@ -4694,7 +4694,7 @@ static void pc_c_FOLHA_CLASSICA(void) {
   pcRet(91.0f, 78.0f, 36.0f, 8.0f, 3.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.3f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Nova (ilha)"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 ? 1.0f : 0.4f) * 0.5f));
@@ -4705,7 +4705,7 @@ static void pc_c_FOLHA_CLASSICA(void) {
   pcRet(190.0f, 85.0f, 88.0f, 9.0f, 3.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.3f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Clássica"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_CARGA_BRILHO(void) {
@@ -4717,7 +4717,7 @@ static void pc_c_FONTE_CARGA_BRILHO(void) {
   pcAnel(86.0f, 70.0f, 11.0f, PC_C(NV_C_GLASS_FG), 2.4f, 0.8f);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Padrão"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -4725,7 +4725,7 @@ static void pc_c_FONTE_CARGA_BRILHO(void) {
   pcAnel(234.0f, 70.0f, 11.0f, PC_C(NV_C_GLASS_FG), 2.4f, 1.0f);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Mais claro"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DET_FONTE_ANTECIP(void) {
@@ -4737,7 +4737,7 @@ static void pc_c_DET_FONTE_ANTECIP(void) {
   pcRet(42.0f, 82.0f, 40.0f, 11.0f, 5.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4747,7 +4747,7 @@ static void pc_c_DET_FONTE_ANTECIP(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Melhor fonte"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_OUTROS(void) {
@@ -4761,7 +4761,7 @@ static void pc_c_FONTE_OUTROS(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Para aqui"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 36.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.07f));
@@ -4770,25 +4770,25 @@ static void pc_c_FONTE_OUTROS(void) {
   pcTraco("M275.6 42.6L280.4 47.4M280.4 42.6L275.6 47.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcRet(178.0f, 66.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.24f));
   pcTexto(186.0f, 69.6f, 96.0f, i18n("Cinemeta"), 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
-  pcDisco(278.0f, 75.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcDisco(278.0f, 75.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTraco("M275 75L277 77.6L281.4 72.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTraco("M234 56V64", PC_C(NV_C_GLASS_FG), 1.6f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SELOS_PACOTE(void) {
   float t0 = pcV(AJ_SELOS_PACOTE);
   float t1 = fmodf(pcV(AJ_SELOS_PACOTE), 2.0f);
   pcArte(24.0f, 24.0f, 272.0f, 88.0f, 10.0f, 0, 1.0f, 0);
-  pcRet(34.0f, 90.0f, 34.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
+  pcRet(34.0f, 90.0f, 34.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
   pcTexto(34.0f, 93.0f, 34.0f, "4K", 9.0f, ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 1, NULL);
-  pcRet(76.0f, 90.0f, 50.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
+  pcRet(76.0f, 90.0f, 50.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
   pcTexto(76.0f, 93.0f, 50.0f, "HDR10", 9.0f, ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 1, NULL);
-  pcRet(134.0f, 90.0f, 50.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
+  pcRet(134.0f, 90.0f, 50.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
   pcTexto(134.0f, 93.0f, 50.0f, "Atmos", 9.0f, ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 1, NULL);
-  pcRet(192.0f, 90.0f, 34.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
+  pcRet(192.0f, 90.0f, 34.0f, 16.0f, (t1 != 0.0f ? 3.0f : 8.0f), (t0 < 0.5f ? PC_C(NV_C_GLASS_FG) : (t0 < 1.5f ? PC_C(NV_C_GOLD) : (t0 < 2.5f ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)))), ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? 1.0f : 0.16f));
   pcTexto(192.0f, 93.0f, 34.0f, "DV", 9.0f, ((t0 < 0.5f ? 1 : ((t0 < 1.5f ? 1 : ((t0 < 2.5f ? 1 : 1))))) ? PC_C(NV_C_AJ_FOCO_TINTA) : PC_C(NV_C_GLASS_FG)), 1.0f, 700, 1, NULL);
   pcTexto(24.0f, 136.0f, 272.0f, pcX(AJ_SELOS_PACOTE), 17.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
 }
@@ -4837,7 +4837,7 @@ static void pc_c_SHOW_SKIP_RECAP(void) {
   pcArte(36.0f, 40.0f, 100.0f, 60.0f, 5.0f, 0, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4846,7 +4846,7 @@ static void pc_c_SHOW_SKIP_RECAP(void) {
   pcTexto(228.0f, 82.5f, 52.0f, i18n("Pular resumo"), 7.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SHOW_SKIP_CREDITS(void) {
@@ -4861,7 +4861,7 @@ static void pc_c_SHOW_SKIP_CREDITS(void) {
   pcRet(66.0f, 75.0f, 40.0f, 3.0f, 1.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.7f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.5f));
@@ -4874,7 +4874,7 @@ static void pc_c_SHOW_SKIP_CREDITS(void) {
   pcTexto(226.0f, 84.5f, 54.0f, i18n("Pular créditos"), 7.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PROPORCAO_PADRAO(void) {
@@ -4895,7 +4895,7 @@ static void pc_c_HDR_UI(void) {
   pcRet(56.0f, 74.0f, 34.0f, 5.0f, 2.5f, PC_C(NV_C_AJ_FOCO_TINTA), ((t0 ? 1.0f : 0.4f) * 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -4905,7 +4905,7 @@ static void pc_c_HDR_UI(void) {
   pcRet(204.0f, 74.0f, 34.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.5f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Automático"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DV_AUDIO(void) {
@@ -4916,10 +4916,10 @@ static void pc_c_DV_AUDIO(void) {
   pcRet(204.0f, 56.0f, 92.0f, 74.0f, 12.0f, PC_C(NV_C_GLASS_FG), 0.08f);
   pcIcone("aj_speaker", 235.0f, 66.0f, 30.0f, PC_C(NV_C_GLASS_FG), 1.0f);
   pcTexto(204.0f, 104.0f, 92.0f, pcX(AJ_DV_AUDIO), 10.5f, PC_C(NV_C_GLASS_FG), 0.85f, 600, 1, NULL);
-  pcTraco("M122 93H196", (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)), 2.4f, 1.0f);
-  pcTraco("M189 87L196 93L189 99", (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)), 2.4f, 1.0f);
+  pcTraco("M122 93H196", (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)), 2.4f, 1.0f);
+  pcTraco("M189 87L196 93L189 99", (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)), 2.4f, 1.0f);
   if ((t0 ? 1 : 1)) {
-    pcTexto(116.0f, 70.0f, 88.0f, (t0 ? i18n("converte") : i18n("direto")), 10.0f, (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_PRESSURE_OK)), 1.0f, 700, 1, NULL);
+    pcTexto(116.0f, 70.0f, 88.0f, (t0 ? i18n("converte") : i18n("direto")), 10.0f, (t0 ? PC_C(NV_C_AJ_MARCA_XTREAM) : PC_C(NV_C_DOCK_ASSISTINDO)), 1.0f, 700, 1, NULL);
   }
 }
 static void pc_c_EXT_AUDIO_AVISO(void) {
@@ -4930,7 +4930,7 @@ static void pc_c_EXT_AUDIO_AVISO(void) {
   pcArte(36.0f, 40.0f, 100.0f, 60.0f, 5.0f, 0, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -4939,7 +4939,7 @@ static void pc_c_EXT_AUDIO_AVISO(void) {
   pcTexto(202.0f, 46.5f, 64.0f, i18n("Áudio ajustado"), 7.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_EXT_AUDIO_GRANDE(void) {
@@ -4950,14 +4950,14 @@ static void pc_c_EXT_AUDIO_GRANDE(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Baixa direto"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_circle-help", 214.0f, 50.0f, 40.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("2 GB: baixar?"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_EXT_AUDIO_COPIAS(void) {
@@ -4974,7 +4974,7 @@ static void pc_c_EXT_AUDIO_COPIAS(void) {
   pcTexto(38.0f, 101.6f, 96.0f, "PT 5.1", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.28f));
@@ -4983,7 +4983,7 @@ static void pc_c_EXT_AUDIO_COPIAS(void) {
   pcTexto(186.0f, 57.6f, 96.0f, "EN 2.0", 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_EXT_AUDIO_ORDEM(void) {
@@ -4999,7 +4999,7 @@ static void pc_c_EXT_AUDIO_ORDEM(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Por qualidade"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.28f));
@@ -5011,7 +5011,7 @@ static void pc_c_EXT_AUDIO_ORDEM(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Como chegaram"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_EXT_AUDIO_CACHE(void) {
@@ -5020,7 +5020,7 @@ static void pc_c_EXT_AUDIO_CACHE(void) {
   pcRet(20.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t0 ? 0.2f : 0.035f));
   pcRet(30.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.24f));
   pcTexto(38.0f, 35.6f, 96.0f, "PT 5.1", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
-  pcDisco(130.0f, 41.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t0 ? 1.0f : 0.4f));
+  pcDisco(130.0f, 41.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t0 ? 1.0f : 0.4f));
   pcTraco("M127 41L129 43.6L133.4 38.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t0 ? 1.0f : 0.4f));
   pcRet(30.0f, 56.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), (((t0 ? 1.0f : 0.4f) * 0.45f) * 0.1f));
   pcTexto(38.0f, 59.6f, 96.0f, "EN 5.1", 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.45f), 600, 0, NULL);
@@ -5028,16 +5028,16 @@ static void pc_c_EXT_AUDIO_CACHE(void) {
   pcTexto(38.0f, 83.6f, 96.0f, "ES 2.0", 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.45f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Mostrar apagadas"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.24f));
   pcTexto(186.0f, 35.6f, 96.0f, "PT 5.1", 9.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 600, 0, NULL);
-  pcDisco(278.0f, 41.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t1 ? 1.0f : 0.4f));
+  pcDisco(278.0f, 41.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 ? 1.0f : 0.4f));
   pcTraco("M275 41L277 43.6L281.4 38.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ocultar"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HDR10P_STRIP(void) {
@@ -5050,7 +5050,7 @@ static void pc_c_HDR10P_STRIP(void) {
   pcTexto(56.0f, 111.0f, 60.0f, "HDR10+", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5059,7 +5059,7 @@ static void pc_c_HDR10P_STRIP(void) {
   pcTexto(204.0f, 111.0f, 60.0f, "HDR10", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TUNNELING(void) {
@@ -5071,15 +5071,15 @@ static void pc_c_TUNNELING(void) {
   pcTraco("M60 76V104M112 76V92", PC_C(NV_C_GLASS_FG), 2.4f, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcIcone("aj_film", 194.0f, 40.0f, 28.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcIcone("aj_volume-2", 246.0f, 40.0f, 28.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
-  pcTraco("M208 76V104H260V76", PC_C(NV_C_PRESSURE_OK), 2.4f, (t1 ? 1.0f : 0.4f));
+  pcTraco("M208 76V104H260V76", PC_C(NV_C_DOCK_ASSISTINDO), 2.4f, (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DV_MKV(void) {
@@ -5092,7 +5092,7 @@ static void pc_c_DV_MKV(void) {
   pcTexto(56.0f, 111.0f, 60.0f, "HDR10", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5101,7 +5101,7 @@ static void pc_c_DV_MKV(void) {
   pcTexto(194.0f, 111.0f, 80.0f, i18n("Dolby Vision"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DV7(void) {
@@ -5113,7 +5113,7 @@ static void pc_c_DV7(void) {
   pcTexto(56.0f, 111.0f, 60.0f, "P7", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (pcV(AJ_DV7) != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f));
@@ -5121,11 +5121,11 @@ static void pc_c_DV7(void) {
   pcRet(194.0f, 108.0f, 34.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), ((pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f) * 0.16f));
   pcTexto(194.0f, 111.0f, 34.0f, "P7", 9.0f, PC_C(NV_C_GLASS_FG), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTraco("M232 116H242", PC_C(NV_C_GLASS_FG), 2.0f, (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f));
-  pcRet(246.0f, 108.0f, 34.0f, 16.0f, 8.0f, PC_C(NV_C_PRESSURE_OK), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f));
+  pcRet(246.0f, 108.0f, 34.0f, 16.0f, 8.0f, PC_C(NV_C_DOCK_ASSISTINDO), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f));
   pcTexto(246.0f, 111.0f, 34.0f, "P8.1", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (pcV(AJ_DV7) != 0.0f ? 1.0f : 0.5f), (int)(pcV(AJ_DV7) != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (pcV(AJ_DV7) != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DV7_MAPPING(void) {
@@ -5136,14 +5136,14 @@ static void pc_c_DV7_MAPPING(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Curva padrão"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcTraco("M190 96C218 92 224 50 278 40", PC_C(NV_C_AJ_MARCA_XTREAM), 3.0f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Curva original"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_MP4_BD_TEST(void) {
@@ -5156,16 +5156,16 @@ static void pc_c_MP4_BD_TEST(void) {
   pcTexto(26.0f, 111.0f, 120.0f, "MP4 Dolby Vision", 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_file-video", 214.0f, 50.0f, 40.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcDisco(260.0f, 88.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcDisco(260.0f, 88.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTraco("M257 88L259 90.6L263.4 85.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, "MP4 Dolby Vision", 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_RETOMADA_MORNA(void) {
@@ -5194,7 +5194,7 @@ static void pc_c_RETOMADA_MORNA(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Abre do zero"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(234.0f, 66.0f, 28.0f, PC_C(NV_C_GLASS_FG), 0.05f);
@@ -5211,15 +5211,15 @@ static void pc_c_RETOMADA_MORNA(void) {
   pcDisco(213.0f, 65.9998f, 1.7f, PC_C(NV_C_GLASS_FG), 0.55f);
   pcDisco(215.8136f, 55.4998f, 0.9f, PC_C(NV_C_GLASS_FG), 0.55f);
   pcDisco(223.5002f, 47.8133f, 0.9f, PC_C(NV_C_GLASS_FG), 0.55f);
-  pcArea("M234 66L234 46A20 20 0 0 1 243.63509408269434 48.47387772444718Z", PC_C(NV_C_PRESSURE_OK), 0.38f);
+  pcArea("M234 66L234 46A20 20 0 0 1 243.63509408269434 48.47387772444718Z", PC_C(NV_C_DOCK_ASSISTINDO), 0.38f);
   pcTraco("M234 66L234 51", PC_C(NV_C_GLASS_FG), 2.4f, 0.45f);
   pcTraco("M234 66L243.63509408269434 48.47387772444718", PC_C(NV_C_GLASS_FG), 2.8f, 1.0f);
-  pcDisco(234.0f, 66.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(234.0f, 66.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcRet(229.0f, 29.0f, 10.0f, 6.0f, 2.0f, PC_C(NV_C_GLASS_FG), 0.4f);
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Já conectado"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CACHE_SEEK(void) {
@@ -5324,7 +5324,7 @@ static void pc_c_BUFFER_DADOS(void) {
   pcArte(36.0f, 40.0f, 100.0f, 60.0f, 5.0f, 0, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5335,7 +5335,7 @@ static void pc_c_BUFFER_DADOS(void) {
   pcTexto(193.0f, 58.0f, 48.0f, "64 MB · 42 s", 6.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_RAM_OVERLAY(void) {
@@ -5346,7 +5346,7 @@ static void pc_c_RAM_OVERLAY(void) {
   pcArte(36.0f, 40.0f, 100.0f, 60.0f, 5.0f, 0, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5356,7 +5356,7 @@ static void pc_c_RAM_OVERLAY(void) {
   pcTexto(238.0f, 56.0f, 40.0f, "214 MB", 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_RAM_VERDE(void) {
@@ -5364,21 +5364,21 @@ static void pc_c_RAM_VERDE(void) {
   float t1 = pcV(AJ_RAM_VERDE);
   pcRet(20.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t0 ? 0.2f : 0.035f));
   pcRet(68.0f, 34.0f, 36.0f, 68.0f, 14.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.14f));
-  pcRet(77.0f, 72.0f, 18.0f, 8.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), ((t0 ? 1.0f : 0.4f) * 0.35f));
+  pcRet(77.0f, 72.0f, 18.0f, 8.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), ((t0 ? 1.0f : 0.4f) * 0.35f));
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Não faz nada"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(186.0f, 34.0f, 36.0f, 68.0f, 14.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.14f));
-  pcRet(195.0f, 72.0f, 18.0f, 8.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(195.0f, 72.0f, 18.0f, 8.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTraco("M226 68H238", PC_C(NV_C_GLASS_FG), 2.0f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(242.0f, 56.0f, 54.0f, "214 MB", 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(242.0f, 72.0f, 54.0f, "RAM", 9.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.7f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_BUFFER_RAM_REDUZ(void) {
@@ -5391,16 +5391,16 @@ static void pc_c_BUFFER_RAM_REDUZ(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("256 MB sempre"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
-  pcRet(190.0f, 40.0f, 24.0f, 58.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcRet(222.0f, 69.0f, 24.0f, 29.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcRet(254.0f, 84.0f, 24.0f, 14.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(190.0f, 40.0f, 24.0f, 58.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(222.0f, 69.0f, 24.0f, 29.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(254.0f, 84.0f, 24.0f, 14.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, "256 › 128 › 64 MB", 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PLAYER_ANIME(void) {
@@ -5427,13 +5427,13 @@ static void pc_c_P2P_DESTINO(void) {
   pcIcone("aj_tv", 62.0f, 46.0f, 48.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Interno"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcIcone("aj_usb", 210.0f, 46.0f, 48.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Pendrive USB"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DIRECT_CACHE_USB(void) {
@@ -5444,14 +5444,14 @@ static void pc_c_DIRECT_CACHE_USB(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Na memória da TV"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_usb", 214.0f, 50.0f, 40.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("No pendrive"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DVR_SMB_ATIVO(void) {
@@ -5462,16 +5462,16 @@ static void pc_c_DVR_SMB_ATIVO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só nesta TV"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_tv", 188.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcTraco("M226 68H242", PC_C(NV_C_PRESSURE_OK), 2.4f, (t1 != 0.0f ? 1.0f : 0.4f));
+  pcTraco("M226 68H242", PC_C(NV_C_DOCK_ASSISTINDO), 2.4f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_server", 248.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("TV e pasta da rede"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_GUIA_FONTE(void) {
@@ -5483,28 +5483,28 @@ static void pc_c_GUIA_FONTE(void) {
   pcDisco(56.0f, 37.0f, 5.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t0 != 0.0f ? 1.0f : 0.3f));
   pcTexto(70.0f, 30.5f, 150.0f, i18n("Xtream"), 12.0f, PC_C(NV_C_GLASS_FG), (t0 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t0 != 0.0f) {
-    pcDisco(262.0f, 37.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 37.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 37L261 39.6L265.4 34.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 56.0f, 240.0f, 26.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.14f : 0.04f));
   pcDisco(56.0f, 69.0f, 5.0f, PC_C(NV_C_GOLD), (t1 != 0.0f ? 1.0f : 0.3f));
   pcTexto(70.0f, 62.5f, 150.0f, "M3U", 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t1 != 0.0f) {
-    pcDisco(262.0f, 69.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 69.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 69L261 71.6L265.4 66.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 88.0f, 240.0f, 26.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 0.14f : 0.04f));
   pcDisco(56.0f, 101.0f, 5.0f, PC_C(NV_C_AJ_MARCA_STALKER), (t2 != 0.0f ? 1.0f : 0.3f));
   pcTexto(70.0f, 94.5f, 150.0f, i18n("Stalker"), 12.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t2 != 0.0f) {
-    pcDisco(262.0f, 101.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 101.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 101L261 103.6L265.4 98.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 120.0f, 240.0f, 26.0f, 7.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 0.14f : 0.04f));
-  pcDisco(56.0f, 133.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), (t3 != 0.0f ? 1.0f : 0.3f));
+  pcDisco(56.0f, 133.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t3 != 0.0f ? 1.0f : 0.3f));
   pcTexto(70.0f, 126.5f, 150.0f, i18n("Add-ons"), 12.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t3 != 0.0f) {
-    pcDisco(262.0f, 133.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 133.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 133L261 135.6L265.4 130.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(24.0f, 160.0f, 272.0f, pcX(AJ_GUIA_FONTE), 15.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
@@ -5517,7 +5517,7 @@ static void pc_c_ABRIR_TOCANDO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Tela inicial"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5526,7 +5526,7 @@ static void pc_c_ABRIR_TOCANDO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Minha noite"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_GUIA_PREVIA_DESTACAR(void) {
@@ -5540,7 +5540,7 @@ static void pc_c_GUIA_PREVIA_DESTACAR(void) {
   pcArte(58.0f, 62.0f, 56.0f, 34.0f, 4.0f, 2, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Ao destacar"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 20.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.28f));
@@ -5550,7 +5550,7 @@ static void pc_c_GUIA_PREVIA_DESTACAR(void) {
   pcTexto(217.0f, 73.0f, 34.0f, i18n("OK"), 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ao selecionar"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_GUIA_ORDEM(void) {
@@ -5567,7 +5567,7 @@ static void pc_c_GUIA_ORDEM(void) {
   pcTexto(52.0f, 84.5f, 84.0f, "Dois FHD", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Categoria"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcTexto(178.0f, 28.0f, 100.0f, i18n("Sala"), 9.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.7f), 600, 0, NULL);
@@ -5580,7 +5580,7 @@ static void pc_c_GUIA_ORDEM(void) {
   pcTexto(200.0f, 84.5f, 84.0f, "Dois FHD", 9.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Conta"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_GUIA_DIAS(void) {
@@ -5620,7 +5620,7 @@ static void pc_c_TELA_INICIAL(void) {
   pcRet(112.0f, 82.0f, 20.0f, 14.0f, 3.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.7f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Home"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -5639,7 +5639,7 @@ static void pc_c_TELA_INICIAL(void) {
   pcTraco("M230 42V98", PC_C(NV_C_ACCENT), 1.6f, (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Guia ao vivo"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LIVETV_MODO(void) {
@@ -5670,14 +5670,14 @@ static void pc_c_LIVETV_PROXY(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Pedaços HLS"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
-  pcRet(182.0f, 60.0f, 104.0f, 20.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(182.0f, 60.0f, 104.0f, 20.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Fluxo TS contínuo"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_XTREAM_CONEXOES(void) {
@@ -5718,16 +5718,16 @@ static void pc_c_LOG_REDE(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só na TV"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_tv", 184.0f, 48.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcIcone("aj_wifi", 224.0f, 56.0f, 18.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcIcone("aj_wifi", 224.0f, 56.0f, 18.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_smartphone", 248.0f, 48.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Abre no celular"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DIAGNOSTICS_QR(void) {
@@ -5737,13 +5737,13 @@ static void pc_c_DIAGNOSTICS_QR(void) {
   pcIcone("aj_file-text", 66.0f, 50.0f, 40.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_qr-code", 210.0f, 46.0f, 48.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ADDONS_PRINCIPAL(void) {
@@ -5757,7 +5757,7 @@ static void pc_c_ADDONS_PRINCIPAL(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Cada um os seus"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(208.0f, 46.0f, 11.0f, PC_C(NV_C_AVATAR_VIOLET), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -5767,7 +5767,7 @@ static void pc_c_ADDONS_PRINCIPAL(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Os do principal"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_AJUSTES_DO_PRINCIPAL(void) {
@@ -5781,18 +5781,18 @@ static void pc_c_AJUSTES_DO_PRINCIPAL(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só deste perfil"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(208.0f, 46.0f, 11.0f, PC_C(NV_C_AVATAR_VIOLET), (t1 != 0.0f ? 1.0f : 0.4f));
   pcDisco(260.0f, 46.0f, 11.0f, PC_C(NV_C_PROFILE_3), (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_sliders-horizontal", 198.0f, 68.0f, 20.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_sliders-horizontal", 250.0f, 68.0f, 20.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcTraco("M222 78H246", PC_C(NV_C_PRESSURE_OK), 2.2f, (t1 != 0.0f ? 1.0f : 0.4f));
+  pcTraco("M222 78H246", PC_C(NV_C_DOCK_ASSISTINDO), 2.2f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Iguais"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_BUSCA_NUVIO(void) {
@@ -5905,7 +5905,7 @@ static void pc_c_HERO_SINOPSE_TAM(void) {
   pcRet(38.0f, 92.0f, 50.0f, 3.5f, 1.7f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Normal"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcArte(176.0f, 28.0f, 116.0f, 100.0f, 8.0f, 0, ((t1 ? 1.0f : 0.4f) * 0.45f), 0);
@@ -5915,7 +5915,7 @@ static void pc_c_HERO_SINOPSE_TAM(void) {
   pcRet(186.0f, 94.0f, 60.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.8f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Grande"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_TRANSICAO(void) {
@@ -5928,14 +5928,14 @@ static void pc_c_HERO_TRANSICAO(void) {
   pcTraco("M104 106L108 110L104 114", PC_C(NV_C_GLASS_FG), 1.6f, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Deslizar"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcArte(182.0f, 40.0f, 104.0f, 56.0f, 6.0f, 0, ((t1 ? 1.0f : 0.4f) * 0.5f), 0);
   pcArte(182.0f, 40.0f, 104.0f, 56.0f, 6.0f, 2, ((t1 ? 1.0f : 0.4f) * 0.5f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Esmaecer"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_LISTA(void) {
@@ -6338,7 +6338,7 @@ static void pc_c_CW_OK(void) {
   pcArea("M81 62L94 70L81 78Z", PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Retomar"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 ? 1.0f : 0.4f) * 0.6f));
@@ -6348,7 +6348,7 @@ static void pc_c_CW_OK(void) {
   pcRet(192.0f, 80.0f, 34.0f, 11.0f, 5.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Abrir página"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CW_RETIDO_TAMBEM(void) {
@@ -6363,7 +6363,7 @@ static void pc_c_CW_RETIDO_TAMBEM(void) {
   pcArte(108.0f, 74.0f, 34.0f, 42.0f, 4.0f, 7, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(224.0f, 28.0f, 66.0f, 20.0f, 10.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.16f));
@@ -6374,7 +6374,7 @@ static void pc_c_CW_RETIDO_TAMBEM(void) {
   pcArte(256.0f, 74.0f, 34.0f, 42.0f, 4.0f, 2, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CW_FURTHEST(void) {
@@ -6396,7 +6396,7 @@ static void pc_c_CW_FURTHEST(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Próximo episódio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(180.0f, 36.0f, 32.0f, 30.0f, 6.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.3f));
@@ -6414,7 +6414,7 @@ static void pc_c_CW_FURTHEST(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Próximo episódio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CW_FONTE(void) {
@@ -6425,21 +6425,21 @@ static void pc_c_CW_FONTE(void) {
   pcIcone("aj_cloud", 52.0f, 34.5f, 20.0f, PC_C(NV_C_GLASS_FG), (t0 != 0.0f ? 1.0f : 0.35f));
   pcTexto(84.0f, 37.5f, 130.0f, i18n("Conta Nuvio"), 12.5f, PC_C(NV_C_GLASS_FG), (t0 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t0 != 0.0f) {
-    pcDisco(262.0f, 44.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 44.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 44.5L261 47.1L265.4 41.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 68.0f, 240.0f, 33.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.13f : 0.04f));
   pcIcone("aj_history", 52.0f, 74.5f, 20.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.35f));
   pcTexto(84.0f, 77.5f, 130.0f, i18n("Trakt"), 12.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t1 != 0.0f) {
-    pcDisco(262.0f, 84.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 84.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 84.5L261 87.1L265.4 81.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 108.0f, 240.0f, 33.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 0.13f : 0.04f));
   pcIcone("aj_circle-check", 52.0f, 114.5f, 20.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.35f));
   pcTexto(84.0f, 117.5f, 130.0f, i18n("Simkl"), 12.5f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t2 != 0.0f) {
-    pcDisco(262.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 124.5L261 127.1L265.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(24.0f, 168.0f, 272.0f, pcX(AJ_CW_FONTE), 14.5f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
@@ -6457,7 +6457,7 @@ static void pc_c_RAIL_BLUR(void) {
   pcDisco(47.0f, 89.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -6469,7 +6469,7 @@ static void pc_c_RAIL_BLUR(void) {
   pcDisco(195.0f, 89.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_MIC_BUSCA(void) {
@@ -6487,7 +6487,7 @@ static void pc_c_MIC_BUSCA(void) {
   pcRet(114.0f, 24.0f, 92.0f, 112.0f, 11.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 0.2f : 0.035f));
   pcRet(122.0f, 54.0f, 76.0f, 28.0f, 14.0f, PC_C(NV_C_GLASS_FG), ((t3 != 0.0f ? 1.0f : 0.4f) * 0.12f));
   pcIcone("aj_search", 130.0f, 60.0f, 16.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 1.0f : 0.4f));
-  pcIcone("aj_mic", 174.0f, 60.0f, 16.0f, PC_C(NV_C_PRESSURE_OK), (t3 != 0.0f ? 1.0f : 0.4f));
+  pcIcone("aj_mic", 174.0f, 60.0f, 16.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t3 != 0.0f ? 1.0f : 0.4f));
   pcTexto(114.0f, 144.0f, 92.0f, i18n("Ligado"), 10.5f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 1.0f : 0.5f), (int)(t3 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   pcRet(212.0f, 24.0f, 92.0f, 112.0f, 11.0f, PC_C(NV_C_GLASS_FG), (t5 != 0.0f ? 0.2f : 0.035f));
   pcRet(220.0f, 54.0f, 76.0f, 28.0f, 14.0f, PC_C(NV_C_GLASS_FG), ((t5 != 0.0f ? 1.0f : 0.4f) * 0.12f));
@@ -6548,7 +6548,7 @@ static void pc_c_SELO_VISTO(void) {
   float t5 = (t4 ? (float)(pcV(AJ_SELO_VISTO) < 2.5f) : 0.0f);
   pcRet(16.0f, 24.0f, 92.0f, 112.0f, 11.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(38.0f, 32.0f, 48.0f, 72.0f, 6.0f, 3, (t1 != 0.0f ? 1.0f : 0.4f), 0);
-  pcDisco(78.0f, 41.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcDisco(78.0f, 41.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTraco("M75 41L77 43.6L81.4 38.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(16.0f, 144.0f, 92.0f, i18n("Ícone"), 10.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   pcRet(114.0f, 24.0f, 92.0f, 112.0f, 11.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 0.2f : 0.035f));
@@ -6568,14 +6568,14 @@ static void pc_c_ARTE_TOM(void) {
   pcRet(32.0f, 102.0f, 108.0f, 16.0f, 8.0f, PC_C(NV_C_ACCENT), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Vívido"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcArte(180.0f, 30.0f, 108.0f, 62.0f, 7.0f, 2, (t1 ? 1.0f : 0.4f), 0);
   pcRet(180.0f, 102.0f, 108.0f, 16.0f, 8.0f, PC_C(NV_C_AJ_PECA_PASTEL), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Claro"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_COR_LOGO(void) {
@@ -6586,14 +6586,14 @@ static void pc_c_COR_LOGO(void) {
   pcRet(50.0f, 98.0f, 72.0f, 18.0f, 9.0f, PC_C(NV_C_AJ_PECA_GRAFITE), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Da arte"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(190.0f, 34.0f, 88.0f, 46.0f, 2.0f, 12, (t1 != 0.0f ? 1.0f : 0.4f), 1);
   pcRet(198.0f, 98.0f, 72.0f, 18.0f, 9.0f, PC_C(NV_C_GOLD), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Do logo"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FUNDO(void) {
@@ -6638,7 +6638,7 @@ static void pc_c_FUNDO_ACENTO(void) {
   pcRet(108.0f, 46.0f, 22.0f, 16.0f, 3.0f, pcCor(pcR(AJ_TEMA), PC_C(NV_C_ACCENT)), ((t0 ? 1.0f : 0.4f) * 0.6f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(180.0f, 32.0f, 108.0f, 72.0f, 8.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -6653,7 +6653,7 @@ static void pc_c_FUNDO_ACENTO(void) {
   pcRet(256.0f, 46.0f, 22.0f, 16.0f, 3.0f, pcCor(pcR(AJ_TEMA), PC_C(NV_C_ACCENT)), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.6f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FOCO_ESTILO(void) {
@@ -6673,7 +6673,7 @@ static void pc_c_FOCO_ESTILO(void) {
   pcRet(54.0f, 97.5f, 44.0f, 6.0f, 3.0f, PC_C(NV_C_GLASS_FG), t1);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Claro"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t3 ? 0.2f : 0.035f));
   pcRet(187.0f, 41.5f, 6.0f, 6.0f, 3.0f, PC_C(NV_C_GLASS_FG), t4);
@@ -6684,7 +6684,7 @@ static void pc_c_FOCO_ESTILO(void) {
   pcRet(202.0f, 97.5f, 44.0f, 6.0f, 3.0f, PC_C(NV_C_GLASS_FG), t4);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Discreto"), 11.5f, PC_C(NV_C_GLASS_FG), (t3 ? 1.0f : 0.5f), (int)(t3 ? 700.0f : 500.0f), 1, NULL);
   if (t3) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_VIDRO(void) {
@@ -6793,7 +6793,7 @@ static void pc_c_LAYOUT_AJUSTES(void) {
   pcRet(59.0f, 90.0f, 30.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Painel"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(186.0f, 32.0f, 96.0f, 15.0f, 4.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.1f));
@@ -6808,7 +6808,7 @@ static void pc_c_LAYOUT_AJUSTES(void) {
   pcRet(194.0f, 113.0f, 46.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.5f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Lista"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PAGINA_ESTILO(void) {
@@ -6868,7 +6868,7 @@ static void pc_c_DET_PROG_TRILHA(void) {
   pcRet(36.0f, 92.0f, 0.0f, 8.0f, 4.0f, PC_C(NV_C_ACCENT), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Barras"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcTraco("M192 74H276", PC_C(NV_C_GLASS_FG), 2.4f, ((t1 ? 1.0f : 0.4f) * 0.3f));
@@ -6879,7 +6879,7 @@ static void pc_c_DET_PROG_TRILHA(void) {
   pcAnel(276.0f, 74.0f, 6.0f, PC_C(NV_C_GLASS_FG), 2.0f, ((t1 ? 1.0f : 0.4f) * 0.5f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Trilha"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LOGO_APP(void) {
@@ -6889,13 +6889,13 @@ static void pc_c_LOGO_APP(void) {
   pcLogo(56.0f, 38.0f, 60.0f, 0, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Novo"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcLogo(204.0f, 38.0f, 60.0f, 1, (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Clássico"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TECLADO_ANDROID(void) {
@@ -6946,7 +6946,7 @@ static void pc_c_DET_META_EXT(void) {
   pcTexto(36.0f, 108.0f, 100.0f, i18n("Catálogo do Nuvio"), 9.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.6f));
@@ -6955,7 +6955,7 @@ static void pc_c_DET_META_EXT(void) {
   pcTexto(184.0f, 108.0f, 100.0f, "AIOMetadata", 9.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_ARTE_DIF(void) {
@@ -6967,7 +6967,7 @@ static void pc_c_HERO_ARTE_DIF(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("A mesma arte"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 32.0f, 34.0f, 50.0f, 5.0f, 4, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -6975,7 +6975,7 @@ static void pc_c_HERO_ARTE_DIF(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Outra arte"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_FUNDO(void) {
@@ -6992,14 +6992,14 @@ static void pc_c_TRAILER_ZOOM_TPK(void) {
   pcArte(36.0f, 49.0f, 100.0f, 42.0f, 2.0f, 0, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 6.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f));
   pcArte(184.0f, 40.0f, 100.0f, 60.0f, 4.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TRAILER_ASPECTO(void) {
@@ -7037,7 +7037,7 @@ static void pc_c_PERFIL_PESQ(void) {
   pcTexto(30.0f, 82.0f, 112.0f, i18n("Ninguém encontrado"), 9.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 600, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_search", 186.0f, 38.0f, 20.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -7047,7 +7047,7 @@ static void pc_c_PERFIL_PESQ(void) {
   pcTexto(216.0f, 81.0f, 66.0f, i18n("Marina"), 11.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LOGIN_CODIGO(void) {
@@ -7057,7 +7057,7 @@ static void pc_c_LOGIN_CODIGO(void) {
   pcIcone("aj_qr-code", 60.0f, 44.0f, 52.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_qr-code", 180.0f, 50.0f, 42.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -7065,7 +7065,7 @@ static void pc_c_LOGIN_CODIGO(void) {
   pcTexto(228.0f, 76.0f, 66.0f, "056", 17.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_GPU_EFEITOS(void) {
@@ -7178,7 +7178,7 @@ static void pc_c_NAV_RAPIDA(void) {
   pcTraco("M92 36L96 40L92 44", PC_C(NV_C_GLASS_FG), 1.6f, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcTexto(178.0f, 60.0f, 112.0f, i18n("Continuar"), 9.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 600, 0, NULL);
@@ -7192,7 +7192,7 @@ static void pc_c_NAV_RAPIDA(void) {
   pcTraco("M254 36L258 40L254 44", PC_C(NV_C_GLASS_FG), 1.6f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TV_HOME(void) {
@@ -7206,7 +7206,7 @@ static void pc_c_TV_HOME(void) {
   pcRet(104.0f, 74.0f, 27.0f, 18.0f, 3.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.2f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.4f));
@@ -7217,7 +7217,7 @@ static void pc_c_TV_HOME(void) {
   pcArte(252.0f, 74.0f, 27.0f, 18.0f, 3.0f, 2, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FAROL_AVISOS(void) {
@@ -7228,7 +7228,7 @@ static void pc_c_FAROL_AVISOS(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Só quando eu abrir"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Só quando eu abrir"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 ? 1.0f : 0.4f) * 0.5f));
@@ -7238,7 +7238,7 @@ static void pc_c_FAROL_AVISOS(void) {
   pcRet(228.0f, 52.5f, 42.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SENSE_SEGURAR_ILHA(void) {
@@ -7250,7 +7250,7 @@ static void pc_c_SENSE_SEGURAR_ILHA(void) {
   pcIcone("aj_mic", 98.0f, 50.0f, 36.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Falar com o Sense"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcIcone("aj_chevron-up", 188.0f, 50.0f, 36.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
@@ -7258,7 +7258,7 @@ static void pc_c_SENSE_SEGURAR_ILHA(void) {
   pcIcone("aj_sliders-horizontal", 246.0f, 50.0f, 36.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Central de controle"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_MEDIDOR(void) {
@@ -7269,7 +7269,7 @@ static void pc_c_MEDIDOR(void) {
   pcArte(40.0f, 20.0f, 240.0f, 136.0f, 8.0f, 0, 1.0f, 0);
   pcRet(196.0f, 26.0f, fmaxf(0.0f, ((const float[]){ 0.0f, 46.0f, 62.0f, 78.0f })[pcI(pcV(AJ_MEDIDOR), 4)]), fmaxf(0.0f, ((const float[]){ 0.0f, 18.0f, 34.0f, 58.0f })[pcI(pcV(AJ_MEDIDOR), 4)]), 5.0f, PC_C(NV_C_AJ_FOCO_TINTA), 0.8f);
   if (t0 != 0.0f) {
-    pcTexto(200.0f, 30.0f, 60.0f, "60 FPS", 10.0f, PC_C(NV_C_PRESSURE_OK), 1.0f, 700, 0, NULL);
+    pcTexto(200.0f, 30.0f, 60.0f, "60 FPS", 10.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f, 700, 0, NULL);
   }
   if (t1) {
     pcTexto(200.0f, 45.0f, 60.0f, "214 MB", 9.0f, PC_C(NV_C_GLASS_FG), 1.0f, 600, 0, NULL);
@@ -7299,7 +7299,7 @@ static void pc_c_QUALIDADE(void) {
     pcTraco("M267.6 29.1L272.4 33.9M272.4 29.1L267.6 33.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t0) {
-      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 31.5L269 34.1L273.4 28.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7314,7 +7314,7 @@ static void pc_c_QUALIDADE(void) {
     pcTraco("M267.6 60.1L272.4 64.9M272.4 60.1L267.6 64.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t2) {
-      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 62.5L269 65.1L273.4 59.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7329,7 +7329,7 @@ static void pc_c_QUALIDADE(void) {
     pcTraco("M267.6 91.1L272.4 95.9M272.4 91.1L267.6 95.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t4) {
-      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 93.5L269 96.1L273.4 90.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7344,7 +7344,7 @@ static void pc_c_QUALIDADE(void) {
     pcTraco("M267.6 122.1L272.4 126.9M272.4 122.1L267.6 126.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t6) {
-      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 124.5L269 127.1L273.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7395,7 +7395,7 @@ static void pc_c_FONTE_PRIORIDADE(void) {
   pcTexto(48.0f, 24.5f, 120.0f, "4K Remux", 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.65f), (int)(t1 ? 700.0f : 600.0f), 0, NULL);
   pcTexto(190.0f, 25.5f, 56.0f, "62 GB", 10.0f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 2, NULL);
   if (t1) {
-    pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M267 31.5L269 34.1L273.4 28.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(34.0f, 49.0f, 252.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t2 ? 0.18f : 0.05f));
@@ -7405,7 +7405,7 @@ static void pc_c_FONTE_PRIORIDADE(void) {
   pcTexto(48.0f, 55.5f, 120.0f, "4K WEB-DL", 12.0f, PC_C(NV_C_GLASS_FG), (t2 ? 1.0f : 0.65f), (int)(t2 ? 700.0f : 600.0f), 0, NULL);
   pcTexto(190.0f, 56.5f, 56.0f, "18 GB", 10.0f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 2, NULL);
   if (t2) {
-    pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M267 62.5L269 65.1L273.4 59.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(34.0f, 80.0f, 252.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t3 ? 0.18f : 0.05f));
@@ -7415,7 +7415,7 @@ static void pc_c_FONTE_PRIORIDADE(void) {
   pcTexto(48.0f, 86.5f, 120.0f, "1080p", 12.0f, PC_C(NV_C_GLASS_FG), (t3 ? 1.0f : 0.65f), (int)(t3 ? 700.0f : 600.0f), 0, NULL);
   pcTexto(190.0f, 87.5f, 56.0f, "8 GB", 10.0f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 2, NULL);
   if (t3) {
-    pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M267 93.5L269 96.1L273.4 90.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(34.0f, 111.0f, 252.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t4 ? 0.18f : 0.05f));
@@ -7425,7 +7425,7 @@ static void pc_c_FONTE_PRIORIDADE(void) {
   pcTexto(48.0f, 117.5f, 120.0f, "720p", 12.0f, PC_C(NV_C_GLASS_FG), (t4 ? 1.0f : 0.65f), (int)(t4 ? 700.0f : 600.0f), 0, NULL);
   pcTexto(190.0f, 118.5f, 56.0f, "2 GB", 10.0f, PC_C(NV_C_GLASS_FG), 0.7f, 500, 2, NULL);
   if (t4) {
-    pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M267 124.5L269 127.1L273.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(62.0f, 154.0f, 80.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), 0.15f);
@@ -7443,7 +7443,7 @@ static void pc_c_FONTE_REPOR(void) {
     pcTraco("M49.6 70.6L54.4 75.4M54.4 70.6L49.6 75.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (0.0f == t0) {
-      pcDisco(52.0f, 73.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(52.0f, 73.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M49 73L51 75.6L55.4 70.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7457,7 +7457,7 @@ static void pc_c_FONTE_REPOR(void) {
     pcTraco("M121.6 70.6L126.4 75.4M126.4 70.6L121.6 75.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (1.0f == t0) {
-      pcDisco(124.0f, 73.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(124.0f, 73.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M121 73L123 75.6L127.4 70.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7471,7 +7471,7 @@ static void pc_c_FONTE_REPOR(void) {
     pcTraco("M193.6 70.6L198.4 75.4M198.4 70.6L193.6 75.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (2.0f == t0) {
-      pcDisco(196.0f, 73.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(196.0f, 73.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M193 73L195 75.6L199.4 70.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7485,7 +7485,7 @@ static void pc_c_FONTE_REPOR(void) {
     pcTraco("M265.6 70.6L270.4 75.4M270.4 70.6L265.6 75.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (3.0f == t0) {
-      pcDisco(268.0f, 73.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(268.0f, 73.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M265 73L267 75.6L271.4 70.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7512,7 +7512,7 @@ static void pc_c_TAM_MAX(void) {
     pcTraco("M267.6 29.1L272.4 33.9M272.4 29.1L267.6 33.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t1) {
-      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 31.5L269 34.1L273.4 28.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7527,7 +7527,7 @@ static void pc_c_TAM_MAX(void) {
     pcTraco("M267.6 60.1L272.4 64.9M272.4 60.1L267.6 64.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t2) {
-      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 62.5L269 65.1L273.4 59.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7542,7 +7542,7 @@ static void pc_c_TAM_MAX(void) {
     pcTraco("M267.6 91.1L272.4 95.9M272.4 91.1L267.6 95.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t3) {
-      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 93.5L269 96.1L273.4 90.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7557,7 +7557,7 @@ static void pc_c_TAM_MAX(void) {
     pcTraco("M267.6 122.1L272.4 126.9M272.4 122.1L267.6 126.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t4) {
-      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 124.5L269 127.1L273.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7581,7 +7581,7 @@ static void pc_c_TAM_MIN(void) {
     pcTraco("M267.6 29.1L272.4 33.9M272.4 29.1L267.6 33.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t2) {
-      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 31.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 31.5L269 34.1L273.4 28.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7596,7 +7596,7 @@ static void pc_c_TAM_MIN(void) {
     pcTraco("M267.6 60.1L272.4 64.9M272.4 60.1L267.6 64.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t3) {
-      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 62.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 62.5L269 65.1L273.4 59.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7611,7 +7611,7 @@ static void pc_c_TAM_MIN(void) {
     pcTraco("M267.6 91.1L272.4 95.9M272.4 91.1L267.6 95.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t4) {
-      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 93.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 93.5L269 96.1L273.4 90.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7626,7 +7626,7 @@ static void pc_c_TAM_MIN(void) {
     pcTraco("M267.6 122.1L272.4 126.9M272.4 122.1L267.6 126.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   } else {
     if (t5) {
-      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+      pcDisco(270.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
       pcTraco("M267 124.5L269 127.1L273.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
     }
   }
@@ -7675,11 +7675,11 @@ static void pc_c_FONTE_AUTO(void) {
   pcRet(30.0f, 76.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.07f));
   pcTexto(38.0f, 79.6f, 96.0f, "720p", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcBorda(30.0f, 54.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_ACCENT), 1.7f, (t0 ? 1.0f : 0.4f));
-  pcDisco(130.0f, 63.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t0 ? 1.0f : 0.4f));
+  pcDisco(130.0f, 63.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t0 ? 1.0f : 0.4f));
   pcTraco("M127 63L129 65.6L133.4 60.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Melhor fonte"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.28f));
@@ -7689,11 +7689,11 @@ static void pc_c_FONTE_AUTO(void) {
   pcRet(178.0f, 76.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.07f));
   pcTexto(186.0f, 79.6f, 96.0f, "720p", 9.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 600, 0, NULL);
   pcBorda(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_ACCENT), 1.7f, (t1 ? 1.0f : 0.4f));
-  pcDisco(278.0f, 41.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), (t1 ? 1.0f : 0.4f));
+  pcDisco(278.0f, 41.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 ? 1.0f : 0.4f));
   pcTraco("M275 41L277 43.6L281.4 38.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Primeira da lista"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_ORDEM_ADDON(void) {
@@ -7710,7 +7710,7 @@ static void pc_c_FONTE_ORDEM_ADDON(void) {
   pcTexto(38.0f, 101.6f, 96.0f, "720p", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Por qualidade"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(178.0f, 32.0f, 112.0f, 18.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.28f));
@@ -7723,7 +7723,7 @@ static void pc_c_FONTE_ORDEM_ADDON(void) {
   pcTexto(186.0f, 101.6f, 96.0f, "4K", 9.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Do add-on"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_TOCAR_CONFERINDO(void) {
@@ -7736,7 +7736,7 @@ static void pc_c_FONTE_TOCAR_CONFERINDO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Confere, depois toca"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -7745,7 +7745,7 @@ static void pc_c_FONTE_TOCAR_CONFERINDO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Toca enquanto confere"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_REGEX_MODELO(void) {
@@ -7761,37 +7761,37 @@ static void pc_c_FONTE_REGEX_MODELO(void) {
   pcRet(24.0f, 66.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.17f : 0.04f));
   pcTexto(36.0f, 73.0f, 90.0f, "PT-BR 1080p", 10.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t1 != 0.0f) {
-    pcDisco(142.0f, 79.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(142.0f, 79.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M139 79.5L141 82.1L145.4 76.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(164.0f, 66.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 0.17f : 0.04f));
   pcTexto(176.0f, 73.0f, 90.0f, "ES 4K", 10.5f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t2 != 0.0f) {
-    pcDisco(282.0f, 79.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(282.0f, 79.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M279 79.5L281 82.1L285.4 76.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(24.0f, 100.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 0.17f : 0.04f));
   pcTexto(36.0f, 107.0f, 90.0f, "EN 1080p", 10.5f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t3 != 0.0f) {
-    pcDisco(142.0f, 113.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(142.0f, 113.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M139 113.5L141 116.1L145.4 110.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(164.0f, 100.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t4 != 0.0f ? 0.17f : 0.04f));
   pcTexto(176.0f, 107.0f, 90.0f, "MULTI 4K", 10.5f, PC_C(NV_C_GLASS_FG), (t4 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t4 != 0.0f) {
-    pcDisco(282.0f, 113.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(282.0f, 113.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M279 113.5L281 116.1L285.4 110.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(24.0f, 134.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t5 != 0.0f ? 0.17f : 0.04f));
   pcTexto(36.0f, 141.0f, 90.0f, "DUAL 1080p", 10.5f, PC_C(NV_C_GLASS_FG), (t5 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t5 != 0.0f) {
-    pcDisco(142.0f, 147.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(142.0f, 147.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M139 147.5L141 150.1L145.4 144.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(164.0f, 134.0f, 132.0f, 27.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t6 != 0.0f ? 0.17f : 0.04f));
   pcTexto(176.0f, 141.0f, 90.0f, "4K Remux", 10.5f, PC_C(NV_C_GLASS_FG), (t6 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t6 != 0.0f) {
-    pcDisco(282.0f, 147.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(282.0f, 147.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M279 147.5L281 150.1L285.4 144.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
 }
@@ -7832,7 +7832,7 @@ static void pc_c_SELOS_CORES(void) {
   pcTexto(88.0f, 73.0f, 46.0f, "DV", 9.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(184.0f, 44.0f, 46.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -7841,11 +7841,11 @@ static void pc_c_SELOS_CORES(void) {
   pcTexto(236.0f, 47.0f, 46.0f, i18n("HDR"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcRet(184.0f, 70.0f, 46.0f, 16.0f, 8.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(184.0f, 73.0f, 46.0f, "Atmos", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
-  pcRet(236.0f, 70.0f, 46.0f, 16.0f, 8.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(236.0f, 70.0f, 46.0f, 16.0f, 8.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(236.0f, 73.0f, 46.0f, "DV", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SOURCE_BADGE_POSITION(void) {
@@ -7861,7 +7861,7 @@ static void pc_c_SOURCE_BADGE_POSITION(void) {
   pcRet(40.0f, 84.0f, 54.0f, 5.0f, 2.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.5f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("No topo"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(180.0f, 34.0f, 108.0f, 70.0f, 9.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.08f));
@@ -7873,7 +7873,7 @@ static void pc_c_SOURCE_BADGE_POSITION(void) {
   pcTexto(226.0f, 82.0f, 40.0f, i18n("HDR"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Embaixo"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PLR_FORMATO(void) {
@@ -7916,7 +7916,7 @@ static void pc_c_PLR_FORMATO_POS(void) {
   pcTexto(42.0f, 90.0f, 34.0f, "4K", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Embaixo do título"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -7927,7 +7927,7 @@ static void pc_c_PLR_FORMATO_POS(void) {
   pcTexto(246.0f, 48.0f, 34.0f, "4K", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Original"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PLR_CODEC(void) {
@@ -7941,7 +7941,7 @@ static void pc_c_PLR_CODEC(void) {
   pcTexto(42.0f, 88.0f, 80.0f, "4K", 8.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -7951,7 +7951,7 @@ static void pc_c_PLR_CODEC(void) {
   pcTexto(190.0f, 88.0f, 90.0f, "4K · TrueHD 7.1", 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ABERTURA_ADDON(void) {
@@ -7963,7 +7963,7 @@ static void pc_c_ABERTURA_ADDON(void) {
   pcAnel(86.0f, 64.0f, 10.0f, PC_C(NV_C_GLASS_FG), 2.4f, (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.6f));
@@ -7972,7 +7972,7 @@ static void pc_c_ABERTURA_ADDON(void) {
   pcTexto(184.0f, 82.0f, 100.0f, i18n("AIOStreams"), 9.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SAIDA_PLAYER(void) {
@@ -7990,7 +7990,7 @@ static void pc_c_SAIDA_PLAYER(void) {
   pcRet(108.0f, 49.0f, 16.0f, 4.0f, 2.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Home, na ilha"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 ? 1.0f : 0.4f));
@@ -7999,7 +7999,7 @@ static void pc_c_SAIDA_PLAYER(void) {
   pcRet(190.0f, 87.0f, 30.0f, 9.0f, 4.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Página do título"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_BRILHO_PLAYER(void) {
@@ -8027,7 +8027,7 @@ static void pc_c_COR_PLAYER_VERMELHA(void) {
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 1.0f);
   pcBorda(59.0f, 85.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
   pcTraco("M130 84H168", PC_C(NV_C_GLASS_FG), 1.6f, (t0 ? 0.9f : 0.3f));
@@ -8066,7 +8066,7 @@ static void pc_c_COR_PLAYER_VERDE(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcBorda(85.0f, 85.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
@@ -8106,7 +8106,7 @@ static void pc_c_COR_PLAYER_AMARELA(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 1.0f);
   pcBorda(59.0f, 109.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
@@ -8146,7 +8146,7 @@ static void pc_c_COR_PLAYER_AZUL(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 1.0f);
   pcBorda(85.0f, 109.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
@@ -8187,7 +8187,7 @@ static void pc_c_COR_GUIA_VERMELHA(void) {
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 1.0f);
   pcBorda(59.0f, 85.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
   pcTraco("M130 84H168", PC_C(NV_C_GLASS_FG), 1.6f, (t0 ? 0.9f : 0.3f));
@@ -8226,7 +8226,7 @@ static void pc_c_COR_GUIA_VERDE(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcBorda(85.0f, 85.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
@@ -8266,7 +8266,7 @@ static void pc_c_COR_GUIA_AMARELA(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 1.0f);
   pcBorda(59.0f, 109.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 0.28f);
@@ -8306,7 +8306,7 @@ static void pc_c_COR_GUIA_AZUL(void) {
   pcDisco(83.0f, 50.0f, 19.0f, PC_C(NV_C_GLASS_FG), 0.1f);
   pcDisco(83.0f, 50.0f, 7.0f, PC_C(NV_C_GLASS_FG), 0.3f);
   pcRet(62.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 0.28f);
-  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 0.28f);
+  pcRet(88.0f, 88.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 0.28f);
   pcRet(62.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 0.28f);
   pcRet(88.0f, 112.0f, 17.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 1.0f);
   pcBorda(85.0f, 109.0f, 23.0f, 16.0f, 8.0f, PC_C(NV_C_GLASS_FG), 1.6f, 1.0f);
@@ -8346,7 +8346,7 @@ static void pc_c_PREVIA_PROVEDOR(void) {
   if (t2) {
     pcIcone("aj_tv", 138.0f, 22.0f, 44.0f, PC_C(NV_C_GLASS_FG), 1.0f);
   }
-  pcTraco("M160 74V88", PC_C(NV_C_PRESSURE_OK), 2.2f, 1.0f);
+  pcTraco("M160 74V88", PC_C(NV_C_DOCK_ASSISTINDO), 2.2f, 1.0f);
   pcArte(38.0f, 96.0f, 56.0f, 38.0f, 5.0f, 0, 1.0f, 0);
   pcArte(100.0f, 96.0f, 56.0f, 38.0f, 5.0f, 8, 1.0f, 0);
   pcArte(162.0f, 96.0f, 56.0f, 38.0f, 5.0f, 2, 1.0f, 0);
@@ -8373,9 +8373,9 @@ static void pc_c_DTS_AC3(void) {
       pcRet(204.0f, 56.0f, 92.0f, 74.0f, 12.0f, PC_C(NV_C_GLASS_FG), 0.08f);
       pcIcone("aj_speaker", 235.0f, 66.0f, 30.0f, PC_C(NV_C_GLASS_FG), 1.0f);
       pcTexto(204.0f, 104.0f, 92.0f, pcX(AJ_DTS_AC3), 10.5f, PC_C(NV_C_GLASS_FG), 0.85f, 600, 1, NULL);
-      pcTraco("M122 93H196", PC_C(NV_C_PRESSURE_OK), 2.4f, 1.0f);
-      pcTraco("M189 87L196 93L189 99", PC_C(NV_C_PRESSURE_OK), 2.4f, 1.0f);
-      pcTexto(116.0f, 70.0f, 88.0f, i18n("direto"), 10.0f, PC_C(NV_C_PRESSURE_OK), 1.0f, 700, 1, NULL);
+      pcTraco("M122 93H196", PC_C(NV_C_DOCK_ASSISTINDO), 2.4f, 1.0f);
+      pcTraco("M189 87L196 93L189 99", PC_C(NV_C_DOCK_ASSISTINDO), 2.4f, 1.0f);
+      pcTexto(116.0f, 70.0f, 88.0f, i18n("direto"), 10.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f, 700, 1, NULL);
     } else {
       pcRet(24.0f, 56.0f, 92.0f, 74.0f, 12.0f, PC_C(NV_C_GLASS_FG), 0.08f);
       pcIcone("aj_audio-lines", 55.0f, 66.0f, 30.0f, PC_C(NV_C_GLASS_FG), 1.0f);
@@ -8463,15 +8463,15 @@ static void pc_c_EXT_AUDIO_MODO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Vídeo e áudio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Arquivo inteiro"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 ? 0.2f : 0.035f));
   pcIcone("aj_film", 190.0f, 46.0f, 34.0f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.2f));
-  pcIcone("aj_audio-lines", 244.0f, 46.0f, 34.0f, PC_C(NV_C_PRESSURE_OK), (t1 ? 1.0f : 0.4f));
+  pcIcone("aj_audio-lines", 244.0f, 46.0f, 34.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Baixa menos"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Só áudio"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CASA_AJUDAR(void) {
@@ -8482,16 +8482,16 @@ static void pc_c_CASA_AJUDAR(void) {
   pcIcone("aj_tv", 102.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_tv", 184.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcTraco("M222 68H246", PC_C(NV_C_PRESSURE_OK), 2.6f, (t1 != 0.0f ? 1.0f : 0.4f));
+  pcTraco("M222 68H246", PC_C(NV_C_DOCK_ASSISTINDO), 2.6f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_tv", 250.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Divide os pedaços"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_IDIOMA(void) {
@@ -8516,7 +8516,7 @@ static void pc_c_AUD_LINGUA2(void) {
   pcRet(24.0f, 96.0f, 272.0f, 56.0f, 14.0f, PC_C(NV_C_GLASS_FG), 0.12f);
   pcTexto(40.0f, 104.0f, 150.0f, i18n("Se não tiver"), 9.0f, PC_C(NV_C_GLASS_FG), 0.6f, 600, 0, NULL);
   pcTexto(40.0f, 120.0f, 200.0f, pcX(AJ_AUD_LINGUA2), 18.0f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 0, NULL);
-  pcDisco(276.0f, 124.0f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(276.0f, 124.0f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTraco("M273 124L275 126.6L279.4 121.4", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
 }
 static void pc_c_TMDB_IDIOMA(void) {
@@ -8547,7 +8547,7 @@ static void pc_c_LEG_FORCADA(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Fala estrangeira sem legenda"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8556,7 +8556,7 @@ static void pc_c_LEG_FORCADA(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Só o que não é do seu idioma"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_EVITAR_SDH(void) {
@@ -8570,7 +8570,7 @@ static void pc_c_LEG_EVITAR_SDH(void) {
   pcTexto(36.0f, 90.0f, 100.0f, i18n("Quem é?"), 8.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8579,7 +8579,7 @@ static void pc_c_LEG_EVITAR_SDH(void) {
   pcTexto(184.0f, 89.0f, 100.0f, i18n("Quem é?"), 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG_TEMPORARIA(void) {
@@ -8591,7 +8591,7 @@ static void pc_c_LEG_TEMPORARIA(void) {
   pcIcone("aj_volume-x", 112.0f, 42.0f, 18.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8601,7 +8601,7 @@ static void pc_c_LEG_TEMPORARIA(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Sem som, com legenda"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ASS_MOTOR(void) {
@@ -8613,7 +8613,7 @@ static void pc_c_ASS_MOTOR(void) {
   pcRet(50.0f, 84.0f, 72.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8623,7 +8623,7 @@ static void pc_c_ASS_MOTOR(void) {
   pcTexto(198.0f, 80.0f, 70.0f, "back.", 13.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LEG2_FUNDO(void) {
@@ -8644,7 +8644,7 @@ static void pc_c_BUSCA_ORIGEM(void) {
   pcRet(84.0f, 78.0f, 48.0f, 6.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(180.0f, 34.0f, 44.0f, 30.0f, 4.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -8655,7 +8655,7 @@ static void pc_c_BUSCA_ORIGEM(void) {
   pcTexto(232.0f, 89.0f, 62.0f, i18n("Cinemeta"), 8.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FALHA_ADDON_LIMITE(void) {
@@ -8738,7 +8738,7 @@ static void pc_c_GUIA_NOMES_LIMPOS(void) {
   pcTexto(52.0f, 66.5f, 84.0f, "BR| Dois FHD", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 36.0f, 112.0f, 20.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.07f));
@@ -8749,7 +8749,7 @@ static void pc_c_GUIA_NOMES_LIMPOS(void) {
   pcTexto(200.0f, 66.5f, 84.0f, "Dois FHD", 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LIVETV_SUGERIR(void) {
@@ -8767,7 +8767,7 @@ static void pc_c_LIVETV_SUGERIR(void) {
   pcTexto(52.0f, 86.5f, 84.0f, "TV 3 4K", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 30.0f, 54.0f, 16.0f, 8.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8775,14 +8775,14 @@ static void pc_c_LIVETV_SUGERIR(void) {
   pcRet(178.0f, 49.0f, 112.0f, 20.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.07f));
   pcDisco(190.0f, 59.0f, 5.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(200.0f, 53.5f, 84.0f, "Um HD", 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
-  pcRet(178.0f, 76.0f, 54.0f, 16.0f, 8.0f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcRet(178.0f, 76.0f, 54.0f, 16.0f, 8.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(178.0f, 79.0f, 54.0f, i18n("Esportes"), 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcRet(178.0f, 95.0f, 112.0f, 20.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.07f));
   pcDisco(190.0f, 105.0f, 5.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(200.0f, 99.5f, 84.0f, "Dois FHD", 9.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LIVETV_AGRUPAR(void) {
@@ -8800,7 +8800,7 @@ static void pc_c_LIVETV_AGRUPAR(void) {
   pcTexto(52.0f, 86.5f, 84.0f, "TV 1 4K", 9.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(178.0f, 44.0f, 112.0f, 20.0f, 5.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.2f));
@@ -8814,7 +8814,7 @@ static void pc_c_LIVETV_AGRUPAR(void) {
   pcTexto(256.0f, 75.0f, 28.0f, "4K", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ESPORTES_SEM_SPOILER(void) {
@@ -8826,7 +8826,7 @@ static void pc_c_ESPORTES_SEM_SPOILER(void) {
   pcTexto(62.0f, 57.0f, 48.0f, "2 x 1", 15.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(198.0f, 66.0f, 15.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -8834,7 +8834,7 @@ static void pc_c_ESPORTES_SEM_SPOILER(void) {
   pcIcone("aj_eye-off", 223.0f, 55.0f, 22.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_LIVETV_FORMATO(void) {
@@ -8854,7 +8854,7 @@ static void pc_c_LIVETV_FORMATO(void) {
   pcRet(181.0f, 70.0f, 15.0f, 18.0f, 4.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t3 != 0.0f ? 1.0f : 0.4f));
   pcTexto(114.0f, 144.0f, 92.0f, "HLS (.m3u8)", 10.5f, PC_C(NV_C_GLASS_FG), (t3 != 0.0f ? 1.0f : 0.5f), (int)(t3 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   pcRet(212.0f, 24.0f, 92.0f, 112.0f, 11.0f, PC_C(NV_C_GLASS_FG), (t5 != 0.0f ? 0.2f : 0.035f));
-  pcRet(222.0f, 70.0f, 72.0f, 18.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), (t5 != 0.0f ? 1.0f : 0.4f));
+  pcRet(222.0f, 70.0f, 72.0f, 18.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), (t5 != 0.0f ? 1.0f : 0.4f));
   pcTexto(212.0f, 144.0f, 92.0f, "TS (.ts)", 10.5f, PC_C(NV_C_GLASS_FG), (t5 != 0.0f ? 1.0f : 0.5f), (int)(t5 != 0.0f ? 700.0f : 500.0f), 1, NULL);
 }
 static void pc_c_HERO_GENERO(void) {
@@ -8867,7 +8867,7 @@ static void pc_c_HERO_GENERO(void) {
   pcTexto(36.0f, 102.0f, 100.0f, "2024 · 2 h 46", 8.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(176.0f, 30.0f, 116.0f, 98.0f, 8.0f, 0, ((t1 != 0.0f ? 1.0f : 0.4f) * 0.7f), 0);
@@ -8876,7 +8876,7 @@ static void pc_c_HERO_GENERO(void) {
   pcTexto(184.0f, 102.0f, 104.0f, i18n("Ficção · 2024 · 2 h 46"), 8.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_ANO(void) {
@@ -8889,7 +8889,7 @@ static void pc_c_HERO_ANO(void) {
   pcTexto(36.0f, 102.0f, 100.0f, i18n("Ficção · 2 h 46"), 8.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(176.0f, 30.0f, 116.0f, 98.0f, 8.0f, 0, ((t1 != 0.0f ? 1.0f : 0.4f) * 0.7f), 0);
@@ -8898,7 +8898,7 @@ static void pc_c_HERO_ANO(void) {
   pcTexto(184.0f, 102.0f, 104.0f, i18n("Ficção · 2024 · 2 h 46"), 8.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_DURACAO(void) {
@@ -8911,7 +8911,7 @@ static void pc_c_HERO_DURACAO(void) {
   pcTexto(36.0f, 102.0f, 100.0f, i18n("Ficção · 2024"), 8.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(176.0f, 30.0f, 116.0f, 98.0f, 8.0f, 0, ((t1 != 0.0f ? 1.0f : 0.4f) * 0.7f), 0);
@@ -8920,7 +8920,7 @@ static void pc_c_HERO_DURACAO(void) {
   pcTexto(184.0f, 102.0f, 104.0f, i18n("Ficção · 2024 · 2 h 46"), 8.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_HERO_NOTAS(void) {
@@ -8933,7 +8933,7 @@ static void pc_c_HERO_NOTAS(void) {
   pcTexto(36.0f, 102.0f, 100.0f, i18n("Ficção · 2024"), 8.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 600, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(176.0f, 30.0f, 116.0f, 98.0f, 8.0f, 0, ((t1 != 0.0f ? 1.0f : 0.4f) * 0.7f), 0);
@@ -8944,7 +8944,7 @@ static void pc_c_HERO_NOTAS(void) {
   pcTexto(250.0f, 102.0f, 36.0f, "8,5", 9.0f, PC_C(NV_C_AJ_FOCO_TINTA), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ROTULOS(void) {
@@ -8954,14 +8954,14 @@ static void pc_c_ROTULOS(void) {
   pcArte(58.0f, 28.0f, 56.0f, 82.0f, 6.0f, 4, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(206.0f, 28.0f, 56.0f, 82.0f, 6.0f, 4, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(184.0f, 114.0f, 100.0f, "The Batman", 9.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_NOME_ADDON(void) {
@@ -8974,7 +8974,7 @@ static void pc_c_NOME_ADDON(void) {
   pcArte(108.0f, 60.0f, 33.0f, 46.0f, 4.0f, 2, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcTexto(180.0f, 38.0f, 60.0f, i18n("Em alta"), 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
@@ -8984,7 +8984,7 @@ static void pc_c_NOME_ADDON(void) {
   pcArte(256.0f, 60.0f, 33.0f, 46.0f, 4.0f, 2, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_SUFIXO_TIPO(void) {
@@ -8997,7 +8997,7 @@ static void pc_c_SUFIXO_TIPO(void) {
   pcArte(108.0f, 60.0f, 33.0f, 46.0f, 4.0f, 2, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcTexto(180.0f, 38.0f, 116.0f, i18n("Em alta · Filmes"), 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
@@ -9006,7 +9006,7 @@ static void pc_c_SUFIXO_TIPO(void) {
   pcArte(256.0f, 60.0f, 33.0f, 46.0f, 4.0f, 2, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_COLECAO_EXIBICAO(void) {
@@ -9114,7 +9114,7 @@ static void pc_c_CW_PROXIMO(void) {
   pcRet(36.0f, 92.0f, 46.0f, 4.0f, 2.0f, PC_C(NV_C_ACCENT), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(184.0f, 40.0f, 46.0f, 46.0f, 6.0f, 8, ((t1 != 0.0f ? 1.0f : 0.4f) * 0.4f), 0);
@@ -9124,7 +9124,7 @@ static void pc_c_CW_PROXIMO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Episódio 2"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_PS_CONTINUAR(void) {
@@ -9134,7 +9134,7 @@ static void pc_c_PS_CONTINUAR(void) {
   pcDisco(86.0f, 58.0f, 20.0f, PC_C(NV_C_AVATAR_VIOLET), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(234.0f, 58.0f, 20.0f, PC_C(NV_C_AVATAR_VIOLET), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -9142,7 +9142,7 @@ static void pc_c_PS_CONTINUAR(void) {
   pcArte(236.0f, 88.0f, 34.0f, 22.0f, 3.0f, 8, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_FONTE_UI(void) {
@@ -9262,7 +9262,7 @@ static void pc_c_DESCANSO_FONTE(void) {
   pcArte(108.0f, 46.0f, 33.0f, 50.0f, 4.0f, 2, (t1 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Catálogo"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 ? 1.0f : 0.5f), (int)(t1 ? 700.0f : 500.0f), 1, NULL);
   if (t1) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t2 ? 0.2f : 0.035f));
   pcArte(180.0f, 46.0f, 33.0f, 50.0f, 4.0f, 7, (t2 ? 1.0f : 0.4f), 0);
@@ -9276,7 +9276,7 @@ static void pc_c_DESCANSO_FONTE(void) {
   pcRet(218.0f, 99.0f, 33.0f, 4.0f, 2.0f, PC_C(NV_C_ACCENT), (t2 ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, (t0 ? i18n("Sense") : i18n("Minha lista")), 11.5f, PC_C(NV_C_GLASS_FG), (t2 ? 1.0f : 0.5f), (int)(t2 ? 700.0f : 500.0f), 1, NULL);
   if (t2) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_INTERFACE_MODO(void) {
@@ -9305,7 +9305,7 @@ static void pc_c_DET_DATA_CHEIA(void) {
   pcTexto(32.0f, 86.0f, 110.0f, "2024", 14.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 28.0f, 112.0f, 44.0f, 6.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9313,7 +9313,7 @@ static void pc_c_DET_DATA_CHEIA(void) {
   pcTexto(180.0f, 86.0f, 114.0f, "29/02/2024", 14.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DET_ELENCO_VISTO(void) {
@@ -9324,7 +9324,7 @@ static void pc_c_DET_ELENCO_VISTO(void) {
   pcIcone("aj_user-round", 74.0f, 48.0f, 24.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcDisco(234.0f, 54.0f, 18.0f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -9335,7 +9335,7 @@ static void pc_c_DET_ELENCO_VISTO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("em 3 que você viu"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DET_TOPO(void) {
@@ -9397,7 +9397,7 @@ static void pc_c_TMDB_FICHA(void) {
   pcRet(36.0f, 58.0f, 44.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 28.0f, 112.0f, 44.0f, 6.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9410,7 +9410,7 @@ static void pc_c_TMDB_FICHA(void) {
   pcRet(214.0f, 106.0f, 52.0f, 4.0f, 2.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TMDB_DATAS(void) {
@@ -9421,7 +9421,7 @@ static void pc_c_TMDB_DATAS(void) {
   pcRet(36.0f, 58.0f, 44.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 28.0f, 112.0f, 44.0f, 6.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9430,7 +9430,7 @@ static void pc_c_TMDB_DATAS(void) {
   pcTexto(208.0f, 88.0f, 84.0f, "29/02/2024", 11.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TMDB_PROD(void) {
@@ -9441,7 +9441,7 @@ static void pc_c_TMDB_PROD(void) {
   pcRet(36.0f, 58.0f, 44.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 28.0f, 112.0f, 44.0f, 6.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9452,7 +9452,7 @@ static void pc_c_TMDB_PROD(void) {
   pcTexto(238.0f, 90.0f, 52.0f, "Warner Bros.", 7.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TMDB_REDES(void) {
@@ -9463,7 +9463,7 @@ static void pc_c_TMDB_REDES(void) {
   pcRet(36.0f, 58.0f, 44.0f, 7.0f, 3.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(178.0f, 28.0f, 112.0f, 44.0f, 6.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9472,7 +9472,7 @@ static void pc_c_TMDB_REDES(void) {
   pcTexto(208.0f, 88.0f, 84.0f, "HBO", 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 700, 0, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_DET_SO_CINEMETA(void) {
@@ -9484,7 +9484,7 @@ static void pc_c_DET_SO_CINEMETA(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Do add-on"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_puzzle", 192.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.25f));
@@ -9492,7 +9492,7 @@ static void pc_c_DET_SO_CINEMETA(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Do Nuvio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_MENU_CARTAZ(void) {
@@ -9504,7 +9504,7 @@ static void pc_c_MENU_CARTAZ(void) {
   pcRet(90.0f, 60.0f, 52.0f, 13.0f, 4.0f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.2f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(180.0f, 32.0f, 50.0f, 74.0f, 6.0f, 4, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9513,12 +9513,12 @@ static void pc_c_MENU_CARTAZ(void) {
   pcRet(238.0f, 52.0f, 52.0f, 13.0f, 4.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.2f));
   pcDisco(246.0f, 58.5f, 2.5f, PC_C(NV_C_AJ_MARCA_XTREAM), (t1 != 0.0f ? 1.0f : 0.4f));
   pcRet(238.0f, 70.0f, 52.0f, 13.0f, 4.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.2f));
-  pcDisco(246.0f, 76.5f, 2.5f, PC_C(NV_C_PRESSURE_OK), (t1 != 0.0f ? 1.0f : 0.4f));
+  pcDisco(246.0f, 76.5f, 2.5f, PC_C(NV_C_DOCK_ASSISTINDO), (t1 != 0.0f ? 1.0f : 0.4f));
   pcRet(238.0f, 88.0f, 52.0f, 13.0f, 4.0f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.2f));
   pcDisco(246.0f, 94.5f, 2.5f, PC_C(NV_C_GOLD), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CARTAO_ACAB(void) {
@@ -9555,7 +9555,7 @@ static void pc_c_MURAL_TITULOS(void) {
   pcArte(88.0f, 72.0f, 52.0f, 38.0f, 3.0f, 7, (t0 ? 1.0f : 0.4f), 0);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(180.0f, 30.0f, 52.0f, 38.0f, 3.0f, 0, (t1 != 0.0f ? 1.0f : 0.4f), 0);
@@ -9568,7 +9568,7 @@ static void pc_c_MURAL_TITULOS(void) {
   pcRet(240.0f, 101.0f, 30.0f, 4.0f, 2.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ADDON_POSTER(void) {
@@ -9579,14 +9579,14 @@ static void pc_c_ADDON_POSTER(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Do Nuvio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcArte(206.0f, 28.0f, 56.0f, 82.0f, 6.0f, 3, (t1 != 0.0f ? 1.0f : 0.4f), 0);
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Do add-on"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ADDON_FUNDO(void) {
@@ -9598,7 +9598,7 @@ static void pc_c_ADDON_FUNDO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Do Nuvio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -9606,7 +9606,7 @@ static void pc_c_ADDON_FUNDO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Do add-on"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_ADDON_LOGO(void) {
@@ -9619,7 +9619,7 @@ static void pc_c_ADDON_LOGO(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Do Nuvio"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcRet(182.0f, 38.0f, 104.0f, 64.0f, 7.0f, PC_C(NV_C_SOLID_ROW_FOCUS), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.35f));
@@ -9628,7 +9628,7 @@ static void pc_c_ADDON_LOGO(void) {
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Do add-on"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TRAILER_QUAL(void) {
@@ -9650,21 +9650,21 @@ static void pc_c_TRAILER_FONTE(void) {
   pcIcone("aj_play", 54.0f, 35.0f, 18.0f, PC_C(NV_C_GLASS_FG), (t0 != 0.0f ? 1.0f : 0.3f));
   pcTexto(84.0f, 37.5f, 130.0f, i18n("Apple TV"), 12.5f, PC_C(NV_C_GLASS_FG), (t0 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t0 != 0.0f) {
-    pcDisco(262.0f, 44.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 44.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 44.5L261 47.1L265.4 41.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 68.0f, 240.0f, 33.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.13f : 0.04f));
   pcIcone("aj_play", 54.0f, 75.0f, 18.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.3f));
   pcTexto(84.0f, 77.5f, 130.0f, i18n("IMDb"), 12.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t1 != 0.0f) {
-    pcDisco(262.0f, 84.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 84.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 84.5L261 87.1L265.4 81.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcRet(40.0f, 108.0f, 240.0f, 33.0f, 8.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 0.13f : 0.04f));
   pcIcone("aj_play", 54.0f, 115.0f, 18.0f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.3f));
   pcTexto(84.0f, 117.5f, 130.0f, "YouTube", 12.5f, PC_C(NV_C_GLASS_FG), (t2 != 0.0f ? 1.0f : 0.35f), 600, 0, NULL);
   if (t2 != 0.0f) {
-    pcDisco(262.0f, 124.5f, 7.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(262.0f, 124.5f, 7.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
     pcTraco("M259 124.5L261 127.1L265.4 121.9", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   }
   pcTexto(24.0f, 168.0f, 272.0f, pcX(AJ_TRAILER_FONTE), 14.5f, PC_C(NV_C_GLASS_FG), 1.0f, 700, 1, NULL);
@@ -9677,14 +9677,14 @@ static void pc_c_CONQ_DICAS(void) {
   pcTexto(36.0f, 92.0f, 100.0f, "???", 13.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f), 700, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_trophy", 214.0f, 42.0f, 40.0f, PC_C(NV_C_GOLD), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.5f));
   pcTexto(178.0f, 92.0f, 112.0f, i18n("Assista de madrugada"), 8.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f), 600, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_CALIBRAR(void) {
@@ -9752,16 +9752,16 @@ static void pc_c_VAITOCAR(void) {
   pcTexto(26.0f, 111.0f, 120.0f, i18n("Fica nesta TV"), 9.5f, PC_C(NV_C_GLASS_FG), ((t0 ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_tv", 184.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
-  pcTraco("M222 68H244", PC_C(NV_C_PRESSURE_OK), 2.4f, (t1 != 0.0f ? 1.0f : 0.4f));
+  pcTraco("M222 68H244", PC_C(NV_C_DOCK_ASSISTINDO), 2.4f, (t1 != 0.0f ? 1.0f : 0.4f));
   pcIcone("aj_users", 250.0f, 50.0f, 34.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(174.0f, 111.0f, 120.0f, i18n("Ajuda outras TVs"), 9.5f, PC_C(NV_C_GLASS_FG), ((t1 != 0.0f ? 1.0f : 0.4f) * 0.8f), 500, 1, NULL);
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_TRI_TRAVA(void) {
@@ -9771,7 +9771,7 @@ static void pc_c_TRI_TRAVA(void) {
   pcIcone("aj_lock-open", 64.0f, 48.0f, 44.0f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.4f));
   pcTexto(20.0f, 147.0f, 132.0f, i18n("Desligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t0 ? 1.0f : 0.5f), (int)(t0 ? 700.0f : 500.0f), 1, NULL);
   if (t0) {
-    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(86.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
   pcRet(168.0f, 20.0f, 132.0f, 116.0f, 12.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 0.2f : 0.035f));
   pcIcone("aj_lock", 212.0f, 48.0f, 44.0f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
@@ -9781,7 +9781,7 @@ static void pc_c_TRI_TRAVA(void) {
   pcDisco(258.0f, 106.0f, 3.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.4f));
   pcTexto(168.0f, 147.0f, 132.0f, i18n("Ligado"), 11.5f, PC_C(NV_C_GLASS_FG), (t1 != 0.0f ? 1.0f : 0.5f), (int)(t1 != 0.0f ? 700.0f : 500.0f), 1, NULL);
   if (t1 != 0.0f) {
-    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+    pcDisco(234.0f, 172.0f, 2.6f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   }
 }
 static void pc_c_URL_LISTA(void) {
@@ -10663,7 +10663,7 @@ static void em_fim(void) {
 }
 static void em_teclasplayer(void) {
   pcRet(9.0f, 15.0f, 10.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_CRIT), 1.0f);
-  pcRet(21.0f, 15.0f, 10.0f, 10.0f, 5.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(21.0f, 15.0f, 10.0f, 10.0f, 5.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcRet(33.0f, 15.0f, 10.0f, 10.0f, 5.0f, PC_C(NV_C_GOLD), 1.0f);
   pcRet(45.0f, 15.0f, 10.0f, 10.0f, 5.0f, PC_C(NV_C_PROFILE_5), 1.0f);
 }
@@ -10782,7 +10782,7 @@ static void em_falha(void) {
   pcDisco(12.0f, 20.0f, 5.5f, PC_C(NV_C_PRESSURE_CRIT), 1.0f);
   pcTraco("M10 18L14 22M14 18L10 22", PC_C(NV_C_AJ_FOCO_TINTA), 1.8f, 1.0f);
   pcTraco("M21 20H42", PC_C(NV_C_GLASS_FG), 2.0f, 0.45f);
-  pcDisco(50.0f, 20.0f, 6.5f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(50.0f, 20.0f, 6.5f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcTraco("M47 20L49.500 22.500L53.500 17.500", PC_C(NV_C_AJ_FOCO_TINTA), 2.0f, 1.0f);
 }
 static void em_debrid(void) {
@@ -10848,7 +10848,7 @@ static void em_teclasguia(void) {
   pcRet(8.0f, 6.0f, 48.0f, 4.0f, 2.5f, PC_C(NV_C_GLASS_FG), 0.35f);
   pcRet(8.0f, 13.0f, 48.0f, 4.0f, 2.5f, PC_C(NV_C_GLASS_FG), 0.22f);
   pcRet(11.0f, 24.0f, 8.0f, 8.0f, 4.0f, PC_C(NV_C_PRESSURE_CRIT), 1.0f);
-  pcRet(22.5f, 24.0f, 8.0f, 8.0f, 4.0f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcRet(22.5f, 24.0f, 8.0f, 8.0f, 4.0f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
   pcRet(34.0f, 24.0f, 8.0f, 8.0f, 4.0f, PC_C(NV_C_GOLD), 1.0f);
   pcRet(45.5f, 24.0f, 8.0f, 8.0f, 4.0f, PC_C(NV_C_PROFILE_5), 1.0f);
 }
@@ -11125,8 +11125,8 @@ static void em_sessao(void) {
 static void em_servidor(void) {
   pcRet(16.0f, 6.0f, 32.0f, 11.0f, 2.5f, PC_C(NV_C_GLASS_FG), 1.0f);
   pcRet(16.0f, 22.0f, 32.0f, 11.0f, 2.5f, PC_C(NV_C_GLASS_FG), 0.45f);
-  pcDisco(41.0f, 11.5f, 1.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
-  pcDisco(41.0f, 27.5f, 1.8f, PC_C(NV_C_PRESSURE_OK), 1.0f);
+  pcDisco(41.0f, 11.5f, 1.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
+  pcDisco(41.0f, 27.5f, 1.8f, PC_C(NV_C_DOCK_ASSISTINDO), 1.0f);
 }
 static void em_tela(void) {
   pcBorda(8.0f, 4.0f, 48.0f, 32.0f, 4.0f, PC_C(NV_C_GLASS_FG), 2.0f, 0.35f);

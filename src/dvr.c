@@ -1155,7 +1155,8 @@ static int davTestar(const DvrSmbCfg *cfg, char *msg, size_t n) {
   t1 = davAgora(); if (!rc) rc = davPedir(cfg, NOME, NULL, NULL, 90);
   t2 = davAgora(); davPedir(cfg, NOME, "DELETE", NULL, 10);
   if (rc) { davErro(rc, err, sizeof err); if (msg && n) snprintf(msg, n, "%s", err); return 0; }
-  if (msg && n) snprintf(msg, n, i18n("Gravou a %d Mbps e leu a %d Mbps"), (int)(268.0 / fmax(t1 - t0, 0.001)), (int)(268.0 / fmax(t2 - t1, 0.001)));
+  t2 -= t1; t1 -= t0;   // os segundos de cada volta
+  if (msg && n) snprintf(msg, n, i18n("Gravou a %d Mbps e leu a %d Mbps"), (int)(268.0 / (t1 > 0.001 ? t1 : 0.001)), (int)(268.0 / (t2 > 0.001 ? t2 : 0.001)));
   return 1;
 }
 static int curlApagarSmb(const DvrSmbCfg *cfg, const char *remoteName, char *err, size_t nerr) {
