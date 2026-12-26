@@ -1252,7 +1252,7 @@ static int puxarAjustesPerfil(const char *corpo) {
 static void empurrarAjustes(void) {
   char *mesclado = NULL, *copia, *r;
   unsigned geracao;
-  int semAjustes = 0, semRewatch = 0, semCopias = 0;
+  int semAjustes = 0, semRewatch = 0, semSegredo = 0;
   Jsw w;
   int st = 0;
   // Credential copies left by older versions leave the account even when
@@ -1290,13 +1290,12 @@ static void empurrarAjustes(void) {
     else { free(com); semRewatch = 1; }
   }
   {
-    // Also outside the lock, on the copy: it reads the whole blob.
     char *limpo = NULL;
     int n = ajustes_limpar_segredos(mesclado ? mesclado : copia, &limpo);
     if (n > 0) {
       free(mesclado); mesclado = limpo;
       printf("[sync] backup da conta: %d copia(s) de credencial a remover\n", n);
-    } else semCopias = 1;
+    } else semSegredo = 1;
   }
   free(copia);
   if (!nv_perfil_sessao_travar(sessaoDoCiclo)) { free(mesclado); return; }
@@ -1305,9 +1304,9 @@ static void empurrarAjustes(void) {
     free(mesclado);
     return;
   }
+  if (semSegredo) blobConferido = geracao;
   if (semAjustes) sujoAjustes = 0;
   if (semRewatch) rewatchPendente = 0;
-  if (semCopias) blobConferido = geracao;
   nv_perfil_sessao_destravar();
   if (!mesclado) return;
   jsw_iniciar(&w);
