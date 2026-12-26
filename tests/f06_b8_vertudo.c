@@ -31,15 +31,17 @@ static int stub_desc_fim = 1;
 static int stub_desc_carregando = 0;
 static int stub_desc_erro = 0;
 static unsigned stub_desc_rev = 1u;
+#define TESTE_ITENS_MAX 256
 static int stub_desc_n = 0;
-static CatItem stub_desc_itens[32];
+static CatItem stub_desc_itens[TESTE_ITENS_MAX];
 
 static int stub_cat_n = 0;
-static CatItem stub_cat_itens[64];
+static CatItem stub_cat_itens[TESTE_ITENS_MAX];
 static unsigned stub_cat_rev = 1u;
 
 static int stub_salvos_n = 0;
 static char stub_salvos_imdb[32][64];
+static unsigned char stub_vistos[TESTE_ITENS_MAX];
 static int stub_salvos_chamadas = 0;
 static int stub_cat_lista_chamadas = 0;
 static int stub_gen_n = 0;
@@ -183,7 +185,7 @@ int cat_indice_por_imdb(const char *imdb) {
   return -1;
 }
 int cat_acrescentar(const CatItem *item) {
-  if (!item || stub_cat_n >= 64) return -1;
+  if (!item || stub_cat_n >= TESTE_ITENS_MAX) return -1;
   stub_cat_itens[stub_cat_n] = *item;
   stub_cat_rev++;
   return stub_cat_n++;
@@ -206,7 +208,18 @@ const CatItem *cat_item(int indice) {
   return (indice >= 0 && indice < stub_cat_n) ? &stub_cat_itens[indice] : NULL;
 }
 unsigned cat_revisao_itens(void) { return stub_cat_rev; }
-int cat_visto(const CatItem *c) { (void)c; return 0; }
+static int stub_visto_item(const CatItem *c) {
+  if (!c || strncmp(c->imdb, "tt", 2)) return 0;
+  int i = atoi(c->imdb + 2) - 1;
+  return i >= 0 && i < TESTE_ITENS_MAX && stub_vistos[i];
+}
+int cat_visto(const CatItem *c) { return stub_visto_item(c); }
+static void stub_marcar_visto(const char *imdb) {
+  if (!imdb || strncmp(imdb, "tt", 2)) return;
+  int i = atoi(imdb + 2) - 1;
+  if (i >= 0 && i < TESTE_ITENS_MAX) stub_vistos[i] = 1;
+  stub_cat_rev++;
+}
 
 const char *col_banner(const ColFolder *f) { (void)f; return ""; }
 const char *col_capa(const ColFolder *f) { (void)f; return ""; }
@@ -273,7 +286,7 @@ int desc_colecao_inicial(const ColSource *fonte, const char *base, NvPerfilSessa
   if (resultado) memset(resultado, 0, sizeof *resultado);
   return 1;
 }
-int desc_filme_visto(const CatItem *item) { (void)item; return 0; }
+int desc_filme_visto(const CatItem *item) { return stub_visto_item(item); }
 int desc_genero_obrigatorio(const char *base, const char *tipo, const char *id) {
   (void)base; (void)tipo; (void)id; return 0;
 }
@@ -343,6 +356,9 @@ void gfx_brilho_topo(GfxRect r, float raio, float alcance,
   (void)r; (void)raio; (void)alcance; (void)cr; (void)cg; (void)cb; (void)ca;
 }
 void gfx_cor(GfxRect r, float raio, float cr, float cg, float cb, float ca) {
+  (void)r; (void)raio; (void)cr; (void)cg; (void)cb; (void)ca;
+}
+void gfx_esqueleto(GfxRect r, float raio, float cr, float cg, float cb, float ca) {
   (void)r; (void)raio; (void)cr; (void)cg; (void)cb; (void)ca;
 }
 void gfx_degrade(GfxRect r, float raioPx, int horizontal, int n,
@@ -661,6 +677,7 @@ static void resetar_fixtures(void) {
   stub_desc_erro = 0;
   stub_cat_n = 0;
   stub_cat_rev = 1u;
+  memset(stub_vistos, 0, sizeof stub_vistos);
   stub_salvos_n = 0;
   stub_salvos_chamadas = 0;
   stub_cat_lista_chamadas = 0;
@@ -1393,6 +1410,58 @@ static void teste_diretor_sem_fonte(void) {
   vertudo_fechar_seco();
 }
 
+/* 5b. Com mais de 200 filmes, uma marca de visto ainda move o "A seguir";
+ * e um OK em cima de uma sugestao desatualizada revalida antes de tocar. */
+static void teste_diretor_a_seguir_lista_grande(void) {
+  resetar_fixtures();
+  montar_itens_teste(201, "movie");
+
+  ColSource fonte;
+  memset(&fonte, 0, sizeof fonte);
+  snprintf(fonte.base, sizeof fonte.base, "https://nuvio.example");
+  snprintf(fonte.type, sizeof fonte.type, "movie");
+  snprintf(fonte.catId, sizeof fonte.catId, "diretor");
+  ColFolder pasta;
+  memset(&pasta, 0, sizeof pasta);
+  snprintf(pasta.title, sizeof pasta.title, "Diretora");
+  snprintf(pasta.group, sizeof pasta.group, "Directors");
+  pasta.sources = &fonte;
+  pasta.nSources = 1;
+
+  vertudo_colecao(&pasta);
+  anim = 1.0f;
+  assert(cpAtivo() && listaDePessoa());
+  assert(atualizarGrade() == 201);
+  assert(dirSeguinte == 0);
+
+  stub_vistos[0] = 1;
+  stub_cat_rev++;
+  fake_ticks += 3000u;
+  vertudo_atualizar(0.016f, fake_ticks);
+  assert(dirSeguinte == 1);
+
+  CatItem primeiro;
+  assert(viewItem(dirSeguinte, &primeiro));
+  cp.topo = CP_SEGUIR;
+  cpTopoEvento(SDLK_RETURN, 1, nItens());
+  int repro = vertudo_pediu_reproduzir();
+  assert(repro >= 0);
+  assert(!strcmp(stub_cat_itens[repro].imdb, primeiro.imdb));
+
+  /* Sem esperar a varredura periodica, o OK nao executa essa mesma sugestao
+   * depois que ela foi marcada como vista. */
+  stub_marcar_visto(primeiro.imdb);
+  cp.topo = CP_SEGUIR;
+  cpTopoEvento(SDLK_RETURN, 1, nItens());
+  repro = vertudo_pediu_reproduzir();
+  assert(repro >= 0);
+  CatItem seguinte;
+  assert(viewItem(dirSeguinte, &seguinte));
+  assert(strcmp(seguinte.imdb, primeiro.imdb));
+  assert(!strcmp(stub_cat_itens[repro].imdb, seguinte.imdb));
+  vertudo_fechar_seco();
+}
+
 /* 6. A pagina da colecao (colecaopag.inc). */
 static ColSource pagFontes[2];
 static ColFolder pagPasta;
@@ -1564,10 +1633,11 @@ int main(void) {
   teste_acoes_rotulos_e_retorno();
   teste_reproduzir_tmdb_intencao();
   teste_diretor_sem_fonte();
+  teste_diretor_a_seguir_lista_grande();
   teste_pagina_ranking();
   teste_pagina_trailer_tmdb();
   teste_pagina_fluxo_ponteiro();
   teste_pagina_lateral_genero();
-  puts("f06_b8_vertudo: PASS (geometria 5x, clamp parcial, B8-M1, descarte download, acoes, rotulos, retorno, tmdb play, diretor sem fonte, pagina da colecao)");
+  puts("f06_b8_vertudo: PASS (geometria 5x, clamp parcial, B8-M1, descarte download, acoes, rotulos, retorno, tmdb play, diretor sem fonte, a seguir em lista grande, pagina da colecao)");
   return 0;
 }

@@ -412,6 +412,12 @@ static void cpContarVistos(int n) {
   for (int i = 0; i < n && i < VT_UI_MAX; i++)
     if (!celVisto[i] && viewItem(i, &it) && yearOf(&it) < melhor) { melhor = yearOf(&it); dirSeguinte = i; }
 }
+static void cpContarVistosAgora(int n) {
+  cpContarVistos(n);
+  vistosEm = SDL_GetTicks();
+  vistosRev = cat_revisao_itens();
+  vistosN = n;
+}
 static void cpMontar(int n) {
   const int canal = cpCanal();
   cpE = vtB8Esc();
@@ -430,8 +436,7 @@ static void cpMontar(int n) {
         decQtd[decN - 1]++;
       }
   }
-  cpContarVistos(n);
-  vistosEm = SDL_GetTicks();
+  cpContarVistosAgora(n);
 }
 static int cpNv(int n) { return lay == VT_LAY_MURAL && cpMuralN < n ? cpMuralN : n; }
 static GfxRect cpCelulaRect(int i, const CatItem *it, const char **arte) {
@@ -1878,7 +1883,13 @@ static void cpTopoEvento(int k, int ok, int n) {
   if (cp.topo == CP_PILULA) cpAperto(CP_ABRE_LAT);
   else if (cp.topo == CP_GENERO) cpLatAbrir(CP_LAT_GENEROS);
   else if (cp.topo == CP_EXIB) abrirSeletor();
-  else if (cp.topo == CP_SEGUIR) { CatItem it; if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it)) reproduzirItem(&it); }
+  else if (cp.topo == CP_SEGUIR) {
+    CatItem it;
+    // Se a marcacao de visto chegou depois da varredura, o OK recalcula uma
+    // vez em vez de tocar outra vez o titulo concluido.
+    if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it) && vistoItem(&it)) cpContarVistosAgora(nItens());
+    if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it) && !vistoItem(&it)) reproduzirItem(&it);
+  }
   else if (cp.seg != source) { source = cp.seg; openSource(); cpTrocouExibicao(); tabFocus = 0; }
   else if (desc_vertudo_erro() && !n) desc_vertudo_mais();
   else if (temCorpo) tabFocus = 0;
@@ -2002,7 +2013,13 @@ static void cpAtualizar(float dt, Uint32 agora) {
   if (cp.focoPend >= 0 && n > cp.focoPend) { foco = cp.focoPend; cp.focoPend = -1; lembrarFoco(); }
   else if (cp.focoPend >= 0 && cpFim()) cp.focoPend = -1;
   cpListasPasso(n);
-  if (n <= 200 && (Sint32)(agora - vistosEm) > 1500) { cpContarVistos(n); vistosEm = agora; }
+  if ((Sint32)(agora - vistosEm) > 1500) {
+    // Listas grandes nao pagam uma varredura a cada 1,5 s, mas uma marca de
+    // visto nova precisa mover o "A seguir". A revisao do catalogo sobe nessa
+    // marca; sem checa-la, a colecao numero 201 em diante nunca atualizava.
+    unsigned rev = cat_revisao_itens();
+    if (n <= 200 || rev != vistosRev || n != vistosN) cpContarVistosAgora(n);
+  }
   if (lay == VT_LAY_FLUXO && n > 0) fluxoPos = fluxoPos < 0.0f ? (float)foco : anim_mola(fluxoPos, (float)foco, dt, NV_MOLA_FOCO);
   if (cp.pend && cp.t >= cp.pendEm && !(cp.pend == CP_VIRA && cpV.on)) {
     const int g = cp.pend;

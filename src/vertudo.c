@@ -450,7 +450,9 @@ static GfxRect cabEb, cabTt, cabSw;
 static int cabPontos;
 static float cabFim, vitHeroTopo;   // Vitrine: pe do cabecalho e topo do bloco do destaque
 static float cabCy = 218.0f;        // centro da linha do anel e do seletor
-static Uint32 vistosEm;             // ajustes_conteudo_x() do quadro (desenho)
+static Uint32 vistosEm;             // ultima leitura das marcas de visto
+static unsigned vistosRev;          // cat_revisao_itens() dessa leitura
+static int vistosN = -1;            // tamanho da lista dessa leitura
 
 // LINHA DO TEMPO ANIMADA (13/10): o foco de cada ano (0..1, mola) e o y do
 // preenchimento da linha (coordenada da grade; < 0 = posicionar sem animar).
@@ -1314,6 +1316,12 @@ static void contarVistos(int n) {
   }
   vcTotal = vistocont_contar(ent, ne, &vcVistos);
 }
+static void contarVistosAgora(int n) {
+  contarVistos(n);
+  vistosEm = SDL_GetTicks();
+  vistosRev = cat_revisao_itens();
+  vistosN = n;
+}
 // A lista de pessoas (Directors) mostra o contador e as marcas da timeline.
 static int listaDePessoa(void) { return collection && !strcasecmp(collection->group, "Directors"); }
 
@@ -1496,7 +1504,7 @@ static void montar(int n) {
   celN = n; celLay = lay; celB8 = vtB8Ativo() + 2 * cpAtivo();
   celTelefone = vtTelefone(); celAreaW = vtFim() - vtInicio(); celTelaH = NV_TELA_H;
   if (foco >= n) foco = n ? n - 1 : 0;
-  if (lay == VT_LAY_SAGA || listaDePessoa()) { contarVistos(n); vistosEm = SDL_GetTicks(); }
+  if (!cpAtivo() && (lay == VT_LAY_SAGA || listaDePessoa())) contarVistosAgora(n);
 }
 static int precisaMontar(int n);
 static int atualizarGrade(void) {
@@ -3390,8 +3398,13 @@ void vertudo_atualizar(float dt, Uint32 agora) {
   }
   if (lay == VT_LAY_FLUXO && celN > 0)
     fluxoPos = fluxoPos < 0.0f ? (float)foco : anim_mola(fluxoPos, (float)foco, dt, NV_MOLA_FOCO);
-  if ((lay == VT_LAY_SAGA || listaDePessoa()) && n <= 200 && (Sint32)(agora - vistosEm) > 1500)
-    { contarVistos(n); vistosEm = agora; }
+  if ((lay == VT_LAY_SAGA || listaDePessoa()) && (Sint32)(agora - vistosEm) > 1500) {
+    // Ate 200 a varredura periodica barata continua. Acima disso ela so refaz
+    // a conta quando a revisao dos itens ou a lista muda; sem isto o primeiro
+    // visto de uma colecao grande continuava sendo o "A seguir" para sempre.
+    unsigned rev = cat_revisao_itens();
+    if (n <= 200 || rev != vistosRev || n != vistosN) contarVistosAgora(n);
+  }
   // Mira a linha focada a 30% da altura util, como o resto do app faz.
   if (vtDirAtivo()) {
     // Tudo visto, lista vazia, sem fonte ou erro: sem "A seguir" o foco pousa no segmento
@@ -4817,7 +4830,13 @@ static void vtDirAbrir(void) {
 }
 static void vtDirOk(void) {
   CatItem it;
-  if (dirCur == DIR_SEGUIR) { if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it)) reproduzirItem(&it); }
+  if (dirCur == DIR_SEGUIR) {
+    // A marca de visto pode ter chegado depois da varredura periodica. Nunca
+    // execute um rotulo desatualizado: uma conta sob demanda, so no OK, vale
+    // menos que abrir de novo um filme que a pessoa acabou de concluir.
+    if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it) && vistoItem(&it)) contarVistosAgora(nItens());
+    if (dirSeguinte >= 0 && viewItem(dirSeguinte, &it) && !vistoItem(&it)) reproduzirItem(&it);
+  }
   else if (dirCur == DIR_EXIB) { tabCursor = cabN(); abrirSeletor(); }
   else {
     int quer = dirCur == DIR_LINHA ? VT_LAY_LINHA : VT_LAY_GRADE;
