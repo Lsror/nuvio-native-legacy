@@ -26,6 +26,10 @@ typedef struct {
   int n;
   int ultimo;              // which of them is number - 1 of this entry; -1 = none
   const char *titulo, *data;   // Simkl's, of the next episode; "" = unknown
+  // For a season that may not be this show's next one (simklnova.c), else NULL:
+  // the answer is then not kept here, and 1 comes back in it when something did
+  // not answer.
+  int *duvida;
 } SimklProxPedido;
 
 typedef struct {
@@ -35,6 +39,7 @@ typedef struct {
   // simklprox_salvo fill them.
   char foto[300];          // the list's own; "" = none
   int absoluto;            // the row's place in the list, from 1
+  int mesma;               // first episode of an entry, simklprox_escolher only: 1 = the list has it in the season watched last
 } SimklProx;
 
 // The rule alone: no network, no file. Returns 1 with a number in `r`, 0
@@ -78,5 +83,16 @@ void simklprox_esquecer(void);
 // The lists and the rule, and saves the answer. Thread safe; may wait for the
 // network. Returns as simklprox_escolher.
 int simklprox_resolver(const SimklProxPedido *p, SimklProx *r);
+
+// ---- for the new seasons (simklnova.c) ----
+
+// Waits as simklprox_resolver does. 0 = the profile changed: do nothing.
+int simklprox_pronto(void);
+// The signature now, and in *emUso the one of the answers on screen: at launch
+// the add-ons are not known yet, and those are the best guess.
+unsigned simklprox_assinatura(unsigned *emUso);
+// Goes up when the saved answers are forgotten; simklnova.c's go with them.
+unsigned simklprox_epoca(void);
+#define SIMKLNOVA_ARQ "simkl-temporadas.txt"
 
 #endif

@@ -2479,7 +2479,7 @@ static int entradaE(const char *p, const char *f, int anime, const char *ids,
 
 // The watched episodes of the show `titulo` in a library body, all its entries.
 // `daEntrada` and `numero`: *qual gets the index of that episode of that Simkl
-// entry, or -1.
+// entry, or -1. `titulo` NULL: only the episodes of the entry `daEntrada`.
 static int epsDoCorpo(const char *corpo, const char *titulo, SimklepsEp **eps, long long **ms,
                       long long daEntrada, int numero, int *qual) {
   static const char *const tipos[] = { "shows", "anime" };
@@ -2489,8 +2489,9 @@ static int epsDoCorpo(const char *corpo, const char *titulo, SimklepsEp **eps, l
   for (int k = 0; k < 2; k++)
     for (const char *p = js_array(corpo, NULL, tipos[k]); ok && p && *p == '{'; p = js_prox(js_fim(p))) {
       const char *f = js_fim(p), *i, *ifim;
-      if (!itemIds(p, f, &i, &ifim) || !entradaE(p, f, k, i, ifim, titulo)) continue;
+      if (!itemIds(p, f, &i, &ifim)) continue;
       int entrada = (int)js_num(i, ifim, "simkl", 0);
+      if (titulo ? !entradaE(p, f, k, i, ifim, titulo) : entrada != daEntrada) continue;
       int esta = qual && daEntrada > 0 && entrada == daEntrada;
       for (const char *t = arrayRaiz(p, f, "seasons"); ok && t; t = js_prox(js_fim(t))) {
         const char *tf = js_fim(t);
@@ -2715,6 +2716,16 @@ static int animeDoCard(const char *lista, AnimeProx *a) {
   return melhor >= 0;
 }
 
+// Changes with what was watched of the entry.
+static unsigned vistoDaEntrada(const char *p, const char *f, int vistos) {
+  char s[80];
+  unsigned h = 2166136261u;
+  int k = snprintf(s, sizeof s, "%ld %d ", itemSimkl(p, f), vistos);
+  js_texto_raiz_em(p, f, "last_watched", s + k, sizeof s - (size_t)k);
+  for (const char *c = s; *c; c++) h = (h ^ (unsigned char)*c) * 16777619u;
+  return h;
+}
+
 // What was watched of each show, in all its entries: the answer comes from that,
 // so a saved one is for these episodes and no others (another profile's, or
 // before an earlier season was marked). One walk for all.
@@ -2722,17 +2733,15 @@ static void animesVistos(AnimeProx *a, int n, const char *lib) {
   if (n <= 0) return;
   for (const char *p = js_array(lib, NULL, "anime"), *f; p && *p == '{'; p = js_prox(f)) {
     const char *o, *of, *i, *ifim;
-    char id[24] = "", s[80];
-    unsigned h = 2166136261u;
+    char id[24] = "";
+    unsigned h;
     int vistos;
     f = js_fim(p);
     if ((vistos = js_int(p, f, "watched_episodes_count", 0.0)) <= 0) continue;
     if (!obraDeAssistindo(p, f, 1, "anime", &o, &of) || !objetoRaiz(o, of, "ids", &i, &ifim)) continue;
     js_texto(i, ifim, "imdb", id, sizeof id);
     if (!id[0]) continue;
-    int k = snprintf(s, sizeof s, "%ld %d ", itemSimkl(p, f), vistos);
-    js_texto_raiz_em(p, f, "last_watched", s + k, sizeof s - (size_t)k);
-    for (const char *c = s; *c; c++) h = (h ^ (unsigned char)*c) * 16777619u;
+    h = vistoDaEntrada(p, f, vistos);
     for (int j = 0; j < n; j++) if (!strcmp(a[j].imdb, id)) a[j].visto += h;   // a sum: in any order
   }
 }
@@ -2768,7 +2777,7 @@ static void *animeFio(void *arg) {
       long long *ms = NULL;
       int ultimo, n = epsDoCorpo(q->lib, r.imdb, &eps, &ms, r.simkl, r.numero - 1, &ultimo);
       if (n >= 0) {
-        SimklProxPedido p = { r.imdb, r.simkl, r.numero, r.visto, eps, n, ultimo, r.titulo, r.data };
+        SimklProxPedido p = { r.imdb, r.simkl, r.numero, r.visto, eps, n, ultimo, r.titulo, r.data, NULL };
         simklprox_resolver(&p, &r.r);
         // Only a saved answer is worth another build: it will not ask again. And
         // only one that differs from what the card shows, "no number" included.
@@ -2911,6 +2920,163 @@ static void animesFechar(CatItem *saida, int n, const AnimeProx *a, int quantos,
       nv_perfil_sessao_destravar();
     }
   }
+}
+
+// ---- the next season of a finished anime (simklnova.h) -----------------------
+
+#ifndef NOVAS_ESPERA_MS
+#define NOVAS_ESPERA_MS 1000   // the row is painted first
+#endif
+// They fill the free places of the row. Once it is full, one takes the place of
+// a show being watched only until the row has this many.
+#define NOVAS_NA_CHEIA 10
+
+static SimklNovas novas;
+void simkl_novas(const SimklNovas *f) { novas = *f; }
+
+static SimklNovaItem *novasItens(const char *lib, int *n) {
+  SimklNovaItem *v;
+  int cabem = 0;
+  *n = 0;
+  for (const char *p = js_array(lib, NULL, "anime"); p && *p == '{'; p = js_prox(js_fim(p))) cabem++;
+  if (!cabem || !(v = calloc((size_t)cabem, sizeof *v))) return NULL;
+  for (const char *p = js_array(lib, NULL, "anime"), *f; p && *p == '{' && *n < cabem; p = js_prox(f)) {
+    const char *o, *of, *i, *ifim;
+    char estado[16] = "", tipo[16] = "", quando[40] = "";
+    SimklNovaItem *x = &v[*n];
+    f = js_fim(p);
+    if (!itemIds(p, f, &i, &ifim) || (x->simkl = itemSimkl(p, f)) <= 0 || !obraDeAssistindo(p, f, 1, "anime", &o, &of)) continue;
+    js_texto_raiz_em(p, f, "status", estado, sizeof estado);
+    js_texto_raiz_em(p, f, "anime_type", tipo, sizeof tipo);
+    js_texto(i, ifim, "imdb", x->imdb, sizeof x->imdb);
+    js_texto_raiz_em(o, of, "title", x->titulo, sizeof x->titulo);
+    if (js_texto_raiz_em(p, f, "last_watched_at", quando, sizeof quando)) x->vistoMs = js_ms_iso(quando);
+    x->tmdb = tmdbDaSerie(p, f, 1, i, ifim);
+    x->ano = numRaiz(o, of, "year");
+    x->filme = !strcmp(tipo, "movie") || !strcmp(tipo, "music video");
+    x->principal = !tipo[0] || !strcmp(tipo, "tv") || !strcmp(tipo, "ona");
+    x->estado = !strcmp(estado, "completed") ? SIMKLNOVA_VISTA : !strcmp(estado, "plantowatch") ? SIMKLNOVA_QUER : SIMKLNOVA_OUTRA;
+    x->visto = vistoDaEntrada(p, f, js_int(p, f, "watched_episodes_count", 0.0));
+    ++*n;
+  }
+  return v;
+}
+
+typedef struct { SmkPedido pedido; SimklNovaItem *itens; int n; } NovasCorrida;
+static pthread_mutex_t novasTrava = PTHREAD_MUTEX_INITIALIZER;
+static int novasViva, novasOutra;   // one at a time; another profile's row asked meanwhile
+static SmkPedido novasDe;
+
+static int novasVivo(void *ctx) {
+  return pedidoAtual(((NovasCorrida *)ctx)->pedido) && !(novas.tocando && novas.tocando());
+}
+// Public pages, kept by Simkl's cache and out of its quota: without the account.
+static char *novasPedir(void *ctx, const char *caminho, int *st) {
+  const SmkPedido *p = &((NovasCorrida *)ctx)->pedido;
+  const char *cab[] = { "Accept: application/json", NULL };
+  char url[640], *r;
+  *st = 0;
+  snprintf(url, sizeof url, "%s%s?client_id=%s&app-name=%s&app-version=1.0.1", SMK_API, caminho, p->cid, p->nome);
+  r = provedorBaixarSt(url, 25, cab, st);
+  if (r && (*st < 200 || *st >= 300)) { free(r); r = NULL; }
+  return r;
+}
+static int novasVistos(void *ctx, const long long *simkl, int n, SimklepsEp **eps) {
+  SmkPedido p = ((NovasCorrida *)ctx)->pedido;
+  char *lib = NULL;
+  int total = 0;
+  *eps = NULL;
+  if (pedidoTravar(p)) {
+    if (bibCorpo && bibDoPedido(p)) lib = strdup(bibCorpo);
+    pedidoDestravar();
+  }
+  for (int i = 0; lib && i < n; i++) {
+    SimklepsEp *e, *t;
+    long long *ms;
+    int k = epsDoCorpo(lib, NULL, &e, &ms, simkl[i], 0, NULL);
+    free(ms);
+    t = k > 0 ? realloc(*eps, (size_t)(total + k) * sizeof *t) : NULL;
+    if (t) { memcpy(t + total, e, (size_t)k * sizeof *t); *eps = t; total += k; }
+    free(e);
+    if (k < 0 || (k > 0 && !t)) { free(*eps); *eps = NULL; total = -1; break; }
+  }
+  if (!lib) total = -1;
+  free(lib);
+  return total;
+}
+static void novasAvisar(void *ctx) {
+  if (!desc_refazer_continuar || !pedidoAtual(((NovasCorrida *)ctx)->pedido)) return;
+  printf("[simkl] new anime seasons changed: building the row again\n");
+  fflush(stdout);
+  desc_refazer_continuar();
+}
+
+static void *novasFio(void *arg) {
+  NovasCorrida *c = arg;
+  SimklNovaFontes f = { c, novasPedir, novasVistos, novasVivo, novasAvisar, 3 };
+  int outra;
+  for (int ms = 0; ms < NOVAS_ESPERA_MS && novasVivo(c); ms += 100) usleep(100 * 1000);
+  if (novasVivo(c)) novas.passar(c->itens, c->n, &f);
+  free(c->itens); free(c);
+  pthread_mutex_lock(&novasTrava);
+  outra = novasOutra;
+  novasViva = novasOutra = 0;
+  pthread_mutex_unlock(&novasTrava);
+  if (outra && desc_refazer_continuar) desc_refazer_continuar();   // it looks for its own then
+  return NULL;
+}
+
+// Looks in the background; returns at once. Takes `itens`.
+static void novasProcurar(SmkPedido pedido, SimklNovaItem *itens, int n) {
+  NovasCorrida *c = NULL;
+  pthread_t t;
+  pthread_mutex_lock(&novasTrava);
+  if (novasViva) novasOutra |= novasDe.sessao != pedido.sessao || novasDe.geracao != pedido.geracao;
+  else if (novas.passar && n > 0 && (c = malloc(sizeof *c))) {
+    *c = (NovasCorrida){ pedido, itens, n };
+    if (pthread_create(&t, NULL, novasFio, c)) { free(c); c = NULL; }
+    else { pthread_detach(t); novasViva = 1; novasDe = pedido; }
+  }
+  pthread_mutex_unlock(&novasTrava);
+  if (!c) free(itens);
+}
+
+// Adds the new seasons known to the next-up candidates. Returns the list for
+// animesFechar, NULL when there is none.
+static AnimeProx *novasJuntar(CatItem *prox, int *nP, const SimklNovaItem *itens, int nItens, int *quantas) {
+  SimklNova *v = calloc(SMK_PLAY_MAX, sizeof *v);
+  AnimeProx *a = calloc(SMK_PLAY_MAX, sizeof *a);
+  int n = v && a && novas.cartoes ? novas.cartoes(itens, nItens, v, SMK_PLAY_MAX) : 0;
+  *quantas = 0;
+  for (int i = 0; i < n && *nP < SMK_PROX_MAX; i++) {
+    CatItem *d = &prox[*nP];
+    AnimeProx *x = &a[*quantas];
+    int ja = 0;
+    for (int j = 0; j < *nP && !ja; j++) ja = mesmaSerie(prox[j].imdb, v[i].imdb);
+    if (ja) continue;
+    // Asked with the last time watched, not the card's own date: a release does
+    // not bring back what was taken off the row.
+    if (novas.oculto && novas.oculto(v[i].imdb, v[i].vistoMs)) continue;
+    memset(d, 0, sizeof *d);
+    snprintf(d->titulo, sizeof d->titulo, "%s", v[i].titulo);
+    if (v[i].ano > 1800) snprintf(d->meta, sizeof d->meta, "%d", v[i].ano);
+    snprintf(d->tipo, sizeof d->tipo, "series");
+    d->tmdb = v[i].tmdb;
+    d->temporada = v[i].r.t;
+    d->episodio = v[i].r.e;
+    snprintf(d->imdb, sizeof d->imdb, "%s:%d:%d", v[i].imdb, d->temporada, d->episodio);
+    d->retomadoMs = v[i].quandoMs;
+    snprintf(x->imdb, sizeof x->imdb, "%s", v[i].imdb);
+    snprintf(x->titulo, sizeof x->titulo, "%s", v[i].tituloEp);
+    snprintf(x->data, sizeof x->data, "%s", v[i].data);
+    x->r = v[i].r;
+    if (arte_reserva_still) arte_reserva_still(x->imdb, x->r.t, x->r.e, x->r.foto, x->r.absoluto, x->r.data);
+    printf("[simkl] new season id=%s: candidate\n", d->imdb);
+    ++*nP; ++*quantas;
+  }
+  free(v);
+  if (!*quantas) { free(a); a = NULL; }
+  return a;
 }
 
 // Where the library has each of these Simkl ids: the item, and its list in
@@ -3223,8 +3389,11 @@ int simkl_continuar(CatItem *saida, int max) {
       free(ptwS); free(ptwA);
     }
   }
+  int nItens = 0, nNovas = 0, novasNaFileira = 0;
+  SimklNovaItem *itens = prox && ajustes_cw_proximo() && novas.cartoes ? novasItens(lib, &nItens) : NULL;
+  AnimeProx *asNovas = itens ? novasJuntar(prox, &nP, itens, nItens, &nNovas) : NULL;
   for (k = 0; k < nP; k++) {
-    int ja = 0, alvo;
+    int ja = 0, alvo, nova = k >= nP - nNovas;   // the new seasons are the last ones
     long long simklCand = 0;
     // A mesma obra pode se apresentar com namespaces diferentes nas pontas:
     // o playback traz imdb (e o id numerico do Simkl em ids[]), a fatia traz
@@ -3245,7 +3414,10 @@ int simkl_continuar(CatItem *saida, int max) {
       continue;
     }
     if (n < max) alvo = n++;
-    else {
+    else if (nova && novasNaFileira >= NOVAS_NA_CHEIA) {
+      printf("[simkl] new season id=%s: dropped (row full)\n", prox[k].imdb);
+      continue;
+    } else {
       int vel = -1;
       for (i = 0; i < n; i++)
         if (saida[i].progresso == 0 &&
@@ -3257,6 +3429,7 @@ int simkl_continuar(CatItem *saida, int max) {
       alvo = vel;
     }
     saida[alvo] = prox[k];
+    novasNaFileira += nova;
   }
   int nAnimes = 0;
   AnimeProx *animes = animesNumerar(saida, n, lib, cAnime, cPtwA, pedido, &nAnimes);
@@ -3266,7 +3439,7 @@ int simkl_continuar(CatItem *saida, int max) {
     if (saida[i].progresso == 0)
       snprintf(proxLocal[nProxLocal++], sizeof proxLocal[0], "%.27s", saida[i].imdb);
   free(prox); free(cPlay); free(cAssist); free(cAnime); free(cPtwS); free(cPtwA); free(lib);
-  if (!pedidoTravar(pedido)) { free(animes); return 0; }
+  if (!pedidoTravar(pedido)) { free(animes); free(asNovas); free(itens); return 0; }
   nPlay = 0;
   for (i = 0; i < nPausados; i++)
     if (ids[i] > 0 && nPlay < SMK_PLAY_MAX) {
@@ -3289,7 +3462,9 @@ int simkl_continuar(CatItem *saida, int max) {
   if (n) n = trakt_enfeitar_lote_sessao ? trakt_enfeitar_lote_sessao(saida, n, pedido.sessao)
                                        : trakt_enfeitar_lote(saida, n);
   animesFechar(saida, n, animes, nAnimes, pedido.sessao);
-  free(animes);
+  animesFechar(saida, n, asNovas, nNovas, pedido.sessao);
+  free(animes); free(asNovas);
+  if (itens) novasProcurar(pedido, itens, nItens);
   return pedidoAtual(pedido) ? n : 0;
 }
 
