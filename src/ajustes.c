@@ -1141,7 +1141,6 @@ static const char *V_EXT_CACHE[] = { "Mostrar apagadas", "Ocultar" };
 static const char *V_EXT_PASSO[] = { "10 ms", "50 ms", "100 ms" };
 static const char *V_EXT_MODO[] = { "Arquivo inteiro", "Só áudio" };
 static const char *V_LIGA[]      = { "Ligado", "Desligado" };
-static const char *V_FOCO_ESTILO[] = { "Claro", "Discreto" };
 /* "Legenda ASS com estilo" so existe onde o libass desenha E o assperf nao
  * responde: webOS e .wgt. Sem libass (Android, builds de mesa) nao ha o que
  * pesar; no .tpk/.tpk40 (e nos testes NV_ASS_NOVO) o Estilo da faixa ASS ja
@@ -4144,6 +4143,7 @@ int ajustes_fonte_primeira(void)      { return ajustes_fonte_prioridade() == 3 |
 int ajustes_fonte_prioridade(void) { int v = valor[AJ_FONTE_PRIORIDADE]; return v < 0 || v > 3 ? 0 : v; }
 int ajustes_enquetes(void)         { return lig(AJ_ENQUETES); }
 int ajustes_conquistas(void)       { return lig(AJ_CONQ_LIGADO); }
+void ajustes_definir_conquistas(int ligado) { valor[AJ_CONQ_LIGADO] = ligado ? 0 : 1; AJ_COM_ORIGEM(AJLOG_CENTRAL, gravar()); }
 int ajustes_conquistas_aviso(void) { return lig(AJ_CONQ_LIGADO) && lig(AJ_CONQ_AVISO); }
 int ajustes_conquistas_dicas(void) { return lig(AJ_CONQ_DICAS); }
 int ajustes_busca_cinemeta(void)   { return lig(AJ_BUSCA_CINEMETA); }

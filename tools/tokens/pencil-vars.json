@@ -2938,5 +2938,25 @@
   "dock-assistindo": {
     "type": "color",
     "value": "#4CC38AFF"
+  },
+  "pn-foco-pe": {
+    "type": "color",
+    "value": "#ECEEF2"
+  },
+  "pn-tinta-2": {
+    "type": "color",
+    "value": "#0B0C0EB8"
+  },
+  "pn-sombra-larga": {
+    "type": "color",
+    "value": "#0000006B"
+  },
+  "pn-sombra-justa": {
+    "type": "color",
+    "value": "#0000004D"
+  },
+  "pn-foco-aperto": {
+    "type": "color",
+    "value": "#DDE0E6"
   }
 }
